@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Hub Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f3f3;--card:#fff;--ink:#112e2b;--mu:#5d7270;--line:#d8e2df;--brand:#0b9296;--teal:#0a7479;--side:#0b9296;--sideink:#e9fafa;--amber:#c47f0a;--amberbg:#fbf0d9;--ok:#16794f;--okbg:#dff2e8;--bad:#b5372b;--badbg:#f9e1de;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a19;--card:#122625;--ink:#e4efec;--mu:#8fa7a3;--line:#243c3a;--teal:#4dc4b5;--side:#0a6b6f;--sideink:#d4eeee;--amber:#f0b44a;--amberbg:#3a2d12;--ok:#5fd09b;--okbg:#12362a;--bad:#ff8a7d;--badbg:#3d1a16;--on:#05211e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,Tahoma,sans-serif}
+.top{display:flex;align-items:center;padding:8px 16px;background:var(--brand);color:#fff}.lg{height:58px;display:block}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--teal);color:var(--on);display:grid;place-items:center;font:800 18px Poppins,sans-serif}
+.bn{direction:ltr;font:800 1.05rem Poppins,sans-serif}
+main{max-width:1120px;margin:auto;padding:14px}
+.shell{display:grid;gap:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+.nv{white-space:nowrap;border:0;background:transparent;color:var(--mu);padding:9px 14px;border-radius:8px;font-weight:700}
+.nv.on{background:var(--brand);color:#fff}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h2{margin:0;font-size:1.45rem;font-weight:800}
+@media(min-width:860px){.shell{grid-template-columns:210px 1fr;align-items:start}.shell.solo{grid-template-columns:1fr;max-width:720px;margin:auto}nav{flex-direction:column;position:sticky;top:14px;background:var(--side);padding:12px;border-radius:14px}.nv{text-align:right;color:var(--sideink)}.nv.on{background:#fff;color:var(--teal)}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+section h3{margin:0 0 10px;font-size:1.05rem;font-weight:700}
+h4{margin:14px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.cards section{margin:0}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+textarea{width:100%;resize:vertical}
+button{cursor:pointer;font-weight:500}
+.pri{background:var(--teal);color:var(--on);border-color:var(--teal)}
+#bye{background:transparent;color:var(--mu);padding:6px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.grow{flex:1;min-width:130px}.num{width:96px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:1.7rem;line-height:1.2;font-weight:800}.kpi span{color:var(--mu);font-size:.9rem}
+.kpi.bad b{color:var(--bad)}.kpi.wide{background:var(--side);border-color:var(--side);color:#fff}.kpi.wide span{color:var(--sideink)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.li:first-of-type{border-top:0}
+.chip{border-radius:99px;padding:2px 10px;font-size:.85rem;background:var(--line);color:var(--mu)}.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}
+.cd{background:var(--amberbg);color:var(--amber);border-radius:6px;padding:1px 8px;font-weight:700;direction:ltr;display:inline-block}
+.money{font-size:2.3rem;font-weight:800;color:var(--teal);line-height:1.2}
+.mu{color:var(--mu);font-size:.92rem}
+.bar{display:grid;grid-template-columns:110px 1fr 80px;gap:8px;align-items:center;font-size:.9rem;margin-top:6px}
+.bar i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;background:var(--teal)}.bar em{font-style:normal;text-align:left;color:var(--mu)}
+details summary{cursor:pointer;color:var(--teal);font-weight:500}
+.login{max-width:380px;margin:40px auto}
+.credit{display:block;direction:ltr;text-align:center;font:.85rem Poppins,sans-serif;color:var(--mu);text-decoration:none;padding:22px 16px}.credit b{display:block;font-size:1rem;color:var(--ink)}.credit span{display:block;margin-top:2px;color:var(--teal);font-weight:500}.credit:hover b{text-decoration:underline}
+.shell>*{min-width:0}
+.cmt{background:var(--amberbg);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.92rem}
+.sh{border-collapse:collapse;width:100%;font-size:.9rem}.sh th,.sh td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}.sh th{color:var(--mu);font-weight:500}.sh td.wr{white-space:normal;min-width:160px}.sh select,.sh input{padding:4px 6px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.fl button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.msgc{border-inline-start:4px solid var(--brand);background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.msgc .mu{margin-bottom:2px}.mt{font-size:1.1rem;font-weight:700;line-height:1.7}
+#intro{position:fixed;inset:0;z-index:99;background:var(--brand);display:grid;place-content:center;justify-items:center;gap:24px;transition:opacity .5s;cursor:pointer}
+#intro.out{opacity:0;pointer-events:none}
+#intro img{width:min(78vw,420px);animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+#intro small{color:rgba(255,255,255,.75)}
+.ib{width:120px;height:3px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}.ib i{display:block;height:100%;background:#fff;animation:ld 2.2s linear both}
+@keyframes pop{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ld{from{width:0}to{width:100%}}
+#mo{position:fixed;inset:0;z-index:90;background:rgba(6,38,40,.74);display:grid;place-items:center;padding:20px}
+.mbox{background:var(--brand);color:#fff;border-radius:18px;padding:28px 24px;max-width:440px;text-align:center;display:grid;gap:14px;animation:pop .6s both}
+.mlg{width:150px;margin:auto}.mmu{opacity:.85;font-size:.95rem}.mtx{font-size:1.35rem;font-weight:800;line-height:1.8}
+.mbox button{background:#fff;color:#0a7479;border:0;font-weight:800;padding:10px 18px}
+@media(prefers-reduced-motion:reduce){#intro img,.ib i,.mbox{animation:none}.ib i{width:100%}}
+</style>
+</head>
+<body>
+<div id="intro"><img class="lgi" alt="Media Hub Marketing Agency"><div class="ib"><i></i></div><small>اضغط للدخول</small></div>
+<header class="top"><img class="lg lgi" alt="Media Hub Marketing Agency"></header>
+<script>
+(function(){var L="data:image/png;base64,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";window.LOGO=L;
+document.querySelectorAll('.lgi').forEach(function(i){i.src=L});
+var el=document.getElementById('intro'),done=false;
+function close(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}
+el.addEventListener('click',close);setTimeout(close,2400);})();
+</script>
+<main id="app">جاري التحميل…</main>
+<a class="credit" href="https://www.instagram.com/mostpha_elwany/" target="_blank" rel="noopener">Developed &amp; programmed by<b>Eng. Mostafa Elwany</b>Founder — Media Hub &amp; Pixel North<span>Instagram: @mostpha_elwany</span></a>
+<script type="module">
+// 1) الصق بيانات مشروعك من Firebase هنا
+const firebaseConfig={
+ apiKey:"AIzaSyDcdw0c8WmDAberfKa8j7kxRb4OSJGKo1o",
+ authDomain:"media-hub-920c3.firebaseapp.com",
+ projectId:"media-hub-920c3",
+ storageBucket:"media-hub-920c3.firebasestorage.app",
+ messagingSenderId:"386702590149",
+ appId:"1:386702590149:web:afaa39ea9952949bfdb0ac"
+};
+// 2) إيميل المدير (لازم يبقى نفس اللي في firestore.rules)
+const ADMIN="admin@company.app";
+
+const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const {initializeApp}=await import(V+'app.js');
+const A=await import(V+'auth.js');
+const F=await import(V+'firestore.js');
+const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=F.getFirestore(app);
+const root=document.getElementById('app'),$=q=>root.querySelector(q),$$=q=>root.querySelectorAll(q);
+const DEF={days:26,items:[{n:'الحضور',w:50,k:'att'},{n:'إنجاز المهام',w:30,k:'task'},{n:'التقرير اليومي',w:20,k:'rep'}]};
+let me,cfg=DEF,emps=[],logs=[],subs=[],dirty=false,role,pays={},mgrs=[],mlogs=[],mine=null,payroll={},got=new Set(),dtasks=[],acct=[],clients=[],amonth=null,leads=[],slist=[],msales=null,selSales=null,smonth=null,lfil='all',sgs=[],msm=null,fsel=null,dm=null,dmReady=false;
+const full=e=>({...e,s:0,pen:0,...pays[e.id]});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=v=>Math.round(v).toLocaleString('ar-EG')+' ج';
+const key=d=>d.toLocaleDateString('en-CA');
+const hm=d=>d?d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'لسه';
+const fail=e=>alert('حصلت مشكلة: '+(e.code||e.message));
+const mail=u=>u.trim().toLowerCase()+'@staff.app';
+const count=l=>(l.tasks||'').split('\n').filter(x=>x.trim()).length;
+const isAdmin=()=>me.email===ADMIN;
+
+// تاسك اليوم: العدّاد يبدأ من آخر حاجة بين وقت الإضافة ووقت تسجيل الحضور
+const dtStart=t=>{const l=logs.filter(x=>x.uid===t.uid&&x.in&&key(x.in)>=t.day).sort((a,b)=>a.in-b.in)[0];return l&&t.addedAt?new Date(Math.max(+t.addedAt,+l.in)):null};
+const dtDeadline=t=>{const s=dtStart(t);return s?+s+t.mins*60000:0};
+function dtState(t){
+ const dl=dtDeadline(t);
+ if(!dl)return t.done?'ok':'wait';
+ if(t.done)return t.doneAt&&+t.doneAt>dl?'late':'ok';
+ return Date.now()>dl?'missed':'run';
+}
+const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+// خلص متأخر: خصم واحد. لسه مفتوح: خصم × (1 + عدد الأيام اللي فاتت)
+const dtFine=(t,pen)=>{const st=dtState(t);return st==='late'?(pen||0):st==='missed'?(pen||0)*(1+dayDiff(t.day,key(new Date()))):0};
+// تاسكات اليوم + اللي ما خلصتش من الأيام اللي فاتت
+const dtVisible=uid=>{const d=key(new Date());return dtasks.filter(t=>t.uid===uid&&(t.day===d||(t.day<d&&!t.done))).sort((a,b)=>a.day>b.day?1:-1)};
+const carry=t=>{const d=key(new Date());if(t.done||t.day>=d)return '';const n=dayDiff(t.day,d);return ` <span class="chip bad">⚠️ من ${n===1?'امبارح':n+' أيام'}</span>`};
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+// mode: owner أو emp بيشوفوا الخصم بالفلوس، mgr لأ
+function dtLine(t,e,adm,mode){
+ const st=dtState(t),dl=dtDeadline(t);
+ const label={ok:'✅ خلص',late:'⚠️ خلص متأخر',missed:'❌ فات الوقت',run:'⏳ شغال',wait:'⏳ مستني الحضور'}[st];
+ return `<div class="li"><span>${esc(t.title)} (${t.mins} د) ${label}${carry(t)}${st==='run'?` <span class="cd" data-dl="${dl}">${fmt(dl-Date.now())}</span>`:''}${mode!=='mgr'&&['late','missed'].includes(st)?' — خصم '+money(dtFine(t,e.pen)):''}${mode==='emp'&&!t.done?` <button data-dt="${t.id}">خلصتها</button>`:''}${adm?` <button data-deldt="${t.id}">حذف</button>`:''}</span></div>`;
+}
+const missed=l=>(l.req||[]).filter(t=>!l.did?.includes(t));
+// الخصم بيتحسب بعد الانصراف أو لما اليوم يخلص
+const fine=(l,pen)=>l.out||key(l.in)<key(new Date())?missed(l).length*(pen||0):0;
+// سجل واحد لكل يوم في الشهر الحالي
+const ym=(back=0)=>{const d=new Date();return key(new Date(d.getFullYear(),d.getMonth()-back,1)).slice(0,7)};
+function month(id,m=ym()){
+ const seen={};
+ logs.filter(l=>l.uid===id&&l.in).sort((a,b)=>a.in-b.in).forEach(l=>{const k=key(l.in);if(k.slice(0,7)===m)seen[k]??=l});
+ return Object.values(seen);
+}
+function share(e,it,l){
+ if(it.k==='att'){
+  if(!l.out)return 0;
+  const at=t=>{const d=new Date(l.in),[h,m]=t.split(':');d.setHours(h,m,0,0);return d};
+  const a=at(e.from),b=at(e.to);
+  return b>a?Math.max(0,Math.min(l.out,b)-Math.max(l.in,a))/(b-a):0;
+ }
+ if(it.k==='task')return count(l)>=e.min?1:0;
+ if(it.k==='rep')return l.note?1:0;
+ return l.done?.includes(it.n)?1:0;
+}
+function calc(e,m){
+ const list=month(e.id,m),by=cfg.items.map(it=>list.reduce((s,l)=>s+e.s/cfg.days*it.w/100*share(e,it,l),0));
+ const mm=m||ym(),cut=list.reduce((s,l)=>s+fine(l,e.pen),0)+dtasks.filter(t=>t.uid===e.id&&t.month===mm).reduce((s,t)=>s+dtFine(t,e.pen),0);
+ return {list,by,cut,net:Math.round(Math.max(0,by.reduce((a,b)=>a+b,0)-cut))};
+}
+// حفظ رقم مرتب كل شهر؛ الشهر اللي فات بيتقفل أول ما الأونر يفتح
+function archive(){
+ if(got.size<11)return;
+ for(const e of emps.map(full))for(const back of [1,0]){
+  const m=ym(back),id=m+'_'+e.id,old=payroll[id],c=calc(e,m);
+  if(back&&(old?.final||(!old&&!c.list.length)))continue;
+  const next={month:m,uid:e.id,n:e.n,net:c.net,final:back===1};
+  if(old&&old.net===next.net&&old.n===next.n&&old.final===next.final)continue;
+  payroll[id]=next;F.setDoc(F.doc(db,'payroll',id),next).catch(fail);
+ }
+}
+function payrollBox(){
+ const months=[...new Set(Object.values(payroll).map(p=>p.month))].sort().reverse();
+ return `<section><h3>سجل المرتبات</h3>${months.map((m,i)=>{const r=Object.values(payroll).filter(p=>p.month===m);return `<details ${i?'':'open'}><summary>${m}: ${money(r.reduce((a,p)=>a+p.net,0))}${r.every(p=>p.final)?'':' (لسه بيتحسب)'}</summary>${r.map(p=>`<div>${esc(p.n)}: ${money(p.net)}</div>`).join('')}</details>`}).join('')}</section>`;
+}
+function summary(e){
+ const {list,by,cut,net}=calc(e);
+ return `<div class="money">${money(net)}</div><div class="mu">من ${money(e.s)} مرتب الشهر، وأيام الحضور ${list.length}${cut?`، والخصم ${money(cut)}`:''}</div>${cfg.items.map((it,i)=>{const mx=e.s*it.w/100;return `<div class="bar"><span>${esc(it.n)}</span><i><u style="width:${mx?Math.min(100,by[i]/mx*100):0}%"></u></i><em>${money(by[i])}</em></div>`}).join('')}`;
+}
+const out='<button id="bye">تسجيل خروج</button>';
+
+let page='ov',bday=key(new Date());
+const NAV={owner:[['ov','نظرة عامة'],['br','تقرير اليوم'],['dt','تاسكات اليوم'],['emp','الموظفين'],['mg','المديرين'],['sl','السيلز'],['pay','المرتبات'],['ac','الحسابات'],['mt','رسالة اليوم']],sales:[['ld','عملائي'],['cm','عمولتي']],smgr:[['sv','السيلز'],['fu','متابعة العملاء']],mgr:[['my','تاسكاتي'],['br','تقرير اليوم'],['dt','تاسكات اليوم'],['emp','الموظفين']]};
+const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const DEF_MSGS=['الالتزام بالمواعيد أول خطوة في بناء سمعتك المهنية.','تاسك صغير بتخلصه النهارده أحسن من خطة كبيرة بتأجلها.','اسأل لما مش فاهم، الغلطة اللي بتتكرر أغلى من سؤال.','الشغل الجماعي بيكبّر الإنجاز، فمد إيدك لزميلك.','ابدأ يومك بأهم تاسك، وسيب السهل للآخر.','العميل مش بيشتري المنتج بس، بيشتري ثقته فيك.','الاستمرار أقوى من الحماس، خليك ثابت.','غلطتك النهارده درس بكره، بشرط ما تكررهاش.','قول اللي عليك بوضوح، ووفّي بيه.','الوقت اللي بتضيعه النهارده مش هيرجع، استثمره.','ابتسامتك مع العميل جزء من الخدمة.','رتّب شغلك قبل ما تبدأ، توفّر نص الوقت.','المتابعة هي الفرق بين صفقة اتقفلت وفرصة ضاعت.','اسمع أكتر ما بتتكلم، العميل هيقولك هو عايز إيه.','جودة شغلك هي إعلانك الأقوى.','ماتستناش الظروف المثالية، ابدأ بالمتاح.','كل رفض بيقربك من القبول اللي جاي، كمّل.','احترام وقت غيرك من احترامك لنفسك.','التطوير اليومي الصغير بيصنع فرق كبير بعد شهور.','لما تحس بالضغط، قسّم الشغل لخطوات وخلّص خطوة خطوة.','الأمانة في الشغل أغلى من أي مكسب سريع.','اللي بيتعلم من زمايله بيسبق اللي بيشتغل لوحده.','راجع شغلك مرة قبل ما تسلّمه، دقيقة بتوفر ساعة.','النجاح مش حظ، ده عادات يومية بتتعمل بإصرار.','خليك إيجابي، الفريق كله بيتأثر بمزاجك.','ركّز على اللي في إيدك النهارده.','الكلمة الطيبة مع العميل بتفتح أبواب ما بتتفتحش بالفلوس.','وضوح التقرير اليومي بيوفر على الكل وقت.','حافظ على وعدك مع العميل حتى لو الشغل صعب.','كل يوم فرصة جديدة تبدأ فيها أحسن من امبارح.'];
+// رسالة اليوم: المثبتة لو موجودة، وإلا واحدة من المكتبة بالترتيب (بتتبدل كل يوم وبترجع من الأول)
+function todayMsg(){const pin=dm?.pin;if(pin&&pin.day===key(new Date())&&pin.text)return pin.text;const L=(dm?.list||[]).filter(Boolean),P=L.length?L:DEF_MSGS;return P[dayNo()%P.length]}
+const msgCard=r=>!dmReady||(r&&curPage(r)!==navOf(r)[0][0])?'':`<section class="msgc"><div class="mu">قبل أن نبدأ</div><div class="mt">${esc(todayMsg())}</div></section>`;
+function maybeMsg(){
+ if(!role||role==='owner'||!dmReady||document.getElementById('mo'))return;
+ const d=key(new Date());let seen='';try{seen=localStorage.getItem('mseen')}catch(e){}
+ if(seen===d)return;
+ const o=document.createElement('div');o.id='mo';
+ o.innerHTML=`<div class="mbox"><img class="mlg" alt="" src="${window.LOGO||''}"><div class="mmu">قبل أن نبدأ</div><div class="mtx">${esc(todayMsg())}</div><button id="mok">يلا نبدأ يومنا</button></div>`;
+ document.body.appendChild(o);
+ o.querySelector('#mok').onclick=()=>{try{localStorage.setItem('mseen',d)}catch(e){}o.remove()};
+}
+function msgPage(){
+ const L=dm?.list||[],pin=dm?.pin&&dm.pin.day===key(new Date())?dm.pin.text:'';
+ return `<section><h3>الرسالة اللي الفريق شايفها النهارده</h3><div class="msgc"><div class="mt">${esc(todayMsg())}</div></div><div class="mu">بتظهر لكل الفريق ما عدا إنت، مرة في اليوم على كل جهاز، وفوق صفحتهم الرئيسية.</div></section>
+ <section><h3>رسالة مخصوصة لليوم</h3><textarea id="pin" rows="3" placeholder="اكتب نصيحة أو رسالة للفريق النهارده بدل الرسالة العادية">${esc(pin)}</textarea><div class="row"><button class="pri" id="pinSave">ثبّت لليوم</button><button id="pinClear">شيل الرسالة المخصوصة</button></div></section>
+ <section><h3>مكتبة الرسائل اليومية</h3><div class="mu">كل سطر رسالة. الموقع بيعرض رسالة كل يوم بالترتيب ويرجع من الأول لما تخلص، فبتفضل بتتبدل لمدى الحياه. لو سيبتها فاضية بيستخدم ${DEF_MSGS.length} رسالة جاهزة.</div><textarea id="mlist" rows="10">${esc(L.join('\n'))}</textarea><div class="row"><span class="mu">${L.length?L.length+' رسالة':'مفيش رسايل مكتوبة، الجاهزة شغالة'}</span><button id="mdef">حمّل الرسائل الجاهزة وعدّل عليها</button></div></section>`;
+}
+function bindMsg(){
+ const save=o=>F.setDoc(F.doc(db,'notes','daily'),{list:dm?.list||[],pin:dm?.pin||null,...o}).catch(fail);
+ $$('#pinSave').forEach(b=>b.onclick=()=>{const t=$('#pin').value.trim();if(!t)return alert('اكتب الرسالة الأول');save({pin:{day:key(new Date()),text:t}})});
+ $$('#pinClear').forEach(b=>b.onclick=()=>save({pin:null}));
+ $$('#mlist').forEach(x=>x.onchange=()=>save({list:x.value.split('\n').map(t=>t.trim()).filter(Boolean)}));
+ $$('#mdef').forEach(b=>b.onclick=()=>save({list:DEF_MSGS}));
+}
+const navOf=r=>r==='smgr'&&msales?[['ld','عملائي'],['cm','عمولتي'],...NAV.smgr]:NAV[r];
+const curPage=r=>navOf(r).some(x=>x[0]===page)?page:navOf(r)[0][0];
+const shell=(r,title,body)=>`<div class="shell ${r?'':'solo'}">${r?`<nav>${navOf(r).map(([k,t])=>`<button class="nv ${curPage(r)===k?'on':''}" data-pg="${k}">${t}</button>`).join('')}</nav>`:''}<div><div class="ph"><h2>${title}</h2><button id="bye">خروج</button></div>${r==='owner'?'':msgCard(r)}${body}</div></div>`;
+const label=r=>navOf(r).find(x=>x[0]===curPage(r))[1];
+const kpi=(v,l,c='')=>`<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`;
+const empName=id=>emps.find(e=>e.id===id)?.n||'';
+function login(){
+ root.innerHTML=`<section class="login"><h2>تسجيل الدخول</h2><div class="row"><input id="u" placeholder="اسم المستخدم أو إيميل المدير" autocapitalize="off"><input id="p" type="password" placeholder="الباسورد"><button class="pri" id="go">دخول</button></div></section>`;
+ $('#go').onclick=()=>{const u=$('#u').value;document.activeElement.blur();A.signInWithEmailAndPassword(auth,u.includes('@')?u.trim():mail(u),$('#p').value).catch(()=>alert('البيانات غلط'))};
+}
+function render(){
+ if(!me)return login();
+ if(down||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){dirty=true;return}
+ dirty=false;
+ if(!role){root.innerHTML='جاري التحميل…';return}
+ role==='owner'?admin():role==='mgr'?manager():role==='sales'?salesView():role==='smgr'?smgrView():worker();
+ $('#bye').onclick=()=>A.signOut(auth);
+ $$('[data-pg]').forEach(b=>b.onclick=()=>{page=b.dataset.pg;window.scrollTo(0,0);render()});
+ $$('#bd').forEach(x=>x.onchange=()=>{bday=x.value||bday;x.blur();render()});
+ maybeMsg();
+}
+// نأجل إعادة الرسم عشان ما تمسحش الكتابة أو تضيّع ضغطة زرار
+let down=false,timer;
+const later=()=>{clearTimeout(timer);timer=setTimeout(render,300)};
+document.addEventListener('focusout',()=>dirty&&later());
+document.addEventListener('pointerdown',()=>down=true);
+for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{down=false;dirty&&later()});
+
+function dtBoxWorker(e){
+ const list=dtVisible(e.id);
+ return `<section><h3>تاسكات النهارده</h3>${list.length?list.map(t=>dtLine(t,e,false,'emp')).join(''):'<p class="mu">مفيش تاسكات النهارده.</p>'}<div class="mu">الوقت بيبدأ من تسجيل حضورك، أو من لحظة إضافة التاسك لو اتضاف بعد الحضور. والتاسك اللي من يوم فات خصمه بيزيد كل يوم لحد ما تخلصه.</div></section>`;
+}
+function worker(){
+ const e=emps[0]&&full(emps[0]);
+ if(!e){root.innerHTML='<section class="login">الحساب ده مش متسجل كموظف.</section>'+out;return}
+ const l=logs.find(x=>x.in&&key(x.in)===key(new Date()));
+ const open=l&&!l.out,chk=(c,v,on)=>`<div><label><input type="checkbox" class="${c}" value="${esc(v)}" ${on?'checked':''}> ${esc(v)}</label></div>`;
+ root.innerHTML=shell(null,`أهلاً ${esc(e.n)}`,`<section><h3>الحضور</h3>
+ <div class="mu">مواعيدك من ${e.from} لـ ${e.to}، وأقل عدد تاسكات ${e.min}</div>
+ ${!l?'<div class="row"><button class="pri" id="in">سجل حضور</button></div>':`<div class="row"><span class="chip ok">حضور ${hm(l.in)}</span><span class="chip ${l.out?'':'mute'}">${l.out?'انصراف '+hm(l.out):'لسه ما انصرفتش'}</span></div>`}</section>
+ ${dtBoxWorker(e)}
+ ${open&&(l.req?.length||cfg.items.some(i=>!i.k))?`<section><h3>تاسكات ضرورية</h3><div class="mu">خصم ${money(e.pen)} عن كل واحدة ما تتعملش</div>${(l.req||[]).map(t=>chk('req',t,l.did?.includes(t))).join('')}${cfg.items.filter(i=>!i.k).map(i=>chk('chk',i.n,l.done?.includes(i.n))).join('')}</section>`:''}
+ ${open?`<section><h3>تقرير اليوم</h3><textarea id="tasks" rows="5" placeholder="اكتب كل تاسك خلصته في سطر">${esc(l.tasks)}</textarea><textarea id="note" rows="3" placeholder="ملاحظات التقرير">${esc(l.note)}</textarea><div class="row"><button class="pri" id="out">سجل انصراف</button></div></section>`:''}
+ <section><h3>مرتب الشهر</h3>${summary(e)}</section>`);
+ $$('[data-dt]').forEach(b=>b.onclick=()=>F.updateDoc(F.doc(db,'dtasks',b.dataset.dt),{done:true,doneAt:F.serverTimestamp()}).catch(fail));
+ if(!l)$('#in').onclick=()=>F.setDoc(F.doc(db,'logs',me.uid+'_'+key(new Date())),{uid:me.uid,in:F.serverTimestamp(),out:null,tasks:'',note:'',done:[],did:[],req:e.req||[]}).catch(fail);
+ if(!open)return;
+ const data=()=>({tasks:$('#tasks').value.trim(),note:$('#note').value.trim(),done:[...$$('.chk:checked')].map(c=>c.value),did:[...$$('.req:checked')].map(c=>c.value)});
+ const ref=F.doc(db,'logs',l.id);
+ $$('.chk,.req,#tasks,#note').forEach(x=>x.onchange=()=>F.updateDoc(ref,data()).catch(fail));
+ $('#out').onclick=()=>F.updateDoc(ref,{...data(),out:F.serverTimestamp()}).catch(fail);
+}
+
+const field=(id,k,v,type='number',cls='num')=>`<input class="${cls}" type="${type}" data-id="${id}" data-f="${k}" value="${esc(v)}">`;
+const reqBox=e=>`<div>تاسكات ضرورية كل يوم (كل تاسك في سطر)</div><textarea rows="3" data-id="${e.id}" data-f="req">${esc((e.req||[]).join('\n'))}</textarea>`;
+const history=(e,mode)=>`<details><summary>السجل</summary>${month(e.id).reverse().map(l=>`<p>${key(l.in)} (${hm(l.in)} - ${hm(l.out)}) ${count(l)} تاسكات${missed(l).length?'، ناقص ضروري: '+esc(missed(l).join('، ')):''}<br>${esc([l.tasks,l.note].filter(Boolean).join(' | '))}${dtasks.filter(t=>t.uid===e.id&&t.day===key(l.in)).map(t=>dtLine(t,e,false,mode)).join('')}</p>`).join('')}</details>`;
+// تاسكات النهارده عند الأونر والمدير + إضافة تاسك
+function dtBox(mode){
+ const today=key(new Date());
+ return `<section><h3>تاسكات النهارده</h3>${emps.map(e=>{const list=dtVisible(e.id),ok=list.filter(t=>dtState(t)==='ok').length;return `<div><b>${esc(e.n)}</b> ${list.length?`(${ok} من ${list.length} خلصوا)`:'— مفيش تاسكات'}</div>${list.map(t=>dtLine(t,full(e),true,mode)).join('')}`}).join('')}
+ <h4>أضف تاسك لليوم</h4><div class="row"><select id="dtu">${emps.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select><input id="dtt" class="grow" placeholder="التاسك"><input id="dtm" class="num" type="number" placeholder="دقايق"><button class="pri" id="addDT">أضف</button></div>
+ <div>العدّاد بيبدأ من تسجيل الحضور، ولو أضفته بعد الحضور بيبدأ من لحظة الإضافة. التاسك اللي ما يخلصش بيتنقل لليوم اللي بعده بتحذير، وخصمه بيزيد كل يوم لحد ما الموظف يخلصه.</div></section>`;
+}
+function bindDT(){
+ const add=$('#addDT');
+ if(add)add.onclick=()=>{
+  const uid=$('#dtu').value,title=$('#dtt').value.trim(),mins=+$('#dtm').value,day=key(new Date());
+  if(!uid||!title||!(mins>0))return alert('اختار الموظف واكتب التاسك وعدد الدقايق');
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  F.setDoc(F.doc(db,'dtasks',id),{uid,day,month:day.slice(0,7),title,mins,addedAt:F.serverTimestamp(),done:false,doneAt:null,by:me.uid}).catch(fail);
+ };
+ $$('[data-deldt]').forEach(b=>b.onclick=()=>F.deleteDoc(F.doc(db,'dtasks',b.dataset.deldt)).catch(fail));
+}
+function bind(){
+ $$('[data-id]').forEach(x=>x.onchange=()=>{const k=x.dataset.f;
+  const v=k==='req'?x.value.split('\n').map(t=>t.trim()).filter(Boolean):x.type==='number'?Math.max(0,+x.value||0):x.value;
+  F.updateDoc(F.doc(db,k==='s'||k==='pen'?'pay':'emps',x.dataset.id),{[k]:v}).catch(fail)});
+}
+const mday=()=>mlogs.find(x=>x.day===key(new Date()));
+function myTasks(){
+ const list=mine?.req||[],l=mday();
+ if(!list.length)return '<section><h3>تاسكاتي</h3>الأونر لسه ما حطش تاسكات ليك.</section>';
+ return `<section><h3>تاسكاتي النهارده</h3>${list.map(t=>`<div><label><input type="checkbox" class="mt" value="${esc(t)}" ${l?.did?.includes(t)?'checked':''}> ${esc(t)}</label></div>`).join('')}<div>${(l?.did||[]).filter(t=>list.includes(t)).length} من ${list.length}</div></section>`;
+}
+function bindMine(){
+ $$('.mt').forEach(c=>c.onchange=()=>{
+  const did=[...$$('.mt:checked')].map(x=>x.value);
+  F.setDoc(F.doc(db,'mlogs',me.uid+'_'+key(new Date())),{uid:me.uid,day:key(new Date()),did}).catch(fail);
+ });
+}
+function manager(){
+ const P={my:()=>myTasks(),br:()=>brief('mgr'),dt:()=>dtBox('mgr'),emp:()=>`<div class="cards">${emps.map(e=>`<section><h3>${esc(e.n)}</h3><div class="row">أقل عدد تاسكات ${field(e.id,'min',e.min)}</div>${reqBox(e)}${history(e,'mgr')}</section>`).join('')}</div>`};
+ root.innerHTML=shell('mgr',label('mgr'),P[curPage('mgr')]());
+ bind();bindMine();bindDT();
+}
+// حساب جديد من غير ما الأونر يخرج من حسابه
+async function newUser(u,p){
+ const second=initializeApp(firebaseConfig,'n'+Date.now()),a2=A.initializeAuth(second,{persistence:A.inMemoryPersistence});
+ return (await A.createUserWithEmailAndPassword(a2,mail(u),p)).user.uid;
+}
+function brief(mode){
+ const today=key(new Date()),D=bday,isT=D===today,st=new Date(),min=key(new Date(st.getFullYear(),st.getMonth()-(isAdmin()?1:0),1));
+ const rows=emps.map(e=>({e,l:logs.find(l=>l.uid===e.id&&l.in&&key(l.in)===D),t:isT?dtVisible(e.id):dtasks.filter(t=>t.uid===e.id&&t.day===D)}));
+ const all=rows.flatMap(r=>r.t),done=all.filter(t=>dtState(t)==='ok').length,bad=all.filter(t=>['late','missed'].includes(dtState(t))).length;
+ const noReq=rows.reduce((n,r)=>n+(r.l?missed(r.l).length:0),0),here=rows.filter(r=>r.l).length;
+ const w=r=>r.l?(r.l.out?`انصرف ${hm(r.l.out)} وشغل ${((r.l.out-r.l.in)/36e5).toFixed(1)} ساعة`:'لسه ما انصرفش'):'';
+ return `<section><div class="row"><b>تقرير يوم</b><input type="date" id="bd" value="${D}" min="${min}" max="${today}"></div></section>
+ <div class="kpis">${kpi(here+' من '+rows.length,'حضروا')}${kpi(done+' من '+all.length,'تاسكات خلصت')}${kpi(bad,'تاسكات فاتت','bad')}${kpi(noReq,'ضروري ناقص','bad')}</div>
+ <div class="cards">${rows.map(({e,l,t})=>`<section><div class="li"><b>${esc(e.n)}</b><span class="chip ${l?'ok':'bad'}">${l?'حضر '+hm(l.in):(isT?'لسه ما حضرش':'غايب')}</span></div>
+ ${l?`<div class="mu">${w({l})}</div>`:''}
+ <h4>تاسكات اليوم الموقوتة</h4>${t.length?t.map(x=>dtLine(x,full(e),false,mode==='owner'?'owner':'mgr')).join(''):'<p class="mu">مفيش.</p>'}
+ ${l?`<h4>التاسكات الضرورية</h4>${(l.req||[]).length?(l.req.map(x=>`<div class="li"><span>${esc(x)}</span><span class="chip ${l.did?.includes(x)?'ok':'bad'}">${l.did?.includes(x)?'تم':'ما اتعملش'}</span></div>`).join('')):'<p class="mu">مفيش.</p>'}
+ <h4>اللي كتبه الموظف (${count(l)} من ${e.min||4})</h4><div style="white-space:pre-wrap">${esc(l.tasks)||'<span class="mu">ما كتبش حاجة.</span>'}</div>
+ <h4>التقرير</h4><div style="white-space:pre-wrap">${esc(l.note)||'<span class="mu">ما كتبش تقرير.</span>'}</div>`:''}</section>`).join('')||'<p class="mu">لسه مفيش موظفين.</p>'}</div>
+ ${mode==='owner'?`<section><h3>المديرين</h3>${mgrs.map(m=>{const x=mlogs.find(y=>y.uid===m.id&&y.day===D),r=m.req||[];return `<div class="li"><span>${esc(m.n)}</span><span class="chip ${r.length&&r.every(q=>x?.did?.includes(q))?'ok':'bad'}">${r.filter(q=>x?.did?.includes(q)).length} من ${r.length}</span></div>`}).join('')||'<p class="mu">مفيش مديرين.</p>'}</section>`:''}`;
+}
+// ===== الحسابات (للأونر بس) =====
+const acPaid=(c,m)=>acct.filter(a=>a.clientId===c.id&&a.kind==='sub'&&a.forMonth===m).reduce((s,a)=>s+a.amount,0);
+// اشتراكات شهور فاتت لسه ما اتدفعتش كاملة
+const acArrears=()=>{const o=[];clients.forEach(c=>{for(let b=11;b>=1;b--){const m=ym(b);if(m<(c.since||m))continue;const left=c.fee-acPaid(c,m);if(left>0)o.push({c,m,left})}});return o};
+function accounting(){
+ amonth=amonth||ym();const m=amonth,today=key(new Date());
+ const ent=acct.filter(a=>a.month===m).sort((a,b)=>a.date<b.date?1:-1);
+ const inc=ent.filter(a=>a.type==='in').reduce((s,a)=>s+a.amount,0),exp=ent.filter(a=>a.type==='out').reduce((s,a)=>s+a.amount,0);
+ const pr=m===ym()?emps.map(full).reduce((s,e)=>s+calc(e).net,0):Object.values(payroll).filter(p=>p.month===m).reduce((s,p)=>s+p.net,0);
+ const com=leads.filter(l=>l.status==='closed'&&l.approved&&l.cm===m).reduce((s,l)=>s+commOf(l),0);
+ const act=clients.filter(c=>(c.since||m)<=m),owed=act.reduce((s,c)=>s+Math.max(0,c.fee-acPaid(c,m)),0),arr=acArrears();
+ const kind={sub:'اشتراك عميل',deal:'ربح صفقة',other:'إيراد',out:'مصروف'};
+ const payRow=(c,mm,left)=>`<div class="row"><input class="num payamt" type="number" placeholder="${left?'باقي '+left:'دفعة'}"><button data-pay="${c.id}" data-m="${mm}">سجل دفعة</button>${left?`<button class="pri" data-payall="${c.id}" data-m="${mm}" data-amt="${left}">سدّد الباقي</button>`:''}</div>`;
+ const due=act.reduce((s,c)=>s+c.fee,0),coll=act.reduce((s,c)=>s+Math.min(c.fee,acPaid(c,m)),0);
+ const cashSub=ent.filter(a=>a.kind==='sub').reduce((s,a)=>s+a.amount,0),cashOld=ent.filter(a=>a.kind==='sub'&&a.forMonth!==m).reduce((s,a)=>s+a.amount,0);
+ return `<section><div class="row"><b>حسابات شهر</b><input type="month" id="am" value="${m}" max="${ym()}" min="${ym(11)}"></div></section>
+ <div class="kpis">${kpi(money(inc),'دخل الشهر')}${kpi(money(exp+pr+com),'مصاريف ومرتبات')}${kpi(money(inc-exp-pr-com),'الصافي','wide')}${kpi(money(owed),'لسه على العملاء','bad')}</div>
+ <div class="mu" style="margin:-4px 0 12px">المرتبات (${money(pr)}) وعمولات السيلز المعتمدة (${money(com)}) داخلة في المصاريف تلقائي${m===ym()?'، وهي لحد دلوقتي':''}.</div>
+ ${arr.length?`<section><h3>متأخرات من شهور فاتت (${money(arr.reduce((s,x)=>s+x.left,0))})</h3>${arr.map(x=>`<div class="li"><span>${esc(x.c.name)} عن شهر ${x.m}</span><span class="chip bad">باقي ${money(x.left)}</span></div>${payRow(x.c,x.m,x.left)}`).join('')}</section>`:''}
+ <section><h3>كشف العملاء لشهر ${m}</h3>
+ <div class="kpis">${kpi(money(due),'المطلوب منهم')}${kpi(money(coll),'اتحصّل')}${kpi(money(Math.max(0,due-coll)),'لسه عليهم','bad')}${kpi(due?Math.round(coll/due*100)+'%':'-','نسبة التحصيل')}</div>
+ <div class="mu" style="margin-bottom:8px">اللي دخل فعلاً من العملاء في الشهر ده ${money(cashSub)}${cashOld?`، منها ${money(cashOld)} عن شهور فاتت`:''}.</div>
+ ${act.map(c=>{const paid=acPaid(c,m),left=Math.max(0,c.fee-paid),old=arr.filter(x=>x.c.id===c.id).reduce((s,x)=>s+x.left,0),st=left===0?['ok','دفع كامل']:paid>0?['','دفع جزء']:['bad','لسه ما دفعش'];
+  return `<div class="li"><span><b>${esc(c.name)}</b></span><span class="chip ${st[0]}">${st[1]}</span></div>
+  <div class="bar" style="grid-template-columns:1fr"><i><u style="width:${c.fee?Math.min(100,paid/c.fee*100):0}%"></u></i></div>
+  <div class="mu">الاشتراك ${money(c.fee)}، ودفع ${money(paid)}، وباقي ${money(left)}${old?`، وعليه ${money(old)} من شهور فاتت (الإجمالي ${money(left+old)})`:''}</div>
+  <div class="row">الاشتراك الشهري <input class="num" type="number" data-cfee="${c.id}" value="${c.fee}"><button data-delc="${c.id}">حذف العميل</button></div>
+  ${acct.filter(a=>a.clientId===c.id&&a.kind==='sub'&&a.forMonth===m).map(a=>`<div class="mu">دفعة ${money(a.amount)} بتاريخ ${a.date}</div>`).join('')}${payRow(c,m,left)}`}).join('')||'<p class="mu">لسه مفيش عملاء.</p>'}
+ <h4>عميل جديد</h4><div class="row"><input class="grow" id="cn" placeholder="اسم العميل"><input class="num" id="cf" type="number" placeholder="الاشتراك"><input type="month" id="cs" value="${ym()}"><button class="pri" id="addC">إضافة</button></div></section>
+ <section><h3>تسجيل إيراد أو مصروف</h3><div class="row"><select id="et"><option value="deal">ربح صفقة أو مصلحة</option><option value="other">إيراد تاني</option><option value="out">مصروف</option></select><input class="num" id="ea" type="number" placeholder="المبلغ"><input class="grow" id="en" placeholder="الوصف (مثلاً إيجار، إعلانات)"><input type="date" id="ed" value="${today}"><button class="pri" id="addEn">سجل</button></div></section>
+ <section><h3>دفتر الشهر</h3>${ent.map(a=>{const c=a.clientId&&clients.find(x=>x.id===a.clientId);return `<div class="li"><span>${a.date} ${kind[a.kind]||''}${c?': '+esc(c.name)+' عن '+a.forMonth:a.note?': '+esc(a.note):''}</span><span><span class="chip ${a.type==='in'?'ok':'bad'}">${a.type==='in'?'+':'-'}${money(a.amount)}</span> <button data-dela="${a.id}">حذف</button></span></div>`}).join('')||'<p class="mu">مفيش قيود الشهر ده.</p>'}</section>`;
+}
+function bindAc(){
+ const day=key(new Date()),nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),add=o=>F.setDoc(F.doc(db,'acct',nid()),o).catch(fail);
+ $$('#am').forEach(x=>x.onchange=()=>{amonth=x.value||amonth;x.blur();render()});
+ $$('#addC').forEach(b=>b.onclick=()=>{const n=$('#cn').value.trim(),f=+$('#cf').value;if(!n||!(f>0))return alert('اكتب اسم العميل والاشتراك الشهري');F.setDoc(F.doc(db,'clients',nid()),{name:n,fee:f,since:$('#cs').value||ym()}).catch(fail)});
+ $$('[data-pay]').forEach(b=>b.onclick=()=>{const a=+b.parentElement.querySelector('.payamt').value;if(!(a>0))return alert('اكتب مبلغ الدفعة');add({type:'in',kind:'sub',clientId:b.dataset.pay,forMonth:b.dataset.m,amount:a,date:day,month:day.slice(0,7)})});
+ $$('[data-payall]').forEach(b=>b.onclick=()=>add({type:'in',kind:'sub',clientId:b.dataset.payall,forMonth:b.dataset.m,amount:+b.dataset.amt,date:day,month:day.slice(0,7)}));
+ $$('[data-cfee]').forEach(x=>x.onchange=()=>F.updateDoc(F.doc(db,'clients',x.dataset.cfee),{fee:Math.max(0,+x.value||0)}).catch(fail));
+ $$('[data-delc]').forEach(b=>b.onclick=()=>{if(confirm('حذف العميل؟ دفعاته القديمة هتفضل في الدفتر.'))F.deleteDoc(F.doc(db,'clients',b.dataset.delc)).catch(fail)});
+ $$('#addEn').forEach(b=>b.onclick=()=>{const t=$('#et').value,a=+$('#ea').value,d=$('#ed').value||day;if(!(a>0))return alert('اكتب المبلغ');add({type:t==='out'?'out':'in',kind:t,amount:a,note:$('#en').value.trim(),date:d,month:d.slice(0,7)})});
+ $$('[data-dela]').forEach(b=>b.onclick=()=>{if(confirm('حذف القيد ده؟'))F.deleteDoc(F.doc(db,'acct',b.dataset.dela)).catch(fail)});
+}
+// ===== السيلز =====
+const ST={new:'جديد',follow:'متابعة',think:'بيفكر',closed:'دخل صفقة',rej:'رفض'};
+const stCls=x=>x==='closed'?'ok':x==='rej'?'bad':'';
+const commOf=l=>l.status==='closed'?(+l.value||0)*(+l.rate||0)/100:0;
+const fixUrl=u=>!u?'':/^https?:/i.test(u)?u:'https://'+u;
+const mapOf=l=>fixUrl(l.map)||(l.loc?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.loc):'');
+const lnk=(u,t)=>u?`<a href="${esc(fixUrl(u))}" target="_blank" rel="noopener">${t}</a>`:'';
+const stOpts=cur=>Object.entries(ST).map(([k,v])=>`<option value="${k}" ${cur===k?'selected':''}>${v}</option>`).join('');
+function lstats(L,m){
+ const cl=L.filter(l=>l.status==='closed'&&l.cm===m);
+ return {n:L.length,c:L.filter(l=>l.status==='closed').length,t:L.filter(l=>l.status==='think').length,r:L.filter(l=>l.status==='rej').length,f:L.filter(l=>l.status==='new'||l.status==='follow').length,val:cl.reduce((s,l)=>s+(+l.value||0),0),ok:cl.filter(l=>l.approved).reduce((s,l)=>s+commOf(l),0),pend:cl.filter(l=>!l.approved).reduce((s,l)=>s+commOf(l),0)};
+}
+function saveLead(x,mode){
+ const id=x.dataset.lid,k=x.dataset.lf,l=leads.find(y=>y.id===id);if(!l)return;
+ const v=k==='value'?Math.max(0,+x.value||0):x.value.trim();
+ const up={[k]:v,upd:ym()};
+ if(k==='status'){
+  if(v==='closed'){
+   const el=document.querySelector(`[data-lid="${id}"][data-lf="value"]`),val=el?+el.value:+l.value;
+   if(!(val>0)){alert('اكتب قيمة الصفقة الأول');render();return}
+   up.value=val;up.closedAt=key(new Date());up.cm=ym();
+   if(mode==='owner')up.rate=(slist.find(z=>z.id===l.uid)||{}).rate||0;
+  }else{up.closedAt=null;up.cm=null}
+ }
+ if(mode!=='owner')up.rate=msales?.rate||0;
+ F.updateDoc(F.doc(db,'leads',id),up).catch(fail);
+}
+function bindLeads(mode){
+ $$('[data-lid]').forEach(x=>x.onchange=()=>saveLead(x,mode));
+ $$('[data-dell]').forEach(b=>b.onclick=()=>{if(confirm('حذف العميل ده؟'))F.deleteDoc(F.doc(db,'leads',b.dataset.dell)).catch(fail)});
+ $$('[data-appr]').forEach(b=>b.onclick=()=>{const l=leads.find(y=>y.id===b.dataset.appr);if(l)F.updateDoc(F.doc(db,'leads',l.id),{approved:!l.approved}).catch(fail)});
+ $$('[data-lfilt]').forEach(b=>b.onclick=()=>{lfil=b.dataset.lfilt;render()});
+ $$('[data-cmt]').forEach(b=>b.onclick=()=>{
+  const l=leads.find(y=>y.id===b.dataset.cmt),t=b.parentElement.querySelector('.cmin').value.trim();
+  if(!l||!t)return;
+  F.updateDoc(F.doc(db,'leads',l.id),{cmts:[...(l.cmts||[]),{by:me.uid,n:role==='owner'?'الأونر':(msm?.n||'مدير السيلز'),t,at:Date.now()}]}).catch(fail);
+ });
+}
+function leadCard(l){
+ const ro=l.status==='closed',f=(k,ph,type='text',cls='grow')=>`<input class="${cls}" type="${type}" data-lid="${l.id}" data-lf="${k}" placeholder="${ph}" value="${esc(l[k]??'')}" ${ro?'disabled':''}>`;
+ return `<section><div class="li"><b>${esc(l.name)}</b><span class="chip ${stCls(l.status)}">${ST[l.status]||''}${ro?(l.approved?' (معتمد)':' (قيد المراجعة)'):''}</span></div>
+ <div class="row">${f('biz','النشاط')}${f('contact','اسم المسؤول')}</div>
+ <div class="row">${f('phone','التليفون','tel')}${f('page','لينك الصفحة','url')}</div>
+ <div class="row">${f('loc','العنوان أو اللوكيشن')}${f('map','لينك الخرائط (اختياري)','url')}</div>
+ <div class="row">زيارة ${f('visit','','date','')} متابعة ${f('follow','','date','')}</div>
+ <div class="row"><select data-lid="${l.id}" data-lf="status" ${ro?'disabled':''}>${stOpts(l.status)}</select>قيمة الصفقة ${f('value','0','number','num')}</div>
+ <textarea rows="2" data-lid="${l.id}" data-lf="notes" placeholder="ملاحظات" ${ro?'disabled':''}>${esc(l.notes||'')}</textarea>${cmtList(l)}
+ <div class="row">${l.phone?`<a href="tel:${esc(l.phone)}">اتصال</a>`:''}${lnk(l.page,'الصفحة')}${lnk(mapOf(l),'الخريطة')}${ro?`<span class="mu">عمولتك ${money(commOf(l))} (${l.rate}%)</span>`:`<button data-dell="${l.id}">حذف</button>`}</div></section>`;
+}
+function salesView(r='sales'){
+ const m=smonth||(smonth=ym()),L=leads.filter(l=>l.uid===me.uid).sort((a,b)=>(b.created||'')>(a.created||'')?1:-1),st=lstats(L,m);
+ const P={
+ ld:()=>`<section><details><summary>+ عميل جديد</summary>
+  <div class="row"><input class="grow" id="ln" placeholder="اسم العميل أو الشركة"><input class="grow" id="lb" placeholder="النشاط"></div>
+  <div class="row"><input class="grow" id="lc" placeholder="اسم المسؤول"><input class="grow" id="lp" type="tel" placeholder="التليفون"></div>
+  <div class="row"><input class="grow" id="lg" placeholder="لينك الصفحة"><input class="grow" id="ll" placeholder="العنوان أو اللوكيشن"></div>
+  <div class="row"><input class="grow" id="lm" placeholder="لينك الخرائط (اختياري)">زيارة <input id="lv" type="date" value="${key(new Date())}"></div>
+  <div class="row"><select id="ls">${stOpts('new')}</select><button class="pri" id="addL">حفظ العميل</button></div></details></section>
+  <div class="fl">${['all',...Object.keys(ST)].map(k=>`<button data-lfilt="${k}" class="${lfil===k?'on':''}">${k==='all'?'الكل ('+L.length+')':ST[k]+' ('+L.filter(l=>l.status===k).length+')'}</button>`).join('')}</div>
+  <div class="cards">${L.filter(l=>lfil==='all'||l.status===lfil).map(leadCard).join('')||'<p class="mu">مفيش عملاء هنا. ضيف أول عميل زرته.</p>'}</div>`,
+ cm:()=>`<section><div class="row"><b>إحصائيات شهر</b><input type="month" id="sm" value="${m}" max="${ym()}"></div><div class="mu">نسبة عمولتك ${msales?.rate||0}% من قيمة كل صفقة بتقفلها.</div></section>
+  <div class="kpis">${kpi(st.n,'عملاء زرتهم')}${kpi(st.c,'دخلوا صفقة')}${kpi(st.t,'بيفكروا')}${kpi(st.r,'رفضوا')}${kpi(money(st.val),'قيمة صفقات الشهر')}${kpi(money(st.ok),'عمولة معتمدة','wide')}${kpi(money(st.pend),'عمولة قيد المراجعة')}</div>
+  <section><h3>صفقات الشهر</h3>${L.filter(l=>l.status==='closed'&&l.cm===m).map(l=>`<div class="li"><span>${esc(l.name)}، ${money(l.value)}</span><span class="chip ${l.approved?'ok':''}">${money(commOf(l))} ${l.approved?'معتمدة':'قيد المراجعة'}</span></div>`).join('')||'<p class="mu">مفيش صفقات الشهر ده.</p>'}</section>`};
+ root.innerHTML=shell(r,label(r),P[curPage(r)]());
+ bindLeads('sales');
+ $$('#sm').forEach(x=>x.onchange=()=>{smonth=x.value||smonth;x.blur();render()});
+ $$('#addL').forEach(b=>b.onclick=()=>{
+  const n=$('#ln').value.trim();if(!n)return alert('اكتب اسم العميل');
+  const v=id=>$(id).value.trim(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  F.setDoc(F.doc(db,'leads',id),{uid:me.uid,name:n,biz:v('#lb'),contact:v('#lc'),phone:v('#lp'),page:v('#lg'),loc:v('#ll'),map:v('#lm'),visit:$('#lv').value,follow:'',status:$('#ls').value,value:0,notes:'',approved:false,rate:msales?.rate||0,cm:null,closedAt:null,upd:ym(),created:key(new Date())}).catch(fail);
+ });
+}
+// ===== صفحة السيلز عند الأونر =====
+const cmtList=l=>(l.cmts||[]).length?`<div class="cmt">${l.cmts.map(c=>`<div><b>${esc(c.n||'')}:</b> ${esc(c.t)} <span class="mu">${new Date(c.at).toLocaleDateString('ar-EG')}</span></div>`).join('')}</div>`:'';
+const cmtBox=l=>`<div class="row"><input class="grow cmin" placeholder="اكتب تعليق للسيلز"><button data-cmt="${l.id}">علّق</button></div>`;
+function leadsTable(L,mode){
+ const own=mode==='owner';
+ return `<section style="overflow-x:auto"><table class="sh"><thead><tr><th>العميل</th><th>النشاط</th><th>المسؤول</th><th>التليفون</th><th>الصفحة</th><th>اللوكيشن</th><th>الزيارة</th><th>المتابعة</th><th>الحالة</th><th>القيمة</th>${own?'<th>العمولة</th>':''}<th>ملاحظات السيلز</th><th>تعليقات</th>${own?'<th></th>':''}</tr></thead><tbody>
+ ${L.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.biz||'')}</td><td>${esc(l.contact||'')}</td><td>${l.phone?`<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a>`:''}</td><td>${lnk(l.page,'فتح')}</td><td>${esc(l.loc||'')} ${lnk(mapOf(l),'خريطة')}</td><td>${l.visit||''}</td><td>${l.follow||''}</td>
+ <td>${own?`<select data-lid="${l.id}" data-lf="status">${stOpts(l.status)}</select>`:`<span class="chip ${stCls(l.status)}">${ST[l.status]||''}</span>`}</td>
+ <td>${own?`<input class="num" type="number" data-lid="${l.id}" data-lf="value" value="${l.value||0}">`:money(l.value||0)}</td>
+ ${own?`<td>${l.status==='closed'?`${money(commOf(l))} <button data-appr="${l.id}" class="${l.approved?'':'pri'}">${l.approved?'معتمدة ✓':'اعتماد'}</button>`:''}</td>`:''}
+ <td class="wr">${esc(l.notes||'')}</td><td class="wr">${cmtList(l)}${cmtBox(l)}</td>${own?`<td><button data-dell="${l.id}">حذف</button></td>`:''}</tr>`).join('')||'<tr><td colspan="14" class="mu">لسه مفيش عملاء.</td></tr>'}</tbody></table></section>`;
+}
+function salesPage(mode){
+ const own=mode==='owner',m=ym(),cur=selSales&&slist.find(x=>x.id===selSales);
+ if(cur){
+  const L=leads.filter(l=>l.uid===cur.id).sort((a,b)=>(b.visit||'')>(a.visit||'')?1:-1),st=lstats(L,m);
+  return `<section><div class="row"><button data-opensl="">رجوع للسيلز</button><h3 style="margin:0">شيت ${esc(cur.n)}</h3>${own?`<span class="chip">عمولة ${cur.rate}%</span>`:''}</div></section>
+  <div class="kpis">${kpi(st.n,'عملاء')}${kpi(st.c,'دخلوا صفقة')}${kpi(st.t,'بيفكروا')}${kpi(st.r,'رفضوا')}${kpi(st.f,'جداد ومتابعة')}${own?kpi(money(st.val),'قيمة صفقات الشهر')+kpi(money(st.ok),'عمولة معتمدة','wide')+kpi(money(st.pend),'قيد المراجعة','bad'):''}</div>${leadsTable(L,mode)}`;
+ }
+ return `${own?`<section><h3>سيلز جديد</h3><div class="row"><input class="grow" id="sn" placeholder="الاسم"><input class="grow" id="su" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"><input class="grow" id="sp" placeholder="باسورد 6 حروف على الأقل"><input class="num" id="sr" type="number" placeholder="نسبة العمولة %"><button class="pri" id="addSL">إضافة</button></div></section>`:''}
+ <div class="cards">${slist.filter(x=>own||x.id!==me?.uid).map(x=>{const L=leads.filter(l=>l.uid===x.id),st=lstats(L,m);return `<section><div class="row"><h3 style="margin:0">${esc(x.n)}</h3>${own?`<button data-delsl="${x.id}">حذف</button>`:''}</div>
+ ${own?`<div class="row">نسبة العمولة <input class="num" type="number" data-srate="${x.id}" value="${x.rate||0}">%</div>`:''}
+ <div class="mu">${st.n} عميل، دخل منهم ${st.c}، وبيفكر ${st.t}، ورفض ${st.r}، ومتابعة ${st.f}</div>
+ ${own?`<div class="mu">صفقات الشهر ${money(st.val)}، وعمولة معتمدة ${money(st.ok)}، وقيد المراجعة ${money(st.pend)}</div>`:''}
+ <div class="row"><button class="pri" data-opensl="${x.id}">افتح الشيت</button></div></section>`}).join('')||'<p class="mu">لسه مفيش سيلز.</p>'}</div>
+ ${own?`<section><h3>مدير السيلز</h3>${sgs.map(x=>`<div class="li"><span>${esc(x.n)}</span><span>يشتغل سيلز بنسبة <input class="num" type="number" data-sgrate="${x.id}" value="${(slist.find(z=>z.id===x.id)||{}).rate||0}">% <button data-delsg="${x.id}">إلغاء الصلاحية</button></span></div>`).join('')||'<p class="mu">لسه مفيش مدير سيلز.</p>'}<h4>مدير سيلز جديد</h4><div class="row"><input class="grow" id="gn" placeholder="الاسم"><input class="grow" id="gu" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"><input class="grow" id="gp" placeholder="باسورد 6 حروف على الأقل"><input class="num" id="gr" type="number" placeholder="عمولة %"><button class="pri" id="addSG">إضافة</button></div><div class="mu">بيشوف كل عملاء السيلز ويتابعهم ويكتب لهم تعليقات، ومش بيشوف عمولات غيره ولا المرتبات. ولو كتبت له نسبة عمولة بيشتغل سيلز كمان وتتحسبله عمولة على صفقاته (0 يلغيها).</div></section>`:''}`;
+}
+function followPage(){
+ const today=key(new Date()),sel=fsel||'all',nm=id=>slist.find(x=>x.id===id)?.n||'';
+ const L=leads.filter(l=>l.uid!==me.uid&&['new','follow','think'].includes(l.status)&&(sel==='all'||l.uid===sel)).sort((a,b)=>(a.follow||'9999')>(b.follow||'9999')?1:-1);
+ return `<section><div class="row"><b>العملاء اللي لسه ما اتحسموش</b><select id="fsel"><option value="all">كل السيلز</option>${slist.filter(x=>x.id!==me.uid).map(x=>`<option value="${x.id}" ${sel===x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div><div class="mu">جديد أو متابعة أو بيفكر، مرتبين بميعاد المتابعة.</div></section>
+ <div class="cards">${L.map(l=>`<section><div class="li"><b>${esc(l.name)}</b><span class="chip ${stCls(l.status)}">${ST[l.status]}</span></div>
+ <div class="mu">السيلز ${esc(nm(l.uid))}${l.biz?'، '+esc(l.biz):''}${l.contact?'، '+esc(l.contact):''}</div>
+ <div>${l.follow?(l.follow<today?`<span class="chip bad">متابعة متأخرة ${l.follow}</span>`:`<span class="chip">متابعة ${l.follow}</span>`):'<span class="mu">من غير ميعاد متابعة</span>'}</div>
+ ${l.notes?`<div class="mu">ملاحظات السيلز: ${esc(l.notes)}</div>`:''}
+ <div class="row">${l.phone?`<a href="tel:${esc(l.phone)}">اتصال</a>`:''}${lnk(l.page,'الصفحة')}${lnk(mapOf(l),'الخريطة')}</div>${cmtList(l)}${cmtBox(l)}</section>`).join('')||'<p class="mu">مفيش عملاء مفتوحين.</p>'}</div>`;
+}
+function smgrView(){
+ if(msales&&['ld','cm'].includes(curPage('smgr')))return salesView('smgr');
+ const P={sv:()=>salesPage('smgr'),fu:followPage};
+ root.innerHTML=shell('smgr',label('smgr'),P[curPage('smgr')]());
+ bindSales();bindLeads('smgr');
+ $$('#fsel').forEach(x=>x.onchange=()=>{fsel=x.value;x.blur();render()});
+}
+function bindSales(){
+ $$('[data-opensl]').forEach(b=>b.onclick=()=>{selSales=b.dataset.opensl||null;window.scrollTo(0,0);render()});
+ $$('[data-srate]').forEach(x=>x.onchange=()=>F.updateDoc(F.doc(db,'sales',x.dataset.srate),{rate:Math.min(100,Math.max(0,+x.value||0))}).catch(fail));
+ $$('[data-delsl]').forEach(b=>b.onclick=()=>{if(confirm('حذف السيلز ده؟ عملاءه هيفضلوا محفوظين.'))F.deleteDoc(F.doc(db,'sales',b.dataset.delsl)).catch(fail)});
+ $$('[data-sgrate]').forEach(x=>x.onchange=()=>{const id=x.dataset.sgrate,r=Math.min(100,Math.max(0,+x.value||0)),g=sgs.find(z=>z.id===id);(r>0?F.setDoc(F.doc(db,'sales',id),{n:g?.n||'',rate:r}):F.deleteDoc(F.doc(db,'sales',id))).catch(fail)});
+ $$('[data-delsg]').forEach(b=>b.onclick=()=>{if(confirm('إلغاء صلاحية مدير السيلز؟'))F.deleteDoc(F.doc(db,'smgrs',b.dataset.delsg)).catch(fail)});
+ $$('#addSG').forEach(b=>b.onclick=async()=>{
+  const n=$('#gn').value.trim(),u=$('#gu').value,pw=$('#gp').value;
+  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
+  const rt=Math.min(100,Math.max(0,+$('#gr').value||0));
+  try{const id=await newUser(u,pw);await F.setDoc(F.doc(db,'smgrs',id),{n});if(rt>0)await F.setDoc(F.doc(db,'sales',id),{n,rate:rt});alert('اتضاف')}catch(e){fail(e)}
+ });
+ $$('#addSL').forEach(b=>b.onclick=async()=>{
+  const n=$('#sn').value.trim(),u=$('#su').value,pw=$('#sp').value,r=Math.min(100,Math.max(0,+$('#sr').value||0));
+  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
+  try{await F.setDoc(F.doc(db,'sales',await newUser(u,pw)),{n,rate:r});alert('اتضاف')}catch(e){fail(e)}
+ });
+}
+function overview(){
+ const today=key(new Date()),E=emps.map(full);
+ const inToday=logs.filter(l=>l.in&&key(l.in)===today&&E.some(e=>e.id===l.uid));
+ const present=new Set(inToday.map(l=>l.uid)).size;
+ const T=E.flatMap(e=>dtVisible(e.id)),done=T.filter(t=>dtState(t)==='ok').length,bad=T.filter(t=>['late','missed'].includes(dtState(t)));
+ const total=E.reduce((s,e)=>s+calc(e).net,0);
+ return `<div class="kpis">${kpi(present+' من '+E.length,'حضروا النهارده')}${kpi(done+' من '+T.length,'تاسكات خلصت النهارده')}${kpi(bad.length,'تاسكات فاتت','bad')}${kpi(money(total),'مرتبات الشهر لحد دلوقتي','wide')}</div>
+ <section><h3>الحضور النهارده</h3>${E.map(e=>{const l=inToday.find(x=>x.uid===e.id);return `<div class="li"><span>${esc(e.n)}</span><span class="chip ${l?(l.out?'':'ok'):''}">${l?(l.out?'انصرف '+hm(l.out):'حاضر '+hm(l.in)):'لسه'}</span></div>`}).join('')||'<p class="mu">لسه مفيش موظفين. ضيفهم من صفحة الموظفين.</p>'}</section>
+ ${bad.length?`<section><h3>محتاجة متابعة</h3>${bad.map(t=>`<div class="li"><span>${esc(empName(t.uid))}: ${esc(t.title)}</span><span class="chip bad">${dtState(t)==='late'?'خلص متأخر':'فات الوقت'}</span></div>`).join('')}</section>`:''}`;
+}
+function admin(){
+ archive();
+ const f=field,total=cfg.items.reduce((a,i)=>a+i.w,0);
+ const P={mt:msgPage,ov:overview,ac:accounting,sl:()=>salesPage('owner'),br:()=>brief('owner'),dt:()=>dtBox('owner'),
+ emp:()=>`<section><h3>موظف جديد</h3><div class="row"><input class="grow" id="nn" placeholder="الاسم"><input class="grow" id="nu" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"><input class="grow" id="np" placeholder="باسورد 6 حروف على الأقل"><button class="pri" id="addE">إضافة</button></div></section>
+ <div class="cards">${emps.map(full).map(e=>`<section><div class="row">${f(e.id,'n',e.n,'text','grow')}<button data-delemp="${e.id}">حذف الموظف</button></div><div class="row">مرتب ${f(e.id,'s',e.s)} خصم كل تاسك ${f(e.id,'pen',e.pen||0)}</div><div class="row">من ${f(e.id,'from',e.from,'time','')} إلى ${f(e.id,'to',e.to,'time','')}</div><div class="row">أقل تاسكات في اليوم ${f(e.id,'min',e.min)}</div>${reqBox(e)}<h4>مرتب الشهر</h4>${summary(e)}${history(e,'owner')}</section>`).join('')}</div>`,
+ mg:()=>`<section><h3>مدير جديد</h3><div class="row"><input class="grow" id="mn" placeholder="الاسم"><input class="grow" id="mu" placeholder="اسم المستخدم" autocapitalize="off"><input class="grow" id="mp" placeholder="باسورد 6 حروف على الأقل"><button class="pri" id="addM">إضافة مدير</button></div></section>
+ <div class="cards">${mgrs.map(m=>`<section><div class="row"><h3 style="margin:0">${esc(m.n)}</h3><button data-mgr="${m.id}">إلغاء الصلاحية</button></div><div class="mu">تاسكاته كل يوم (كل تاسك في سطر)</div><textarea rows="3" data-mid="${m.id}">${esc((m.req||[]).join('\n'))}</textarea>${mlogs.filter(x=>x.uid===m.id).sort((a,b)=>b.day>a.day?1:-1).slice(0,7).map(x=>`<div class="li"><span>${x.day}</span><span class="chip ${(m.req||[]).every(t=>x.did?.includes(t))?'ok':'bad'}">${(x.did||[]).filter(t=>(m.req||[]).includes(t)).length} من ${(m.req||[]).length}</span></div>`).join('')}</section>`).join('')||'<p class="mu">لسه مفيش مديرين.</p>'}</div>`,
+ pay:()=>`${payrollBox()}<section><h3>توزيع المرتب على البنود</h3><div class="row">أيام الشغل في الشهر <input class="num" type="number" id="days" value="${cfg.days}"></div>${cfg.items.map((it,i)=>`<div class="row"><input class="grow" data-i="${i}" data-f="n" value="${esc(it.n)}"><input class="num" type="number" data-i="${i}" data-f="w" value="${it.w}">%${it.k?'':`<button data-del="${i}">حذف</button>`}</div>`).join('')}<div class="${total===100?'mu':'chip bad'}">المجموع ${total}%${total!==100?' ولازم يبقى 100%':''}</div><div class="row"><button id="addI">أضف بند</button></div></section>`};
+ root.innerHTML=shell('owner',label('owner'),P[curPage('owner')]());
+ const saveCfg=()=>F.setDoc(F.doc(db,'config','main'),cfg).catch(fail);
+ $$('#days').forEach(x=>x.onchange=ev=>{cfg.days=+ev.target.value>0?+ev.target.value:26;saveCfg()});
+ $$('[data-i]').forEach(x=>x.onchange=()=>{cfg.items[x.dataset.i][x.dataset.f]=x.dataset.f==='w'?Math.max(0,+x.value||0):x.value;saveCfg()});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{cfg.items.splice(b.dataset.del,1);saveCfg()});
+ $$('#addI').forEach(b=>b.onclick=()=>{cfg.items.push({n:'بند جديد',w:0,k:''});saveCfg()});
+ bind();bindDT();bindAc();bindSales();bindLeads('owner');bindMsg();
+ $$('#addM').forEach(b=>b.onclick=async()=>{
+  const n=$('#mn').value.trim(),u=$('#mu').value,p=$('#mp').value;
+  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
+  try{await F.setDoc(F.doc(db,'mgrs',await newUser(u,p)),{n,req:[]});alert('اتضاف')}catch(e){fail(e)}
+ });
+ $$('[data-mid]').forEach(x=>x.onchange=()=>F.updateDoc(F.doc(db,'mgrs',x.dataset.mid),{req:x.value.split('\n').map(t=>t.trim()).filter(Boolean)}).catch(fail));
+ $$('[data-mgr]').forEach(b=>b.onclick=()=>F.deleteDoc(F.doc(db,'mgrs',b.dataset.mgr)).catch(fail));
+ $$('[data-delemp]').forEach(b=>b.onclick=async()=>{
+  const id=b.dataset.delemp,e=emps.find(x=>x.id===id);
+  if(!confirm('حذف '+(e?.n||'الموظف')+'؟ هيتشال من الموقع، وسجل مرتباته القديم هيفضل محفوظ.'))return;
+  try{await F.deleteDoc(F.doc(db,'emps',id));await F.deleteDoc(F.doc(db,'pay',id))}catch(err){fail(err)}
+ });
+ $$('#addE').forEach(b=>b.onclick=async()=>{
+  const n=$('#nn').value.trim(),u=$('#nu').value,p=$('#np').value;
+  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
+  try{
+   const id=await newUser(u,p);
+   await F.setDoc(F.doc(db,'pay',id),{s:0,pen:100});
+   await F.setDoc(F.doc(db,'emps',id),{n,from:'09:00',to:'17:00',min:4,req:[]});
+   alert('اتضاف');
+  }catch(e){fail(e)}
+ });
+}
+
+const read=d=>{const x=d.data({serverTimestamps:'estimate'});return{...x,id:d.id,in:x.in?.toDate?.(),out:x.out?.toDate?.(),addedAt:x.addedAt?.toDate?.(),doneAt:x.doneAt?.toDate?.()}};
+A.onAuthStateChanged(auth,user=>{
+ subs.forEach(x=>x());subs=[];me=user;cfg=structuredClone(DEF);emps=[];logs=[];pays={};mgrs=[];mlogs=[];mine=null;role=null;payroll={};got=new Set();dtasks=[];acct=[];clients=[];leads=[];slist=[];msales=null;sgs=[];msm=null;selSales=null;page='';
+ render();
+ if(!user)return;
+ const on=(ref,fn)=>subs.push(F.onSnapshot(ref,x=>{fn(x);later()},fail));
+ const all=()=>{
+  // الأونر محتاج الشهر اللي فات كمان عشان يقفله
+  on(F.collection(db,'emps'),x=>{emps=x.docs.map(read);got.add('emps')});
+  // الشهر الحالي بس، عشان القراءة تفضل قليلة
+  const t=new Date(),start=new Date(t.getFullYear(),t.getMonth()-(isAdmin()?1:0),1);
+  on(F.query(F.collection(db,'logs'),F.where('in','>=',start)),x=>{logs=x.docs.map(read);got.add('logs')});
+  on(F.query(F.collection(db,'dtasks'),F.where('day','>=',key(start))),x=>{dtasks=x.docs.map(read);got.add('dt')});
+ };
+ on(F.doc(db,'notes','daily'),x=>{dm=x.exists()?x.data():null;dmReady=true});
+ const config=()=>on(F.doc(db,'config','main'),x=>{if(x.exists())cfg=x.data();got.add('cfg')});
+ if(isAdmin()){
+  role='owner';config();all();
+  on(F.collection(db,'pay'),x=>{pays=Object.fromEntries(x.docs.map(d=>[d.id,d.data()]));got.add('pay')});
+  on(F.collection(db,'payroll'),x=>{payroll=Object.fromEntries(x.docs.map(d=>[d.id,d.data()]));got.add('payroll')});
+  on(F.query(F.collection(db,'acct'),F.where('month','>=',ym(11))),x=>{acct=x.docs.map(read);got.add('ac')});
+  on(F.collection(db,'clients'),x=>{clients=x.docs.map(read);got.add('cl')});
+  on(F.collection(db,'sales'),x=>{slist=x.docs.map(read);got.add('sl')});
+  on(F.query(F.collection(db,'leads'),F.where('upd','>=',ym(11))),x=>{leads=x.docs.map(read);got.add('ld')});
+  on(F.collection(db,'smgrs'),x=>{sgs=x.docs.map(read);got.add('sg')});
+  on(F.collection(db,'mgrs'),x=>mgrs=x.docs.map(read));
+  on(F.query(F.collection(db,'mlogs'),F.where('day','>=',key(new Date(Date.now()-7*864e5)))),x=>mlogs=x.docs.map(read));
+  return;
+ }
+ const fl={};
+ const decide=()=>{
+  if(fl.m===undefined||fl.s===undefined||fl.g===undefined)return;
+  const next=fl.g?'smgr':fl.s?'sales':fl.m?'mgr':'emp';
+  if(role===next)return;
+  // لو الصلاحية اتغيرت يعمل دخول من جديد
+  if(role){A.signOut(auth);return}
+  role=next;
+  if(role==='smgr'){
+   on(F.collection(db,'sales'),x=>{slist=x.docs.map(read)});
+   on(F.query(F.collection(db,'leads'),F.where('upd','>=',ym(11))),x=>{leads=x.docs.map(read)});
+   return;
+  }
+  if(role==='sales'){
+   on(F.query(F.collection(db,'leads'),F.where('uid','==',user.uid)),d=>leads=d.docs.map(read));
+   return;
+  }
+  if(role==='mgr'){
+   all();
+   on(F.query(F.collection(db,'mlogs'),F.where('uid','==',user.uid)),d=>mlogs=d.docs.map(read));
+   return;
+  }
+  config();
+  on(F.doc(db,'emps',user.uid),d=>emps=d.exists()?[read(d)]:[]);
+  on(F.doc(db,'pay',user.uid),d=>pays=d.exists()?{[user.uid]:d.data()}:{});
+  on(F.query(F.collection(db,'logs'),F.where('uid','==',user.uid)),d=>logs=d.docs.map(read));
+  on(F.query(F.collection(db,'dtasks'),F.where('uid','==',user.uid),F.where('month','in',[ym(),ym(1)])),d=>dtasks=d.docs.map(read));
+ };
+ on(F.doc(db,'mgrs',user.uid),x=>{mine=x.exists()?read(x):null;fl.m=x.exists();decide()});
+ on(F.doc(db,'sales',user.uid),x=>{msales=x.exists()?read(x):null;fl.s=x.exists();decide()});
+ on(F.doc(db,'smgrs',user.uid),x=>{msm=x.exists()?read(x):null;fl.g=x.exists();decide()});
+});
+// العدّاد بيتحدث كل ثانية، والحالات (فات الوقت) كل نص دقيقة
+setInterval(()=>document.querySelectorAll('.cd').forEach(el=>{const r=+el.dataset.dl-Date.now();el.textContent=r>0?'باقي '+fmt(r):'الوقت خلص'}),1000);
+setInterval(()=>me&&later(),30000);
+</script>
+</body>
+</html>
