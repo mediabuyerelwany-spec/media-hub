@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميديا هب OS | نظام إدارة المهام والعملاء</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        latin: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        surface: {
+                            light: '#f8fafc',
+                            cardLight: '#ffffff',
+                            dark: '#09090b',
+                            cardDark: '#121215',
+                            borderDark: '#27272a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-num {
+            font-family: 'Poppins', 'Tajawal', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a1a1aa55;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1aa99;
+        }
+        /* Smooth animations */
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface-light text-zinc-900 dark:bg-surface-dark dark:text-zinc-100 transition-colors duration-200 min-h-screen flex overflow-x-hidden">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-50 h-screen w-64 bg-white dark:bg-surface-cardDark border-l border-zinc-200 dark:border-surface-borderDark flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+        <!-- Brand Logo -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-surface-borderDark">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base leading-none tracking-tight">ميديا هب <span class="font-num text-indigo-500">OS</span></h1>
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">نظام التشغيل الداخلي</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+            <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>تركيز النهارده</span>
+            </button>
+            <button onclick="switchView('tasks')" data-nav="tasks" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="kanban-square" class="w-4 h-4"></i>
+                <span>لوحة المهام</span>
+                <span id="navTasksCount" class="mr-auto font-num text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold">0</span>
+            </button>
+            <button onclick="switchView('clients')" data-nav="clients" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                <span>العملاء والهوية</span>
+            </button>
+            <button onclick="switchView('calendar')" data-nav="calendar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <span>جدول التصوير والمحتوى</span>
+            </button>
+            <button onclick="toggleChatModal()" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>الشات المباشر</span>
+            </button>
+            <button onclick="switchView('performance')" data-nav="performance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="trophy" class="w-4 h-4"></i>
+                <span>الأداء ولوحة الشرف</span>
+            </button>
+        </nav>
+
+        <!-- Bottom Action -->
+        <div class="p-3 border-t border-zinc-200 dark:border-surface-borderDark space-y-2">
+            <button onclick="openTaskModal()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>مهمة جديدة</span>
+            </button>
+            <button onclick="resetDemoData()" class="w-full py-1.5 px-3 rounded-lg text-[11px] text-zinc-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>إعادة ضبط البيانات التجريبية</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header class="sticky top-0 z-30 h-16 px-4 lg:px-6 bg-white/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle" class="text-base lg:text-lg font-bold">تركيز النهارده</h2>
+                    <p id="currentDateText" class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Quick Add (Header) -->
+                <button onclick="openTaskModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:border-indigo-500 text-xs font-medium transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-indigo-500"></i>
+                    <span>إضافة سريعة</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" title="تبديل المظهر" class="p-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-600"></i>
+                </button>
+
+                <!-- Notifications -->
+                <div class="relative">
+                    <button onclick="toggleNotifications()" class="relative p-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                        <span id="notifDot" class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-surface-dark"></span>
+                    </button>
+                    <!-- Dropdown -->
+                    <div id="notifDropdown" class="hidden absolute left-0 mt-2 w-80 max-w-[90vw] bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl shadow-xl overflow-hidden z-50">
+                        <div class="px-4 py-3 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+                            <span class="font-bold text-sm">الإشعارات</span>
+                            <button onclick="clearNotifs()" class="text-[11px] text-indigo-500 hover:underline">تحديد الكل كمقروء</button>
+                        </div>
+                        <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800"></div>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center gap-2.5 pr-2 border-r border-zinc-200 dark:border-surface-borderDark">
+                    <div class="hidden md:block text-left">
+                        <p class="text-xs font-bold leading-none">أحمد مالك</p>
+                        <p class="text-[10px] text-zinc-500 mt-1">مدير إبداعي</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center justify-center border border-indigo-500/20">
+                        أم
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- View Container -->
+        <main class="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto">
+            <!-- VIEW 1: DASHBOARD -->
+            <section id="view-dashboard" class="view-section fade-in space-y-6">
+                <!-- KPIs -->
+                <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <!-- Today's Focus -->
+                    <div class="xl:col-span-2 bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+                                    تركيز النهارده (العاجل والمتأخر)
+                                </h3>
+                                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">المهام التي تحتاج متابعة أو تسليم فوري</p>
+                            </div>
+                            <button onclick="switchView('tasks')" class="text-xs text-indigo-500 hover:underline font-medium">عرض الكل</button>
+                        </div>
+                        <div id="focusTasksList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Mini Status Breakdown & Team Pulse -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5">
+                            <h3 class="font-bold text-base mb-4">توزيع المهام حسب المرحلة</h3>
+                            <div id="pipelineSummaryBars" class="space-y-3"></div>
+                        </div>
+
+                        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-base">أقرب مواعيد التصوير</h3>
+                                <button onclick="switchView('calendar')" class="text-xs text-indigo-500 hover:underline">الجدول</button>
+                            </div>
+                            <div id="upcomingShootsMini" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: TASKS PIPELINE -->
+            <section id="view-tasks" class="view-section hidden fade-in space-y-5">
+                <!-- Filters Bar -->
+                <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                        <div class="relative min-w-[180px] flex-1 sm:flex-initial">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="filterSearch" oninput="renderTasks()" placeholder="بحث في المهام..." class="w-full pr-9 pl-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <select id="filterClient" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="all">كل العملاء</option>
+                        </select>
+                        <select id="filterType" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="all">كل الأنواع</option>
+                            <option value="تصوير">تصوير</option>
+                            <option value="مونتاج">مونتاج</option>
+                            <option value="تصميم">تصميم</option>
+                            <option value="إعلانات">إعلانات</option>
+                            <option value="موديريشن">موديريشن</option>
+                        </select>
+                        <select id="filterPriority" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="all">كل الأولويات</option>
+                            <option value="عاجل">عاجل</option>
+                            <option value="مرتفع">مرتفع</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="منخفض">منخفض</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+                            <button onclick="setTaskViewMode('kanban')" id="btnKanban" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
+                                <span>Kanban</span>
+                            </button>
+                            <button onclick="setTaskViewMode('list')" id="btnList" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                                <span>قائمة</span>
+                            </button>
+                        </div>
+                        <button onclick="openTaskModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>مهمة جديدة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanban Container -->
+                <div id="kanbanBoard" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-start"></div>
+
+                <!-- List Container -->
+                <div id="listViewContainer" class="hidden bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-zinc-50 dark:bg-zinc-900/70 text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-surface-borderDark">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold">المهمة</th>
+                                    <th class="px-4 py-3 font-semibold">العميل</th>
+                                    <th class="px-4 py-3 font-semibold">المسؤول</th>
+                                    <th class="px-4 py-3 font-semibold">النوع</th>
+                                    <th class="px-4 py-3 font-semibold">الأولوية</th>
+                                    <th class="px-4 py-3 font-semibold">الحالة</th>
+                                    <th class="px-4 py-3 font-semibold">الديدلاين</th>
+                                    <th class="px-4 py-3 font-semibold">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tasksTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800/70"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: CLIENTS HUB -->
+            <section id="view-clients" class="view-section hidden fade-in space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-lg">مكتبة بيانات العملاء والهوية البصرية</h3>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">اضغط على أي كود لون لنسخه مباشرة، وتابع عدد المهام المفتوحة والمكتملة لكل عميل.</p>
+                    </div>
+                </div>
+                <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- VIEW 4: CONTENT CALENDAR -->
+            <section id="view-calendar" class="view-section hidden fade-in space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-lg">جدول التصوير والمحتوى — <span id="calMonthLabel">ديسمبر 2026</span></h3>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">مواعيد النزول والتصوير وتسليم الريلز لجميع العملاء</p>
+                    </div>
+                    <button onclick="openEventModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>إضافة موعد تصوير / تسليم</span>
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-4 overflow-x-auto">
+                    <div class="min-w-[700px]">
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-3">
+                            <div>السبت</div><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div>
+                        </div>
+                        <div id="calendarGrid" class="grid grid-cols-7 gap-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: TEAM PERFORMANCE -->
+            <section id="view-performance" class="view-section hidden fade-in space-y-6">
+                <div>
+                    <h3 class="font-bold text-lg">أداء الفريق ولوحة الشرف (XP)</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400">تُحسب نقاط الإنجاز تلقائياً بناءً على المهام المكتملة والالتزام بالديدلاين.</p>
+                </div>
+                <div id="performanceGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: TASK CREATE / EDIT -->
+    <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+                <h3 id="taskModalTitle" class="font-bold text-base">مهمة جديدة</h3>
+                <button onclick="closeTaskModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="taskIdInput">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">عنوان المهمة *</label>
+                    <input type="text" id="taskTitleInput" placeholder="مثال: مونتاج ريلز إطلاق الكولكشن الجديد..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">العميل</label>
+                        <select id="taskClientInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">الموظف المسؤول</label>
+                        <select id="taskAssigneeInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">نوع المهمة</label>
+                        <select id="taskTypeInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="تصوير">تصوير</option>
+                            <option value="مونتاج">مونتاج</option>
+                            <option value="تصميم">تصميم</option>
+                            <option value="إعلانات">إعلانات</option>
+                            <option value="موديريشن">موديريشن</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">الأولوية</label>
+                        <select id="taskPriorityInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="عاجل">عاجل</option>
+                            <option value="مرتفع">مرتفع</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="منخفض">منخفض</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">المرحلة (الحالة)</label>
+                        <select id="taskStatusInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="جديد">جديد</option>
+                            <option value="شغال عليه">شغال عليه</option>
+                            <option value="بانتظار مراجعة">بانتظار مراجعة</option>
+                            <option value="تعديل">تعديل</option>
+                            <option value="معتمد / اتسلم">معتمد / اتسلم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">الديدلاين</label>
+                        <input type="date" id="taskDueDateInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500 font-num">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                        <i data-lucide="link-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        رابط التسليم (Google Drive / Frame.io / Video Link)
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="url" id="taskLinkInput" placeholder="https://drive.google.com/..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500 font-num text-left" dir="ltr">
+                        <a id="taskLinkOpenBtn" href="#" target="_blank" class="hidden px-3.5 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-indigo-500 hover:text-white transition-colors items-center justify-center">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Comments / Revisions Thread -->
+                <div id="commentsSection" class="hidden pt-3 border-t border-zinc-200 dark:border-surface-borderDark space-y-3">
+                    <h4 class="text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        سجل الملاحظات والتعديلات (Revisions)
+                    </h4>
+                    <div id="taskCommentsList" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="newCommentInput" placeholder="اكتب ملاحظة تعديل أو اعتماد..." class="flex-1 px-3.5 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                        <button type="button" onclick="addCommentToTask()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">إرسال</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3.5 border-t border-zinc-200 dark:border-surface-borderDark flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
+                <button id="deleteTaskBtn" onclick="deleteCurrentTask()" class="hidden px-3.5 py-2 rounded-xl text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span>حذف المهمة</span>
+                </button>
+                <div class="flex items-center gap-2 mr-auto">
+                    <button onclick="closeTaskModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800">إلغاء</button>
+                    <button onclick="saveTask()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">حفظ المهمة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD CALENDAR EVENT -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+            <div class="px-5 py-4 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+                <h3 class="font-bold text-base">إضافة موعد تصوير / تسليم</h3>
+                <button onclick="closeEventModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">عنوان الموعد *</label>
+                    <input type="text" id="eventTitleInput" placeholder="مثال: يوم تصوير ريلز الجراج" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">العميل</label>
+                        <select id="eventClientInput" class="w-full px-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">النوع</label>
+                        <select id="eventTypeInput" class="w-full px-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+                            <option value="تصوير">يوم تصوير</option>
+                            <option value="تسليم">تسليم ريلز</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">اليوم (ديسمبر 2026)</label>
+                    <input type="number" id="eventDayInput" min="1" max="31" value="22" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark font-num">
+                </div>
+            </div>
+            <div class="px-5 py-3.5 border-t border-zinc-200 dark:border-surface-borderDark flex justify-end gap-2">
+                <button onclick="closeEventModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark text-xs font-semibold">إلغاء</button>
+                <button onclick="saveEvent()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">إضافة للجدول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 left-5 z-[60] hidden items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold shadow-xl">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMsg">تم الحفظ بنجاح</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'media_hub_os_v1';
+        const TODAY_STR = '2026-12-21';
+
+        const STATUSES = ['جديد', 'شغال عليه', 'بانتظار مراجعة', 'تعديل', 'معتمد / اتسلم'];
+
+        const STATUS_STYLES = {
+            'جديد': 'bg-zinc-500/10 text-zinc-600 dark:text-zinc-300 border-zinc-500/20',
+            'شغال عليه': 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+            'بانتظار مراجعة': 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+            'تعديل': 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
+            'معتمد / اتسلم': 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+        };
+
+        const PRIORITY_STYLES = {
+            'عاجل': 'bg-rose-500/15 text-rose-600 dark:text-rose-400',
+            'مرتفع': 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+            'متوسط': 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400',
+            'منخفض': 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-400'
+        };
+
+        const DEFAULT_DATA = {
+            team: [
+                { id: 'u1', name: 'كريم أشرف', role: 'Video Editor', avatar: 'كأ', xp: 1420, onTimeRate: 94 },
+                { id: 'u2', name: 'سلمى طارق', role: 'Art Director', avatar: 'سط', xp: 1280, onTimeRate: 91 },
+                { id: 'u3', name: 'يوسف نبيل', role: 'DOP / Videographer', avatar: 'ين', xp: 1150, onTimeRate: 88 },
+                { id: 'u4', name: 'منة الله علي', role: 'Media Buyer', avatar: 'مع', xp: 1090, onTimeRate: 96 },
+                { id: 'u5', name: 'عمر خالد', role: 'Moderator', avatar: 'عخ', xp: 940, onTimeRate: 89 }
+            ],
+            clients: [
+                {
+                    id: 'PEAK',
+                    name: 'PEAK',
+                    package: 'باقة النمو الشاملة (Full Management)',
+                    colors: ['#0F172A', '#3B82F6', '#F8FAFC'],
+                    tone: 'حماسي، احترافي، وموجه للأداء العالي والنتائج السريعة.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#3B82F6'
+                },
+                {
+                    id: 'Play Kingdom',
+                    name: 'Play Kingdom',
+                    package: 'باقة الريلز والإنتاج المرئي',
+                    colors: ['#7C3AED', '#FACC15', '#18181B'],
+                    tone: 'مرح، شبابي، طاقة عالية مع استخدام لغة عصرية بسيطة.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#7C3AED'
+                },
+                {
+                    id: 'الجراج',
+                    name: 'الجراج',
+                    package: 'إدارة حسابات + تصوير ميداني',
+                    colors: ['#DC2626', '#111827', '#E5E7EB'],
+                    tone: 'قوي، مباشر، خبرة في عالم السيارات والتعديل.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#DC2626'
+                },
+                {
+                    id: 'Road Devils',
+                    name: 'Road Devils',
+                    package: 'باقة الإعلانات الممولة والمحتوى',
+                    colors: ['#EA580C', '#09090B', '#F4F4F5'],
+                    tone: 'جريء، مغامر، يخاطب عشاق الطرق والسرعة.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#EA580C'
+                },
+                {
+                    id: 'حسن شاهين',
+                    name: 'حسن شاهين',
+                    package: 'إدارة براند شخصي (Personal Brand)',
+                    colors: ['#059669', '#064E3B', '#ECFDF5'],
+                    tone: 'موثوق، تعليمي، قريب من الجمهور بأسلوب قصصي.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#059669'
+                }
+            ],
+            tasks: [
+                {
+                    id: 't1',
+                    title: 'مونتاج ريل إطلاق عرض الشتاء',
+                    client: 'PEAK',
+                    assignee: 'كريم أشرف',
+                    type: 'مونتاج',
+                    priority: 'عاجل',
+                    status: 'بانتظار مراجعة',
+                    dueDate: '2026-12-21',
+                    link: 'https://drive.google.com/file/d/demo1',
+                    comments: [
+                        { author: 'كريم أشرف', text: 'تم رفع النسخة الأولى مع التلوين والمؤثرات الصوتية.', time: 'منذ ساعتين' }
+                    ]
+                },
+                {
+                    id: 't2',
+                    title: 'تصميم كاروسيل نصائح العناية بالسيارات',
+                    client: 'الجراج',
+                    assignee: 'سلمى طارق',
+                    type: 'تصميم',
+                    priority: 'مرتفع',
+                    status: 'تعديل',
+                    dueDate: '2026-12-20',
+                    link: 'https://drive.google.com/file/d/demo2',
+                    comments: [
+                        { author: 'أحمد مالك', text: 'اللوجو في السلايد التالت محتاج يكبر شوية وتغيير لون الخط للأبيض.', time: 'منذ 4 ساعات' }
+                    ]
+                },
+                {
+                    id: 't3',
+                    title: 'يوم تصوير إيفنت البطولة',
+                    client: 'Play Kingdom',
+                    assignee: 'يوسف نبيل',
+                    type: 'تصوير',
+                    priority: 'عاجل',
+                    status: 'شغال عليه',
+                    dueDate: '2026-12-21',
+                    link: '',
+                    comments: []
+                },
+                {
+                    id: 't4',
+                    title: 'إطلاق حملة رسائل جديدة على ميتا',
+                    client: 'Road Devils',
+                    assignee: 'منة الله علي',
+                    type: 'إعلانات',
+                    priority: 'مرتفع',
+                    status: 'معتمد / اتسلم',
+                    dueDate: '2026-12-19',
+                    link: 'https://adsmanager.facebook.com',
+                    comments: [
+                        { author: 'أحمد مالك', text: 'ممتاز جداً، تم الاعتماد وتشغيل الحملة.', time: 'أمس' }
+                    ]
+                },
+                {
+                    id: 't5',
+                    title: 'كتابة ردود الأسئلة الشائعة للرسائل',
+                    client: 'حسن شاهين',
+                    assignee: 'عمر خالد',
+                    type: 'موديريشن',
+                    priority: 'متوسط',
+                    status: 'جديد',
+                    dueDate: '2026-12-24',
+                    link: '',
+                    comments: []
+                },
+                {
+                    id: 't6',
+                    title: 'مونتاج بودكاست حلقة 12 (شورتس)',
+                    client: 'حسن شاهين',
+                    assignee: 'كريم أشرف',
+                    type: 'مونتاج',
+                    priority: 'مرتفع',
+                    status: 'شغال عليه',
+                    dueDate: '2026-12-22',
+                    link: '',
+                    comments: []
+                }
+            ],
+            events: [
+                { id: 'e1', day: 21, title: 'تصوير إيفنت Play Kingdom', client: 'Play Kingdom', type: 'تصوير' },
+                { id: 'e2', day: 23, title: 'تسليم 4 ريلز PEAK', client: 'PEAK', type: 'تسليم' },
+                { id: 'e3', day: 25, title: 'يوم تصوير الجراج', client: 'الجراج', type: 'تصوير' },
+                { id: 'e4', day: 28, title: 'تسليم خطة محتوى Road Devils', client: 'Road Devils', type: 'تسليم' }
+            ],
+            notifications: [
+                { id: 'n1', text: 'كريم أشرف رفع نسخة المراجعة لمهمة PEAK', time: 'منذ ساعتين', read: false },
+                { id: 'n2', text: 'تذكير: مهمة الجراج متأخرة عن الديدلاين', time: 'منذ 5 ساعات', read: false },
+                { id: 'n3', text: 'تم اعتماد حملة Road Devils بنجاح', time: 'أمس', read: true }
+            ]
+        };
+
+        let state = loadState();
+        let currentView = 'dashboard';
+        let taskViewMode = 'kanban';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+            } catch {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function resetDemoData() {
+            state = structuredClone(DEFAULT_DATA);
+            saveState();
+            renderAll();
+            showToast('تمت إعادة ضبط البيانات التجريبية بنجاح');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('media_hub_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('media_hub_theme');
+            if (saved === 'light') document.documentElement.classList.remove('dark');
+            else document.documentElement.classList.add('dark');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('hidden');
+        }
+
+        function switchView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'تركيز النهارده',
+                tasks: 'لوحة المهام (Pipeline)',
+                clients: 'العملاء وملفات الهوية',
+                calendar: 'جدول التصوير والمحتوى',
+                performance: 'الأداء ولوحة الشرف'
+            };
+            document.getElementById('pageTitle').textContent = titles[view];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === view) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 transition-all';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-all';
+                }
+            });
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('translate-x-full');
+                document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+
+            renderAll();
+        }
+
+        function setTaskViewMode(mode) {
+            taskViewMode = mode;
+            renderTasks();
+        }
+
+        function populateSelects() {
+            const clientFilter = document.getElementById('filterClient');
+            const taskClient = document.getElementById('taskClientInput');
+            const eventClient = document.getElementById('eventClientInput');
+            const taskAssignee = document.getElementById('taskAssigneeInput');
+
+            const curClient = clientFilter.value;
+            clientFilter.innerHTML = '<option value="all">كل العملاء</option>' +
+                state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            clientFilter.value = curClient || 'all';
+
+            taskClient.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            eventClient.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            taskAssignee.innerHTML = state.team.map(u => `<option value="${u.name}">${u.name} (${u.role})</option>`).join('');
+        }
+
+        function renderAll() {
+            populateSelects();
+            renderNotifications();
+            document.getElementById('navTasksCount').textContent = state.tasks.filter(t => t.status !== 'معتمد / اتسلم').length;
+
+            if (currentView === 'dashboard') renderDashboard();
+            if (currentView === 'tasks') renderTasks();
+            if (currentView === 'clients') renderClients();
+            if (currentView === 'calendar') renderCalendar();
+            if (currentView === 'performance') renderPerformance();
+
+            lucide.createIcons();
+        }
+
+        function renderDashboard() {
+            const total = state.tasks.length;
+            const todayTasks = state.tasks.filter(t => t.dueDate === TODAY_STR && t.status !== 'معتمد / اتسلم').length;
+            const reviewTasks = state.tasks.filter(t => t.status === 'بانتظار مراجعة').length;
+            const overdueTasks = state.tasks.filter(t => t.dueDate < TODAY_STR && t.status !== 'معتمد / اتسلم').length;
+            const doneTasks = state.tasks.filter(t => t.status === 'معتمد / اتسلم').length;
+            const rate = total ? Math.round((doneTasks / total) * 100) : 0;
+
+            const kpis = [
+                { label: 'مهام النهارده', value: todayTasks, icon: 'calendar-check', color: 'text-indigo-500 bg-indigo-500/10' },
+                { label: 'بانتظار المراجعة', value: reviewTasks, icon: 'eye', color: 'text-amber-500 bg-amber-500/10' },
+                { label: 'مهام متأخرة', value: overdueTasks, icon: 'alert-circle', color: 'text-rose-500 bg-rose-500/10' },
+                { label: 'نسبة الإنجاز', value: `${rate}%`, icon: 'trending-up', color: 'text-emerald-500 bg-emerald-500/10' }
+            ];
+
+            document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">${k.label}</p>
+                        <p class="text-2xl lg:text-3xl font-bold font-num mt-1">${k.value}</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl flex items-center justify-center ${k.color}">
+                        <i data-lucide="${k.icon}" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            `).join('');
+
+            const focusList = state.tasks
+                .filter(t => t.status !== 'معتمد / اتسلم' && (t.dueDate <= TODAY_STR || t.priority === 'عاجل' || t.status === 'تعديل' || t.status === 'بانتظار مراجعة'))
+                .slice(0, 6);
+
+            document.getElementById('focusTasksList').innerHTML = focusList.length ? focusList.map(t => {
+                const isOverdue = t.dueDate < TODAY_STR;
+                return `
+                    <div class="p-3.5 rounded-xl border border-zinc-200 dark:border-surface-borderDark bg-zinc-50/50 dark:bg-zinc-900/40 hover:border-indigo-500/50 transition-all flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1 cursor-pointer" onclick="openTaskModal('${t.id}')">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-bold">${t.title}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${PRIORITY_STYLES[t.priority]}">${t.priority}</span>
+                                ${isOverdue ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500 text-white font-semibold">متأخرة</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-3 text-[11px] text-zinc-500 dark:text-zinc-400 mt-1.5">
+                                <span class="font-semibold text-indigo-500">${t.client}</span>
+                                <span>•</span>
+                                <span>${t.assignee}</span>
+                                <span>•</span>
+                                <span class="font-num">${t.dueDate}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select onchange="quickUpdateStatus('${t.id}', this.value)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${STATUS_STYLES[t.status]} bg-transparent focus:outline-none">
+                                ${STATUSES.map(s => `<option class="text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900" value="${s}" ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}
+                            </select>
+                            <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-lg border border-zinc-200 dark:border-surface-borderDark hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<p class="text-xs text-zinc-500 py-8 text-center">مفيش مهام عاجلة النهارده! شغل ممتاز 👏</p>';
+
+            document.getElementById('pipelineSummaryBars').innerHTML = STATUSES.map(s => {
+                const count = state.tasks.filter(t => t.status === s).length;
+                const pct = total ? Math.round((count / total) * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium">${s}</span>
+                            <span class="font-num text-zinc-500">${count} (${pct}%)</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-indigo-500" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('upcomingShootsMini').innerHTML = state.events
+                .sort((a, b) => a.day - b.day)
+                .slice(0, 4)
+                .map(e => `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/70 dark:border-surface-borderDark">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex flex-col items-center justify-center shrink-0">
+                            <span class="text-sm font-bold font-num leading-none">${e.day}</span>
+                            <span class="text-[9px]">ديسمبر</span>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold truncate">${e.title}</p>
+                            <p class="text-[11px] text-zinc-500">${e.client} • ${e.type}</p>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function getFilteredTasks() {
+            const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+            const c = document.getElementById('filterClient').value;
+            const ty = document.getElementById('filterType').value;
+            const p = document.getElementById('filterPriority').value;
+
+            return state.tasks.filter(t => {
+                const matchQ = !q || t.title.toLowerCase().includes(q) || t.assignee.toLowerCase().includes(q) || t.client.toLowerCase().includes(q);
+                const matchC = c === 'all' || t.client === c;
+                const matchT = ty === 'all' || t.type === ty;
+                const matchP = p === 'all' || t.priority === p;
+                return matchQ && matchC && matchT && matchP;
+            });
+        }
+
+        function renderTasks() {
+            const tasks = getFilteredTasks();
+            const btnK = document.getElementById('btnKanban');
+            const btnL = document.getElementById('btnList');
+
+            if (taskViewMode === 'kanban') {
+                btnK.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 shadow-sm flex items-center gap-1.5';
+                btnL.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 flex items-center gap-1.5';
+                document.getElementById('kanbanBoard').classList.remove('hidden');
+                document.getElementById('listViewContainer').classList.add('hidden');
+
+                document.getElementById('kanbanBoard').innerHTML = STATUSES.map(status => {
+                    const colTasks = tasks.filter(t => t.status === status);
+                    return `
+                        <div class="bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-surface-borderDark rounded-2xl p-3 space-y-3 min-h-[260px]">
+                            <div class="flex items-center justify-between px-1">
+                                <span class="text-xs font-bold">${status}</span>
+                                <span class="font-num text-[11px] px-2 py-0.5 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-semibold">${colTasks.length}</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${colTasks.map(t => `
+                                    <div onclick="openTaskModal('${t.id}')" class="cursor-pointer bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark hover:border-indigo-500 rounded-xl p-3.5 shadow-sm transition-all space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md">${t.client}</span>
+                                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${PRIORITY_STYLES[t.priority]}">${t.priority}</span>
+                                        </div>
+                                        <p class="text-xs font-bold leading-relaxed">${t.title}</p>
+                                        <div class="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800/80 text-[10px] text-zinc-500">
+                                            <span>${t.assignee}</span>
+                                            <div class="flex items-center gap-2">
+                                                ${t.link ? '<i data-lucide="link-2" class="w-3 h-3 text-indigo-500"></i>' : ''}
+                                                ${t.comments.length ? `<span class="flex items-center gap-0.5 font-num"><i data-lucide="message-square" class="w-3 h-3"></i>${t.comments.length}</span>` : ''}
+                                                <span class="font-num ${t.dueDate < TODAY_STR && t.status !== 'معتمد / اتسلم' ? 'text-rose-500 font-bold' : ''}">${t.dueDate.slice(5)}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                btnL.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 shadow-sm flex items-center gap-1.5';
+                btnK.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 flex items-center gap-1.5';
+                document.getElementById('kanbanBoard').classList.add('hidden');
+                document.getElementById('listViewContainer').classList.remove('hidden');
+
+                document.getElementById('tasksTableBody').innerHTML = tasks.map(t => `
+                    <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+                        <td class="px-4 py-3 font-bold">${t.title}</td>
+                        <td class="px-4 py-3 text-indigo-500 font-semibold">${t.client}</td>
+                        <td class="px-4 py-3">${t.assignee}</td>
+                        <td class="px-4 py-3">${t.type}</td>
+                        <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${PRIORITY_STYLES[t.priority]}">${t.priority}</span></td>
+                        <td class="px-4 py-3">
+                            <select onchange="quickUpdateStatus('${t.id}', this.value)" class="px-2 py-1 rounded-lg text-[10px] font-semibold border ${STATUS_STYLES[t.status]} bg-transparent">
+                                ${STATUSES.map(s => `<option class="text-zinc-900 bg-white dark:bg-zinc-900 dark:text-white" value="${s}" ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td class="px-4 py-3 font-num">${t.dueDate}</td>
+                        <td class="px-4 py-3">
+                            <button onclick="openTaskModal('${t.id}')" class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-indigo-500 text-[11px] font-medium">تفاصيل</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function renderClients() {
+            document.getElementById('clientsGrid').innerHTML = state.clients.map(c => {
+                const openCount = state.tasks.filter(t => t.client === c.id && t.status !== 'معتمد / اتسلم').length;
+                const doneCount = state.tasks.filter(t => t.client === c.id && t.status === 'معتمد / اتسلم').length;
+                return `
+                    <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-1.5" style="background:${c.accent}"></div>
+                        <div class="flex items-start justify-between gap-2 pt-1">
+                            <div>
+                                <h4 class="font-bold text-lg font-num">${c.name}</h4>
+                                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">${c.package}</p>
+                            </div>
+                            <a href="${c.brandLink}" target="_blank" class="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-indigo-600 hover:text-white text-[11px] font-semibold flex items-center gap-1 transition-colors">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                                ملفات الهوية
+                            </a>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-100 dark:border-zinc-800">
+                            <p class="text-[10px] font-bold text-zinc-400 mb-1">نبرة الصوت (Tone of Voice)</p>
+                            <p class="text-xs leading-relaxed">${c.tone}</p>
+                        </div>
+
+                        <div>
+                            <p class="text-[10px] font-bold text-zinc-400 mb-2">ألوان البراند (اضغط للنسخ)</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${c.colors.map(hex => `
+                                    <button onclick="copyHex('${hex}')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-indigo-500 transition-colors">
+                                        <span class="w-4 h-4 rounded-md border border-black/10" style="background:${hex}"></span>
+                                        <span class="font-num text-[11px] font-semibold">${hex}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 mt-auto">
+                            <div class="text-center p-2 rounded-xl bg-amber-500/5 border border-amber-500/15">
+                                <p class="font-num text-lg font-bold text-amber-500">${openCount}</p>
+                                <p class="text-[10px] text-zinc-500">مهام مفتوحة</p>
+                            </div>
+                            <div class="text-center p-2 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
+                                <p class="font-num text-lg font-bold text-emerald-500">${doneCount}</p>
+                                <p class="text-[10px] text-zinc-500">مهام مكتملة</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const daysInMonth = 31;
+            let html = '';
+            // Padding for starting weekday
+            for (let i = 0; i < 3; i++) {
+                html += `<div class="h-24 rounded-xl bg-zinc-50/40 dark:bg-zinc-900/20"></div>`;
+            }
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === 21;
+                const dayEvents = state.events.filter(e => e.day === day);
+                html += `
+                    <div class="h-24 p-2 rounded-xl border ${isToday ? 'border-indigo-500 bg-indigo-500/5' : 'border-zinc-200/70 dark:border-surface-borderDark bg-zinc-50/50 dark:bg-zinc-900/40'} flex flex-col gap-1 overflow-hidden">
+                        <span class="font-num text-xs font-bold ${isToday ? 'text-indigo-500' : 'text-zinc-500'}">${day}</span>
+                        <div class="space-y-1 overflow-y-auto">
+                            ${dayEvents.map(e => `
+                                <div class="text-[10px] px-1.5 py-0.5 rounded-md font-semibold truncate ${e.type === 'تصوير' ? 'bg-violet-500/15 text-violet-600 dark:text-violet-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}" title="${e.title}">
+                                    ${e.type === 'تصوير' ? '🎥' : '📦'} ${e.client}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderPerformance() {
+            const sorted = [...state.team].sort((a, b) => b.xp - a.xp);
+            document.getElementById('performanceGrid').innerHTML = sorted.map((u, idx) => {
+                const doneCount = state.tasks.filter(t => t.assignee === u.name && t.status === 'معتمد / اتسلم').length;
+                const activeCount = state.tasks.filter(t => t.assignee === u.name && t.status !== 'معتمد / اتسلم').length;
+                const xpPct = Math.min(100, Math.round((u.xp / 1600) * 100));
+                return `
+                    <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-sm flex items-center justify-center border border-indigo-500/20">
+                                    ${u.avatar}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm">${u.name}</h4>
+                                    <p class="text-[11px] text-zinc-500">${u.role}</p>
+                                </div>
+                            </div>
+                            <span class="font-num text-xs font-bold px-2.5 py-1 rounded-full ${idx === 0 ? 'bg-amber-500/15 text-amber-500' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}">#${idx + 1}</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900">
+                                <p class="font-num font-bold text-sm">${doneCount}</p>
+                                <p class="text-[10px] text-zinc-500">مكتملة</p>
+                            </div>
+                            <div class="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900">
+                                <p class="font-num font-bold text-sm">${activeCount}</p>
+                                <p class="text-[10px] text-zinc-500">جارية</p>
+                            </div>
+                            <div class="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900">
+                                <p class="font-num font-bold text-sm text-emerald-500">${u.onTimeRate}%</p>
+                                <p class="text-[10px] text-zinc-500">التزام</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-indigo-500 flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> نقاط الإنجاز (XP)</span>
+                                <span class="font-num font-bold">${u.xp} XP</span>
+                            </div>
+                            <div class="h-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-l from-indigo-500 to-violet-500" style="width:${xpPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function quickUpdateStatus(taskId, newStatus) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.status = newStatus;
+            if (newStatus === 'معتمد / اتسلم') {
+                const member = state.team.find(u => u.name === task.assignee);
+                if (member) member.xp += 50;
+                state.notifications.unshift({ id: 'n' + Date.now(), text: `تم اعتماد مهمة "${task.title}" (+50 XP لـ ${task.assignee})`, time: 'الآن', read: false });
+            }
+            saveState();
+            renderAll();
+            showToast(`تم تحديث الحالة إلى: ${newStatus}`);
+        }
+
+        // TASK MODAL
+        function openTaskModal(taskId = null) {
+            const modal = document.getElementById('taskModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (taskId) {
+                const t = state.tasks.find(x => x.id === taskId);
+                if (!t) return;
+                document.getElementById('taskModalTitle').textContent = 'تفاصيل المهمة والتعديلات';
+                document.getElementById('taskIdInput').value = t.id;
+                document.getElementById('taskTitleInput').value = t.title;
+                document.getElementById('taskClientInput').value = t.client;
+                document.getElementById('taskAssigneeInput').value = t.assignee;
+                document.getElementById('taskTypeInput').value = t.type;
+                document.getElementById('taskPriorityInput').value = t.priority;
+                document.getElementById('taskStatusInput').value = t.status;
+                document.getElementById('taskDueDateInput').value = t.dueDate;
+                document.getElementById('taskLinkInput').value = t.link || '';
+
+                const openBtn = document.getElementById('taskLinkOpenBtn');
+                if (t.link) {
+                    openBtn.href = t.link;
+                    openBtn.classList.remove('hidden');
+                    openBtn.classList.add('flex');
+                } else {
+                    openBtn.classList.add('hidden');
+                    openBtn.classList.remove('flex');
+                }
+
+                document.getElementById('deleteTaskBtn').classList.remove('hidden');
+                document.getElementById('commentsSection').classList.remove('hidden');
+                renderTaskComments(t);
+            } else {
+                document.getElementById('taskModalTitle').textContent = 'إضافة مهمة جديدة';
+                document.getElementById('taskIdInput').value = '';
+                document.getElementById('taskTitleInput').value = '';
+                document.getElementById('taskDueDateInput').value = TODAY_STR;
+                document.getElementById('taskLinkInput').value = '';
+                document.getElementById('taskStatusInput').value = 'جديد';
+                document.getElementById('taskLinkOpenBtn').classList.add('hidden');
+                document.getElementById('deleteTaskBtn').classList.add('hidden');
+                document.getElementById('commentsSection').classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function closeTaskModal() {
+            const modal = document.getElementById('taskModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderTaskComments(task) {
+            const list = document.getElementById('taskCommentsList');
+            list.innerHTML = task.comments.length ? task.comments.map(c => `
+                <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800">
+                    <div class="flex justify-between text-[10px] mb-1">
+                        <span class="font-bold text-indigo-500">${c.author}</span>
+                        <span class="text-zinc-400">${c.time}</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">${c.text}</p>
+                </div>
+            `).join('') : '<p class="text-[11px] text-zinc-400">لا توجد ملاحظات بعد.</p>';
+        }
+
+        function addCommentToTask() {
+            const id = document.getElementById('taskIdInput').value;
+            const input = document.getElementById('newCommentInput');
+            const text = input.value.trim();
+            if (!id || !text) return;
+            const task = state.tasks.find(t => t.id === id);
+            task.comments.push({ author: 'أحمد مالك', text, time: 'الآن' });
+            input.value = '';
+            saveState();
+            renderTaskComments(task);
+            renderAll();
+            showToast('تمت إضافة الملاحظة بنجاح');
+        }
+
+        function saveTask() {
+            const id = document.getElementById('taskIdInput').value;
+            const title = document.getElementById('taskTitleInput').value.trim();
+            if (!title) {
+                showToast('من فضلك أدخل عنوان المهمة');
+                return;
+            }
+            const payload = {
+                title,
+                client: document.getElementById('taskClientInput').value,
+                assignee: document.getElementById('taskAssigneeInput').value,
+                type: document.getElementById('taskTypeInput').value,
+                priority: document.getElementById('taskPriorityInput').value,
+                status: document.getElementById('taskStatusInput').value,
+                dueDate: document.getElementById('taskDueDateInput').value || TODAY_STR,
+                link: document.getElementById('taskLinkInput').value.trim()
+            };
+
+            if (id) {
+                const idx = state.tasks.findIndex(t => t.id === id);
+                state.tasks[idx] = { ...state.tasks[idx], ...payload };
+                showToast('تم تحديث المهمة بنجاح');
+            } else {
+                state.tasks.unshift({ id: 't' + Date.now(), ...payload, comments: [] });
+                state.notifications.unshift({ id: 'n' + Date.now(), text: `تمت إضافة مهمة جديدة: ${title}`, time: 'الآن', read: false });
+                showToast('تمت إضافة المهمة بنجاح');
+            }
+            saveState();
+            closeTaskModal();
+            renderAll();
+        }
+
+        function deleteCurrentTask() {
+            const id = document.getElementById('taskIdInput').value;
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            closeTaskModal();
+            renderAll();
+            showToast('تم حذف المهمة');
+        }
+
+        // EVENT MODAL
+        function openEventModal() {
+            const m = document.getElementById('eventModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeEventModal() {
+            const m = document.getElementById('eventModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function saveEvent() {
+            const title = document.getElementById('eventTitleInput').value.trim();
+            if (!title) return;
+            state.events.push({
+                id: 'e' + Date.now(),
+                title,
+                client: document.getElementById('eventClientInput').value,
+                type: document.getElementById('eventTypeInput').value,
+                day: Math.min(31, Math.max(1, parseInt(document.getElementById('eventDayInput').value) || 21))
+            });
+            document.getElementById('eventTitleInput').value = '';
+            saveState();
+            closeEventModal();
+            renderAll();
+            showToast('تمت إضافة الموعد لجدول المحتوى');
+        }
+
+        // NOTIFICATIONS
+        function toggleNotifications() {
+            document.getElementById('notifDropdown').classList.toggle('hidden');
+        }
+        function renderNotifications() {
+            const unread = state.notifications.some(n => !n.read);
+            document.getElementById('notifDot').classList.toggle('hidden', !unread);
+            document.getElementById('notifList').innerHTML = state.notifications.map(n => `
+                <div class="px-4 py-3 ${n.read ? 'opacity-60' : 'bg-indigo-500/5'}">
+                    <p class="text-xs leading-relaxed">${n.text}</p>
+                    <span class="text-[10px] text-zinc-400">${n.time}</span>
+                </div>
+            `).join('');
+        }
+        function clearNotifs() {
+            state.notifications.forEach(n => n.read = true);
+            saveState();
+            renderNotifications();
+        }
+
+        // UTILS
+        function copyHex(hex) {
+            const el = document.createElement('textarea');
+            el.value = hex;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`تم نسخ كود اللون: ${hex}`);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // INIT
+        window.onload = () => {
+            initTheme();
+            document.getElementById('currentDateText').textContent = 'الإثنين، 21 ديسمبر 2026';
+            switchView('dashboard');
+        };
+    </script>
+
+    <!-- Chat Modal / Drawer -->
+    <div id="chatModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl w-full max-w-2xl h-[75vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+        <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h3 class="font-bold text-base">الشات المباشر للفريق</h3>
+            <span id="chatRolePill" class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 font-bold">Owner • الأونر</span>
+          </div>
+          <button onclick="toggleChatModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">✕</button>
+        </div>
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 min-h-0">
+          <div id="chatThreadsList" class="border-b sm:border-b-0 sm:border-l border-zinc-200 dark:border-surface-borderDark p-2 space-y-1 overflow-y-auto text-xs"></div>
+          <div class="sm:col-span-2 flex flex-col min-h-0 p-3 gap-2">
+            <div id="chatMessagesBox" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+            <div class="flex gap-2">
+              <input id="chatMsgInput" type="text" placeholder="اكتب رسالتك..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+              <button onclick="sendChatMessage()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إرسال</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.activeChatThread = 'general';
+      window.chatMessages = JSON.parse(localStorage.getItem('mh_chat_v1') || '[]');
+      const CHAT_THREADS = [
+        { id: 'general', title: 'عام / الإدارة' },
+        { id: 'emp_u1', title: 'كريم أشرف (مونتاج)' },
+        { id: 'emp_u2', title: 'سلمى طارق (تصميم)' },
+        { id: 'emp_u3', title: 'يوسف نبيل (تصوير)' },
+        { id: 'emp_u4', title: 'منة الله علي (إعلانات)' },
+        { id: 'emp_u5', title: 'عمر خالد (موديريشن)' }
+      ];
+      function roleBadgeHtml(r) {
+        if (r === 'owner') return '<span class="mr-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 font-bold">Owner • الأونر</span>';
+        if (r === 'mgr') return '<span class="mr-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-teal-400 text-zinc-950 font-bold">مدير التاسكات</span>';
+        if (r === 'smgr') return '<span class="mr-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-pink-500 text-white font-bold">مدير السيلز</span>';
+        return '';
+      }
+      function toggleChatModal() {
+        const m = document.getElementById('chatModal');
+        m.classList.toggle('hidden');
+        m.classList.toggle('flex');
+        renderChatModal();
+      }
+      function renderChatModal() {
+        const r = window.currentUserRole || 'owner';
+        const pill = document.getElementById('chatRolePill');
+        pill.textContent = r === 'owner' ? 'Owner • الأونر' : r === 'mgr' ? 'مدير التاسكات' : r === 'smgr' ? 'مدير السيلز' : 'موظف';
+        const tList = document.getElementById('chatThreadsList');
+        tList.innerHTML = CHAT_THREADS.map(t => `<button onclick="window.activeChatThread='${t.id}';renderChatModal()" class="w-full text-right px-3 py-2 rounded-xl font-semibold ${window.activeChatThread===t.id?'bg-indigo-500/15 text-indigo-500':'hover:bg-zinc-100 dark:hover:bg-zinc-800'}">${t.title}</button>`).join('');
+        const msgs = window.chatMessages.filter(m => m.threadId === window.activeChatThread);
+        const box = document.getElementById('chatMessagesBox');
+        box.innerHTML = msgs.length ? msgs.map(m => {
+          const borderCls = m.role === 'owner' ? 'border-amber-400/70 bg-amber-400/10' : (m.role === 'mgr' || m.role === 'smgr') ? 'border-teal-400/70 bg-teal-400/10' : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900';
+          return `<div class="p-2.5 rounded-xl border ${borderCls}"><div class="text-xs font-bold">${m.sender}${roleBadgeHtml(m.role)} <span class="text-[10px] text-zinc-400 font-normal">${m.time}</span></div><div class="text-xs mt-1 whitespace-pre-wrap">${m.text}</div></div>`;
+        }).join('') : '<p class="text-xs text-zinc-400 text-center py-8">لا توجد رسائل في هذه المحادثة بعد.</p>';
+      }
+      function sendChatMessage() {
+        const inp = document.getElementById('chatMsgInput');
+        const text = inp.value.trim();
+        if (!text) return;
+        const r = window.currentUserRole || 'owner';
+        const sender = r === 'owner' ? 'Owner' : (r === 'mgr' ? 'مدير التاسكات' : (r === 'smgr' ? 'مدير السيلز' : 'موظف'));
+        window.chatMessages.push({
+          threadId: window.activeChatThread,
+          sender,
+          role: r,
+          text,
+          time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+        });
+        localStorage.setItem('mh_chat_v1', JSON.stringify(window.chatMessages));
+        inp.value = '';
+        renderChatModal();
+      }
+    </script>
+
+</body>
+</html>
