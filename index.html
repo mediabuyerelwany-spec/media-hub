@@ -1,619 +1,1408 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Media Hub Marketing Agency</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@500;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#e9f3f3;--card:#fff;--ink:#112e2b;--mu:#5d7270;--line:#d8e2df;--brand:#0b9296;--teal:#0a7479;--side:#0b9296;--sideink:#e9fafa;--amber:#c47f0a;--amberbg:#fbf0d9;--ok:#16794f;--okbg:#dff2e8;--bad:#b5372b;--badbg:#f9e1de;--on:#fff;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1a19;--card:#122625;--ink:#e4efec;--mu:#8fa7a3;--line:#243c3a;--teal:#4dc4b5;--side:#0a6b6f;--sideink:#d4eeee;--amber:#f0b44a;--amberbg:#3a2d12;--ok:#5fd09b;--okbg:#12362a;--bad:#ff8a7d;--badbg:#3d1a16;--on:#05211e;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,Tahoma,sans-serif}
-.top{display:flex;align-items:center;padding:8px 16px;background:var(--brand);color:#fff}.lg{height:58px;display:block}
-.logo{width:34px;height:34px;border-radius:9px;background:var(--teal);color:var(--on);display:grid;place-items:center;font:800 18px Poppins,sans-serif}
-.bn{direction:ltr;font:800 1.05rem Poppins,sans-serif}
-main{max-width:1120px;margin:auto;padding:14px}
-.shell{display:grid;gap:14px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
-.nv{white-space:nowrap;border:0;background:transparent;color:var(--mu);padding:9px 14px;border-radius:8px;font-weight:700}
-.nv.on{background:var(--brand);color:#fff}
-.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.ph h2{margin:0;font-size:1.45rem;font-weight:800}
-@media(min-width:860px){.shell{grid-template-columns:210px 1fr;align-items:start}.shell.solo{grid-template-columns:1fr;max-width:720px;margin:auto}nav{flex-direction:column;position:sticky;top:14px;background:var(--side);padding:12px;border-radius:14px}.nv{text-align:right;color:var(--sideink)}.nv.on{background:#fff;color:var(--teal)}}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
-section h3{margin:0 0 10px;font-size:1.05rem;font-weight:700}
-h4{margin:14px 0 6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.cards section{margin:0}
-input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-textarea{width:100%;resize:vertical}
-button{cursor:pointer;font-weight:500}
-.pri{background:var(--teal);color:var(--on);border-color:var(--teal)}
-#bye{background:transparent;color:var(--mu);padding:6px 12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.grow{flex:1;min-width:130px}.num{width:96px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.kpi b{display:block;font-size:1.7rem;line-height:1.2;font-weight:800}.kpi span{color:var(--mu);font-size:.9rem}
-.kpi.bad b{color:var(--bad)}.kpi.wide{background:var(--side);border-color:var(--side);color:#fff}.kpi.wide span{color:var(--sideink)}
-.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.li:first-of-type{border-top:0}
-.chip{border-radius:99px;padding:2px 10px;font-size:.85rem;background:var(--line);color:var(--mu)}.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}
-.cd{background:var(--amberbg);color:var(--amber);border-radius:6px;padding:1px 8px;font-weight:700;direction:ltr;display:inline-block}
-.money{font-size:2.3rem;font-weight:800;color:var(--teal);line-height:1.2}
-.mu{color:var(--mu);font-size:.92rem}
-.bar{display:grid;grid-template-columns:110px 1fr 80px;gap:8px;align-items:center;font-size:.9rem;margin-top:6px}
-.bar i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;background:var(--teal)}.bar em{font-style:normal;text-align:left;color:var(--mu)}
-details summary{cursor:pointer;color:var(--teal);font-weight:500}
-.login{max-width:380px;margin:40px auto}
-.credit{display:block;direction:ltr;text-align:center;font:.85rem Poppins,sans-serif;color:var(--mu);text-decoration:none;padding:22px 16px}.credit b{display:block;font-size:1rem;color:var(--ink)}.credit span{display:block;margin-top:2px;color:var(--teal);font-weight:500}.credit:hover b{text-decoration:underline}
-.shell>*{min-width:0}
-.cmt{background:var(--amberbg);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.92rem}
-.sh{border-collapse:collapse;width:100%;font-size:.9rem}.sh th,.sh td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}.sh th{color:var(--mu);font-weight:500}.sh td.wr{white-space:normal;min-width:160px}.sh select,.sh input{padding:4px 6px}
-.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.fl button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.msgc{border-inline-start:4px solid var(--brand);background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:12px}
-.msgc .mu{margin-bottom:2px}.mt{font-size:1.1rem;font-weight:700;line-height:1.7}
-#intro{position:fixed;inset:0;z-index:99;background:var(--brand);display:grid;place-content:center;justify-items:center;gap:24px;transition:opacity .5s;cursor:pointer}
-#intro.out{opacity:0;pointer-events:none}
-#intro img{width:min(78vw,420px);animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
-#intro small{color:rgba(255,255,255,.75)}
-.ib{width:120px;height:3px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}.ib i{display:block;height:100%;background:#fff;animation:ld 2.2s linear both}
-@keyframes pop{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
-@keyframes ld{from{width:0}to{width:100%}}
-#mo{position:fixed;inset:0;z-index:90;background:rgba(6,38,40,.74);display:grid;place-items:center;padding:20px}
-.mbox{background:var(--brand);color:#fff;border-radius:18px;padding:28px 24px;max-width:440px;text-align:center;display:grid;gap:14px;animation:pop .6s both}
-.mlg{width:150px;margin:auto}.mmu{opacity:.85;font-size:.95rem}.mtx{font-size:1.35rem;font-weight:800;line-height:1.8}
-.mbox button{background:#fff;color:#0a7479;border:0;font-weight:800;padding:10px 18px}
-@media(prefers-reduced-motion:reduce){#intro img,.ib i,.mbox{animation:none}.ib i{width:100%}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميديا هب OS | نظام إدارة المهام والعملاء</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        latin: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        surface: {
+                            light: '#f8fafc',
+                            cardLight: '#ffffff',
+                            dark: '#09090b',
+                            cardDark: '#121215',
+                            borderDark: '#27272a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-num {
+            font-family: 'Poppins', 'Tajawal', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a1a1aa55;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1aa99;
+        }
+        /* Smooth animations */
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body>
-<div id="intro"><img class="lgi" alt="Media Hub Marketing Agency"><div class="ib"><i></i></div><small>اضغط للدخول</small></div>
-<header class="top"><img class="lg lgi" alt="Media Hub Marketing Agency"></header>
-<script>
-(function(){var L="data:image/png;base64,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";window.LOGO=L;
-document.querySelectorAll('.lgi').forEach(function(i){i.src=L});
-var el=document.getElementById('intro'),done=false;
-function close(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}
-el.addEventListener('click',close);setTimeout(close,2400);})();
-</script>
-<main id="app">جاري التحميل…</main>
-<a class="credit" href="https://www.instagram.com/mostpha_elwany/" target="_blank" rel="noopener">Developed &amp; programmed by<b>Eng. Mostafa Elwany</b>Founder — Media Hub &amp; Pixel North<span>Instagram: @mostpha_elwany</span></a>
-<script type="module">
-// 1) الصق بيانات مشروعك من Firebase هنا
-const firebaseConfig={
- apiKey:"AIzaSyDcdw0c8WmDAberfKa8j7kxRb4OSJGKo1o",
- authDomain:"media-hub-920c3.firebaseapp.com",
- projectId:"media-hub-920c3",
- storageBucket:"media-hub-920c3.firebasestorage.app",
- messagingSenderId:"386702590149",
- appId:"1:386702590149:web:afaa39ea9952949bfdb0ac"
-};
-// 2) إيميل المدير (لازم يبقى نفس اللي في firestore.rules)
-const ADMIN="admin@company.app";
+<body class="bg-surface-light text-zinc-900 dark:bg-surface-dark dark:text-zinc-100 transition-colors duration-200 min-h-screen flex overflow-x-hidden">
 
-const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-const {initializeApp}=await import(V+'app.js');
-const A=await import(V+'auth.js');
-const F=await import(V+'firestore.js');
-const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=F.getFirestore(app);
-const root=document.getElementById('app'),$=q=>root.querySelector(q),$$=q=>root.querySelectorAll(q);
-const DEF={days:26,items:[{n:'الحضور',w:50,k:'att'},{n:'إنجاز المهام',w:30,k:'task'},{n:'التقرير اليومي',w:20,k:'rep'}]};
-let me,cfg=DEF,emps=[],logs=[],subs=[],dirty=false,role,pays={},mgrs=[],mlogs=[],mine=null,payroll={},got=new Set(),dtasks=[],acct=[],clients=[],amonth=null,leads=[],slist=[],msales=null,selSales=null,smonth=null,lfil='all',sgs=[],msm=null,fsel=null,dm=null,dmReady=false;
-const full=e=>({...e,s:0,pen:0,...pays[e.id]});
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const money=v=>Math.round(v).toLocaleString('ar-EG')+' ج';
-const key=d=>d.toLocaleDateString('en-CA');
-const hm=d=>d?d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'لسه';
-const fail=e=>alert('حصلت مشكلة: '+(e.code||e.message));
-const mail=u=>u.trim().toLowerCase()+'@staff.app';
-const count=l=>(l.tasks||'').split('\n').filter(x=>x.trim()).length;
-const isAdmin=()=>me.email===ADMIN;
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
 
-// تاسك اليوم: العدّاد يبدأ من آخر حاجة بين وقت الإضافة ووقت تسجيل الحضور
-const dtStart=t=>{const l=logs.filter(x=>x.uid===t.uid&&x.in&&key(x.in)>=t.day).sort((a,b)=>a.in-b.in)[0];return l&&t.addedAt?new Date(Math.max(+t.addedAt,+l.in)):null};
-const dtDeadline=t=>{const s=dtStart(t);return s?+s+t.mins*60000:0};
-function dtState(t){
- const dl=dtDeadline(t);
- if(!dl)return t.done?'ok':'wait';
- if(t.done)return t.doneAt&&+t.doneAt>dl?'late':'ok';
- return Date.now()>dl?'missed':'run';
-}
-const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-// خلص متأخر: خصم واحد. لسه مفتوح: خصم × (1 + عدد الأيام اللي فاتت)
-const dtFine=(t,pen)=>{const st=dtState(t);return st==='late'?(pen||0):st==='missed'?(pen||0)*(1+dayDiff(t.day,key(new Date()))):0};
-// تاسكات اليوم + اللي ما خلصتش من الأيام اللي فاتت
-const dtVisible=uid=>{const d=key(new Date());return dtasks.filter(t=>t.uid===uid&&(t.day===d||(t.day<d&&!t.done))).sort((a,b)=>a.day>b.day?1:-1)};
-const carry=t=>{const d=key(new Date());if(t.done||t.day>=d)return '';const n=dayDiff(t.day,d);return ` <span class="chip bad">⚠️ من ${n===1?'امبارح':n+' أيام'}</span>`};
-const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-// mode: owner أو emp بيشوفوا الخصم بالفلوس، mgr لأ
-function dtLine(t,e,adm,mode){
- const st=dtState(t),dl=dtDeadline(t);
- const label={ok:'✅ خلص',late:'⚠️ خلص متأخر',missed:'❌ فات الوقت',run:'⏳ شغال',wait:'⏳ مستني الحضور'}[st];
- return `<div class="li"><span>${esc(t.title)} (${t.mins} د) ${label}${carry(t)}${st==='run'?` <span class="cd" data-dl="${dl}">${fmt(dl-Date.now())}</span>`:''}${mode!=='mgr'&&['late','missed'].includes(st)?' — خصم '+money(dtFine(t,e.pen)):''}${mode==='emp'&&!t.done?` <button data-dt="${t.id}">خلصتها</button>`:''}${adm?` <button data-deldt="${t.id}">حذف</button>`:''}</span></div>`;
-}
-const missed=l=>(l.req||[]).filter(t=>!l.did?.includes(t));
-// الخصم بيتحسب بعد الانصراف أو لما اليوم يخلص
-const fine=(l,pen)=>l.out||key(l.in)<key(new Date())?missed(l).length*(pen||0):0;
-// سجل واحد لكل يوم في الشهر الحالي
-const ym=(back=0)=>{const d=new Date();return key(new Date(d.getFullYear(),d.getMonth()-back,1)).slice(0,7)};
-function month(id,m=ym()){
- const seen={};
- logs.filter(l=>l.uid===id&&l.in).sort((a,b)=>a.in-b.in).forEach(l=>{const k=key(l.in);if(k.slice(0,7)===m)seen[k]??=l});
- return Object.values(seen);
-}
-function share(e,it,l){
- if(it.k==='att'){
-  if(!l.out)return 0;
-  const at=t=>{const d=new Date(l.in),[h,m]=t.split(':');d.setHours(h,m,0,0);return d};
-  const a=at(e.from),b=at(e.to);
-  return b>a?Math.max(0,Math.min(l.out,b)-Math.max(l.in,a))/(b-a):0;
- }
- if(it.k==='task')return count(l)>=e.min?1:0;
- if(it.k==='rep')return l.note?1:0;
- return l.done?.includes(it.n)?1:0;
-}
-function calc(e,m){
- const list=month(e.id,m),by=cfg.items.map(it=>list.reduce((s,l)=>s+e.s/cfg.days*it.w/100*share(e,it,l),0));
- const mm=m||ym(),cut=list.reduce((s,l)=>s+fine(l,e.pen),0)+dtasks.filter(t=>t.uid===e.id&&t.month===mm).reduce((s,t)=>s+dtFine(t,e.pen),0);
- return {list,by,cut,net:Math.round(Math.max(0,by.reduce((a,b)=>a+b,0)-cut))};
-}
-// حفظ رقم مرتب كل شهر؛ الشهر اللي فات بيتقفل أول ما الأونر يفتح
-function archive(){
- if(got.size<11)return;
- for(const e of emps.map(full))for(const back of [1,0]){
-  const m=ym(back),id=m+'_'+e.id,old=payroll[id],c=calc(e,m);
-  if(back&&(old?.final||(!old&&!c.list.length)))continue;
-  const next={month:m,uid:e.id,n:e.n,net:c.net,final:back===1};
-  if(old&&old.net===next.net&&old.n===next.n&&old.final===next.final)continue;
-  payroll[id]=next;F.setDoc(F.doc(db,'payroll',id),next).catch(fail);
- }
-}
-function payrollBox(){
- const months=[...new Set(Object.values(payroll).map(p=>p.month))].sort().reverse();
- return `<section><h3>سجل المرتبات</h3>${months.map((m,i)=>{const r=Object.values(payroll).filter(p=>p.month===m);return `<details ${i?'':'open'}><summary>${m}: ${money(r.reduce((a,p)=>a+p.net,0))}${r.every(p=>p.final)?'':' (لسه بيتحسب)'}</summary>${r.map(p=>`<div>${esc(p.n)}: ${money(p.net)}</div>`).join('')}</details>`}).join('')}</section>`;
-}
-function summary(e){
- const {list,by,cut,net}=calc(e);
- return `<div class="money">${money(net)}</div><div class="mu">من ${money(e.s)} مرتب الشهر، وأيام الحضور ${list.length}${cut?`، والخصم ${money(cut)}`:''}</div>${cfg.items.map((it,i)=>{const mx=e.s*it.w/100;return `<div class="bar"><span>${esc(it.n)}</span><i><u style="width:${mx?Math.min(100,by[i]/mx*100):0}%"></u></i><em>${money(by[i])}</em></div>`}).join('')}`;
-}
-const out='<button id="bye">تسجيل خروج</button>';
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-50 h-screen w-64 bg-white dark:bg-surface-cardDark border-l border-zinc-200 dark:border-surface-borderDark flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+        <!-- Brand Logo -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-surface-borderDark">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base leading-none tracking-tight">ميديا هب <span class="font-num text-indigo-500">OS</span></h1>
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">نظام التشغيل الداخلي</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
 
-let page='ov',bday=key(new Date());
-const NAV={owner:[['ov','نظرة عامة'],['br','تقرير اليوم'],['dt','تاسكات اليوم'],['emp','الموظفين'],['mg','المديرين'],['sl','السيلز'],['pay','المرتبات'],['ac','الحسابات'],['mt','رسالة اليوم']],sales:[['ld','عملائي'],['cm','عمولتي']],smgr:[['sv','السيلز'],['fu','متابعة العملاء']],mgr:[['my','تاسكاتي'],['br','تقرير اليوم'],['dt','تاسكات اليوم'],['emp','الموظفين']]};
-const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-const DEF_MSGS=['الالتزام بالمواعيد أول خطوة في بناء سمعتك المهنية.','تاسك صغير بتخلصه النهارده أحسن من خطة كبيرة بتأجلها.','اسأل لما مش فاهم، الغلطة اللي بتتكرر أغلى من سؤال.','الشغل الجماعي بيكبّر الإنجاز، فمد إيدك لزميلك.','ابدأ يومك بأهم تاسك، وسيب السهل للآخر.','العميل مش بيشتري المنتج بس، بيشتري ثقته فيك.','الاستمرار أقوى من الحماس، خليك ثابت.','غلطتك النهارده درس بكره، بشرط ما تكررهاش.','قول اللي عليك بوضوح، ووفّي بيه.','الوقت اللي بتضيعه النهارده مش هيرجع، استثمره.','ابتسامتك مع العميل جزء من الخدمة.','رتّب شغلك قبل ما تبدأ، توفّر نص الوقت.','المتابعة هي الفرق بين صفقة اتقفلت وفرصة ضاعت.','اسمع أكتر ما بتتكلم، العميل هيقولك هو عايز إيه.','جودة شغلك هي إعلانك الأقوى.','ماتستناش الظروف المثالية، ابدأ بالمتاح.','كل رفض بيقربك من القبول اللي جاي، كمّل.','احترام وقت غيرك من احترامك لنفسك.','التطوير اليومي الصغير بيصنع فرق كبير بعد شهور.','لما تحس بالضغط، قسّم الشغل لخطوات وخلّص خطوة خطوة.','الأمانة في الشغل أغلى من أي مكسب سريع.','اللي بيتعلم من زمايله بيسبق اللي بيشتغل لوحده.','راجع شغلك مرة قبل ما تسلّمه، دقيقة بتوفر ساعة.','النجاح مش حظ، ده عادات يومية بتتعمل بإصرار.','خليك إيجابي، الفريق كله بيتأثر بمزاجك.','ركّز على اللي في إيدك النهارده.','الكلمة الطيبة مع العميل بتفتح أبواب ما بتتفتحش بالفلوس.','وضوح التقرير اليومي بيوفر على الكل وقت.','حافظ على وعدك مع العميل حتى لو الشغل صعب.','كل يوم فرصة جديدة تبدأ فيها أحسن من امبارح.'];
-// رسالة اليوم: المثبتة لو موجودة، وإلا واحدة من المكتبة بالترتيب (بتتبدل كل يوم وبترجع من الأول)
-function todayMsg(){const pin=dm?.pin;if(pin&&pin.day===key(new Date())&&pin.text)return pin.text;const L=(dm?.list||[]).filter(Boolean),P=L.length?L:DEF_MSGS;return P[dayNo()%P.length]}
-const msgCard=r=>!dmReady||(r&&curPage(r)!==navOf(r)[0][0])?'':`<section class="msgc"><div class="mu">قبل أن نبدأ</div><div class="mt">${esc(todayMsg())}</div></section>`;
-function maybeMsg(){
- if(!role||role==='owner'||!dmReady||document.getElementById('mo'))return;
- const d=key(new Date());let seen='';try{seen=localStorage.getItem('mseen')}catch(e){}
- if(seen===d)return;
- const o=document.createElement('div');o.id='mo';
- o.innerHTML=`<div class="mbox"><img class="mlg" alt="" src="${window.LOGO||''}"><div class="mmu">قبل أن نبدأ</div><div class="mtx">${esc(todayMsg())}</div><button id="mok">يلا نبدأ يومنا</button></div>`;
- document.body.appendChild(o);
- o.querySelector('#mok').onclick=()=>{try{localStorage.setItem('mseen',d)}catch(e){}o.remove()};
-}
-function msgPage(){
- const L=dm?.list||[],pin=dm?.pin&&dm.pin.day===key(new Date())?dm.pin.text:'';
- return `<section><h3>الرسالة اللي الفريق شايفها النهارده</h3><div class="msgc"><div class="mt">${esc(todayMsg())}</div></div><div class="mu">بتظهر لكل الفريق ما عدا إنت، مرة في اليوم على كل جهاز، وفوق صفحتهم الرئيسية.</div></section>
- <section><h3>رسالة مخصوصة لليوم</h3><textarea id="pin" rows="3" placeholder="اكتب نصيحة أو رسالة للفريق النهارده بدل الرسالة العادية">${esc(pin)}</textarea><div class="row"><button class="pri" id="pinSave">ثبّت لليوم</button><button id="pinClear">شيل الرسالة المخصوصة</button></div></section>
- <section><h3>مكتبة الرسائل اليومية</h3><div class="mu">كل سطر رسالة. الموقع بيعرض رسالة كل يوم بالترتيب ويرجع من الأول لما تخلص، فبتفضل بتتبدل لمدى الحياه. لو سيبتها فاضية بيستخدم ${DEF_MSGS.length} رسالة جاهزة.</div><textarea id="mlist" rows="10">${esc(L.join('\n'))}</textarea><div class="row"><span class="mu">${L.length?L.length+' رسالة':'مفيش رسايل مكتوبة، الجاهزة شغالة'}</span><button id="mdef">حمّل الرسائل الجاهزة وعدّل عليها</button></div></section>`;
-}
-function bindMsg(){
- const save=o=>F.setDoc(F.doc(db,'notes','daily'),{list:dm?.list||[],pin:dm?.pin||null,...o}).catch(fail);
- $$('#pinSave').forEach(b=>b.onclick=()=>{const t=$('#pin').value.trim();if(!t)return alert('اكتب الرسالة الأول');save({pin:{day:key(new Date()),text:t}})});
- $$('#pinClear').forEach(b=>b.onclick=()=>save({pin:null}));
- $$('#mlist').forEach(x=>x.onchange=()=>save({list:x.value.split('\n').map(t=>t.trim()).filter(Boolean)}));
- $$('#mdef').forEach(b=>b.onclick=()=>save({list:DEF_MSGS}));
-}
-const navOf=r=>r==='smgr'&&msales?[['ld','عملائي'],['cm','عمولتي'],...NAV.smgr]:NAV[r];
-const curPage=r=>navOf(r).some(x=>x[0]===page)?page:navOf(r)[0][0];
-const shell=(r,title,body)=>`<div class="shell ${r?'':'solo'}">${r?`<nav>${navOf(r).map(([k,t])=>`<button class="nv ${curPage(r)===k?'on':''}" data-pg="${k}">${t}</button>`).join('')}</nav>`:''}<div><div class="ph"><h2>${title}</h2><button id="bye">خروج</button></div>${r==='owner'?'':msgCard(r)}${body}</div></div>`;
-const label=r=>navOf(r).find(x=>x[0]===curPage(r))[1];
-const kpi=(v,l,c='')=>`<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`;
-const empName=id=>emps.find(e=>e.id===id)?.n||'';
-function login(){
- root.innerHTML=`<section class="login"><h2>تسجيل الدخول</h2><div class="row"><input id="u" placeholder="اسم المستخدم أو إيميل المدير" autocapitalize="off"><input id="p" type="password" placeholder="الباسورد"><button class="pri" id="go">دخول</button></div></section>`;
- $('#go').onclick=()=>{const u=$('#u').value;document.activeElement.blur();A.signInWithEmailAndPassword(auth,u.includes('@')?u.trim():mail(u),$('#p').value).catch(()=>alert('البيانات غلط'))};
-}
-function render(){
- if(!me)return login();
- if(down||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){dirty=true;return}
- dirty=false;
- if(!role){root.innerHTML='جاري التحميل…';return}
- role==='owner'?admin():role==='mgr'?manager():role==='sales'?salesView():role==='smgr'?smgrView():worker();
- $('#bye').onclick=()=>A.signOut(auth);
- $$('[data-pg]').forEach(b=>b.onclick=()=>{page=b.dataset.pg;window.scrollTo(0,0);render()});
- $$('#bd').forEach(x=>x.onchange=()=>{bday=x.value||bday;x.blur();render()});
- maybeMsg();
-}
-// نأجل إعادة الرسم عشان ما تمسحش الكتابة أو تضيّع ضغطة زرار
-let down=false,timer;
-const later=()=>{clearTimeout(timer);timer=setTimeout(render,300)};
-document.addEventListener('focusout',()=>dirty&&later());
-document.addEventListener('pointerdown',()=>down=true);
-for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{down=false;dirty&&later()});
+        <!-- Navigation -->
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+            <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>تركيز النهارده</span>
+            </button>
+            <button onclick="switchView('tasks')" data-nav="tasks" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="kanban-square" class="w-4 h-4"></i>
+                <span>لوحة المهام</span>
+                <span id="navTasksCount" class="mr-auto font-num text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold">0</span>
+            </button>
+            <button onclick="switchView('clients')" data-nav="clients" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                <span>العملاء والهوية</span>
+            </button>
+            <button onclick="switchView('calendar')" data-nav="calendar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <span>جدول التصوير والمحتوى</span>
+            </button>
+            <button onclick="switchView('performance')" data-nav="performance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="trophy" class="w-4 h-4"></i>
+                <span>الأداء ولوحة الشرف</span>
+            </button>
+        </nav>
 
-function dtBoxWorker(e){
- const list=dtVisible(e.id);
- return `<section><h3>تاسكات النهارده</h3>${list.length?list.map(t=>dtLine(t,e,false,'emp')).join(''):'<p class="mu">مفيش تاسكات النهارده.</p>'}<div class="mu">الوقت بيبدأ من تسجيل حضورك، أو من لحظة إضافة التاسك لو اتضاف بعد الحضور. والتاسك اللي من يوم فات خصمه بيزيد كل يوم لحد ما تخلصه.</div></section>`;
-}
-function worker(){
- const e=emps[0]&&full(emps[0]);
- if(!e){root.innerHTML='<section class="login">الحساب ده مش متسجل كموظف.</section>'+out;return}
- const l=logs.find(x=>x.in&&key(x.in)===key(new Date()));
- const open=l&&!l.out,chk=(c,v,on)=>`<div><label><input type="checkbox" class="${c}" value="${esc(v)}" ${on?'checked':''}> ${esc(v)}</label></div>`;
- root.innerHTML=shell(null,`أهلاً ${esc(e.n)}`,`<section><h3>الحضور</h3>
- <div class="mu">مواعيدك من ${e.from} لـ ${e.to}، وأقل عدد تاسكات ${e.min}</div>
- ${!l?'<div class="row"><button class="pri" id="in">سجل حضور</button></div>':`<div class="row"><span class="chip ok">حضور ${hm(l.in)}</span><span class="chip ${l.out?'':'mute'}">${l.out?'انصراف '+hm(l.out):'لسه ما انصرفتش'}</span></div>`}</section>
- ${dtBoxWorker(e)}
- ${open&&(l.req?.length||cfg.items.some(i=>!i.k))?`<section><h3>تاسكات ضرورية</h3><div class="mu">خصم ${money(e.pen)} عن كل واحدة ما تتعملش</div>${(l.req||[]).map(t=>chk('req',t,l.did?.includes(t))).join('')}${cfg.items.filter(i=>!i.k).map(i=>chk('chk',i.n,l.done?.includes(i.n))).join('')}</section>`:''}
- ${open?`<section><h3>تقرير اليوم</h3><textarea id="tasks" rows="5" placeholder="اكتب كل تاسك خلصته في سطر">${esc(l.tasks)}</textarea><textarea id="note" rows="3" placeholder="ملاحظات التقرير">${esc(l.note)}</textarea><div class="row"><button class="pri" id="out">سجل انصراف</button></div></section>`:''}
- <section><h3>مرتب الشهر</h3>${summary(e)}</section>`);
- $$('[data-dt]').forEach(b=>b.onclick=()=>F.updateDoc(F.doc(db,'dtasks',b.dataset.dt),{done:true,doneAt:F.serverTimestamp()}).catch(fail));
- if(!l)$('#in').onclick=()=>F.setDoc(F.doc(db,'logs',me.uid+'_'+key(new Date())),{uid:me.uid,in:F.serverTimestamp(),out:null,tasks:'',note:'',done:[],did:[],req:e.req||[]}).catch(fail);
- if(!open)return;
- const data=()=>({tasks:$('#tasks').value.trim(),note:$('#note').value.trim(),done:[...$$('.chk:checked')].map(c=>c.value),did:[...$$('.req:checked')].map(c=>c.value)});
- const ref=F.doc(db,'logs',l.id);
- $$('.chk,.req,#tasks,#note').forEach(x=>x.onchange=()=>F.updateDoc(ref,data()).catch(fail));
- $('#out').onclick=()=>F.updateDoc(ref,{...data(),out:F.serverTimestamp()}).catch(fail);
-}
+        <!-- Bottom Action -->
+        <div class="p-3 border-t border-zinc-200 dark:border-surface-borderDark space-y-2">
+            <button onclick="openTaskModal()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>مهمة جديدة</span>
+            </button>
+            <button onclick="resetDemoData()" class="w-full py-1.5 px-3 rounded-lg text-[11px] text-zinc-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>إعادة ضبط البيانات التجريبية</span>
+            </button>
+        </div>
+    </aside>
 
-const field=(id,k,v,type='number',cls='num')=>`<input class="${cls}" type="${type}" data-id="${id}" data-f="${k}" value="${esc(v)}">`;
-const reqBox=e=>`<div>تاسكات ضرورية كل يوم (كل تاسك في سطر)</div><textarea rows="3" data-id="${e.id}" data-f="req">${esc((e.req||[]).join('\n'))}</textarea>`;
-const history=(e,mode)=>`<details><summary>السجل</summary>${month(e.id).reverse().map(l=>`<p>${key(l.in)} (${hm(l.in)} - ${hm(l.out)}) ${count(l)} تاسكات${missed(l).length?'، ناقص ضروري: '+esc(missed(l).join('، ')):''}<br>${esc([l.tasks,l.note].filter(Boolean).join(' | '))}${dtasks.filter(t=>t.uid===e.id&&t.day===key(l.in)).map(t=>dtLine(t,e,false,mode)).join('')}</p>`).join('')}</details>`;
-// تاسكات النهارده عند الأونر والمدير + إضافة تاسك
-function dtBox(mode){
- const today=key(new Date());
- return `<section><h3>تاسكات النهارده</h3>${emps.map(e=>{const list=dtVisible(e.id),ok=list.filter(t=>dtState(t)==='ok').length;return `<div><b>${esc(e.n)}</b> ${list.length?`(${ok} من ${list.length} خلصوا)`:'— مفيش تاسكات'}</div>${list.map(t=>dtLine(t,full(e),true,mode)).join('')}`}).join('')}
- <h4>أضف تاسك لليوم</h4><div class="row"><select id="dtu">${emps.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select><input id="dtt" class="grow" placeholder="التاسك"><input id="dtm" class="num" type="number" placeholder="دقايق"><button class="pri" id="addDT">أضف</button></div>
- <div>العدّاد بيبدأ من تسجيل الحضور، ولو أضفته بعد الحضور بيبدأ من لحظة الإضافة. التاسك اللي ما يخلصش بيتنقل لليوم اللي بعده بتحذير، وخصمه بيزيد كل يوم لحد ما الموظف يخلصه.</div></section>`;
-}
-function bindDT(){
- const add=$('#addDT');
- if(add)add.onclick=()=>{
-  const uid=$('#dtu').value,title=$('#dtt').value.trim(),mins=+$('#dtm').value,day=key(new Date());
-  if(!uid||!title||!(mins>0))return alert('اختار الموظف واكتب التاسك وعدد الدقايق');
-  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  F.setDoc(F.doc(db,'dtasks',id),{uid,day,month:day.slice(0,7),title,mins,addedAt:F.serverTimestamp(),done:false,doneAt:null,by:me.uid}).catch(fail);
- };
- $$('[data-deldt]').forEach(b=>b.onclick=()=>F.deleteDoc(F.doc(db,'dtasks',b.dataset.deldt)).catch(fail));
-}
-function bind(){
- $$('[data-id]').forEach(x=>x.onchange=()=>{const k=x.dataset.f;
-  const v=k==='req'?x.value.split('\n').map(t=>t.trim()).filter(Boolean):x.type==='number'?Math.max(0,+x.value||0):x.value;
-  F.updateDoc(F.doc(db,k==='s'||k==='pen'?'pay':'emps',x.dataset.id),{[k]:v}).catch(fail)});
-}
-const mday=()=>mlogs.find(x=>x.day===key(new Date()));
-function myTasks(){
- const list=mine?.req||[],l=mday();
- if(!list.length)return '<section><h3>تاسكاتي</h3>الأونر لسه ما حطش تاسكات ليك.</section>';
- return `<section><h3>تاسكاتي النهارده</h3>${list.map(t=>`<div><label><input type="checkbox" class="mt" value="${esc(t)}" ${l?.did?.includes(t)?'checked':''}> ${esc(t)}</label></div>`).join('')}<div>${(l?.did||[]).filter(t=>list.includes(t)).length} من ${list.length}</div></section>`;
-}
-function bindMine(){
- $$('.mt').forEach(c=>c.onchange=()=>{
-  const did=[...$$('.mt:checked')].map(x=>x.value);
-  F.setDoc(F.doc(db,'mlogs',me.uid+'_'+key(new Date())),{uid:me.uid,day:key(new Date()),did}).catch(fail);
- });
-}
-function manager(){
- const P={my:()=>myTasks(),br:()=>brief('mgr'),dt:()=>dtBox('mgr'),emp:()=>`<div class="cards">${emps.map(e=>`<section><h3>${esc(e.n)}</h3><div class="row">أقل عدد تاسكات ${field(e.id,'min',e.min)}</div>${reqBox(e)}${history(e,'mgr')}</section>`).join('')}</div>`};
- root.innerHTML=shell('mgr',label('mgr'),P[curPage('mgr')]());
- bind();bindMine();bindDT();
-}
-// حساب جديد من غير ما الأونر يخرج من حسابه
-async function newUser(u,p){
- const second=initializeApp(firebaseConfig,'n'+Date.now()),a2=A.initializeAuth(second,{persistence:A.inMemoryPersistence});
- return (await A.createUserWithEmailAndPassword(a2,mail(u),p)).user.uid;
-}
-function brief(mode){
- const today=key(new Date()),D=bday,isT=D===today,st=new Date(),min=key(new Date(st.getFullYear(),st.getMonth()-(isAdmin()?1:0),1));
- const rows=emps.map(e=>({e,l:logs.find(l=>l.uid===e.id&&l.in&&key(l.in)===D),t:isT?dtVisible(e.id):dtasks.filter(t=>t.uid===e.id&&t.day===D)}));
- const all=rows.flatMap(r=>r.t),done=all.filter(t=>dtState(t)==='ok').length,bad=all.filter(t=>['late','missed'].includes(dtState(t))).length;
- const noReq=rows.reduce((n,r)=>n+(r.l?missed(r.l).length:0),0),here=rows.filter(r=>r.l).length;
- const w=r=>r.l?(r.l.out?`انصرف ${hm(r.l.out)} وشغل ${((r.l.out-r.l.in)/36e5).toFixed(1)} ساعة`:'لسه ما انصرفش'):'';
- return `<section><div class="row"><b>تقرير يوم</b><input type="date" id="bd" value="${D}" min="${min}" max="${today}"></div></section>
- <div class="kpis">${kpi(here+' من '+rows.length,'حضروا')}${kpi(done+' من '+all.length,'تاسكات خلصت')}${kpi(bad,'تاسكات فاتت','bad')}${kpi(noReq,'ضروري ناقص','bad')}</div>
- <div class="cards">${rows.map(({e,l,t})=>`<section><div class="li"><b>${esc(e.n)}</b><span class="chip ${l?'ok':'bad'}">${l?'حضر '+hm(l.in):(isT?'لسه ما حضرش':'غايب')}</span></div>
- ${l?`<div class="mu">${w({l})}</div>`:''}
- <h4>تاسكات اليوم الموقوتة</h4>${t.length?t.map(x=>dtLine(x,full(e),false,mode==='owner'?'owner':'mgr')).join(''):'<p class="mu">مفيش.</p>'}
- ${l?`<h4>التاسكات الضرورية</h4>${(l.req||[]).length?(l.req.map(x=>`<div class="li"><span>${esc(x)}</span><span class="chip ${l.did?.includes(x)?'ok':'bad'}">${l.did?.includes(x)?'تم':'ما اتعملش'}</span></div>`).join('')):'<p class="mu">مفيش.</p>'}
- <h4>اللي كتبه الموظف (${count(l)} من ${e.min||4})</h4><div style="white-space:pre-wrap">${esc(l.tasks)||'<span class="mu">ما كتبش حاجة.</span>'}</div>
- <h4>التقرير</h4><div style="white-space:pre-wrap">${esc(l.note)||'<span class="mu">ما كتبش تقرير.</span>'}</div>`:''}</section>`).join('')||'<p class="mu">لسه مفيش موظفين.</p>'}</div>
- ${mode==='owner'?`<section><h3>المديرين</h3>${mgrs.map(m=>{const x=mlogs.find(y=>y.uid===m.id&&y.day===D),r=m.req||[];return `<div class="li"><span>${esc(m.n)}</span><span class="chip ${r.length&&r.every(q=>x?.did?.includes(q))?'ok':'bad'}">${r.filter(q=>x?.did?.includes(q)).length} من ${r.length}</span></div>`}).join('')||'<p class="mu">مفيش مديرين.</p>'}</section>`:''}`;
-}
-// ===== الحسابات (للأونر بس) =====
-const acPaid=(c,m)=>acct.filter(a=>a.clientId===c.id&&a.kind==='sub'&&a.forMonth===m).reduce((s,a)=>s+a.amount,0);
-// اشتراكات شهور فاتت لسه ما اتدفعتش كاملة
-const acArrears=()=>{const o=[];clients.forEach(c=>{for(let b=11;b>=1;b--){const m=ym(b);if(m<(c.since||m))continue;const left=c.fee-acPaid(c,m);if(left>0)o.push({c,m,left})}});return o};
-function accounting(){
- amonth=amonth||ym();const m=amonth,today=key(new Date());
- const ent=acct.filter(a=>a.month===m).sort((a,b)=>a.date<b.date?1:-1);
- const inc=ent.filter(a=>a.type==='in').reduce((s,a)=>s+a.amount,0),exp=ent.filter(a=>a.type==='out').reduce((s,a)=>s+a.amount,0);
- const pr=m===ym()?emps.map(full).reduce((s,e)=>s+calc(e).net,0):Object.values(payroll).filter(p=>p.month===m).reduce((s,p)=>s+p.net,0);
- const com=leads.filter(l=>l.status==='closed'&&l.approved&&l.cm===m).reduce((s,l)=>s+commOf(l),0);
- const act=clients.filter(c=>(c.since||m)<=m),owed=act.reduce((s,c)=>s+Math.max(0,c.fee-acPaid(c,m)),0),arr=acArrears();
- const kind={sub:'اشتراك عميل',deal:'ربح صفقة',other:'إيراد',out:'مصروف'};
- const payRow=(c,mm,left)=>`<div class="row"><input class="num payamt" type="number" placeholder="${left?'باقي '+left:'دفعة'}"><button data-pay="${c.id}" data-m="${mm}">سجل دفعة</button>${left?`<button class="pri" data-payall="${c.id}" data-m="${mm}" data-amt="${left}">سدّد الباقي</button>`:''}</div>`;
- const due=act.reduce((s,c)=>s+c.fee,0),coll=act.reduce((s,c)=>s+Math.min(c.fee,acPaid(c,m)),0);
- const cashSub=ent.filter(a=>a.kind==='sub').reduce((s,a)=>s+a.amount,0),cashOld=ent.filter(a=>a.kind==='sub'&&a.forMonth!==m).reduce((s,a)=>s+a.amount,0);
- return `<section><div class="row"><b>حسابات شهر</b><input type="month" id="am" value="${m}" max="${ym()}" min="${ym(11)}"></div></section>
- <div class="kpis">${kpi(money(inc),'دخل الشهر')}${kpi(money(exp+pr+com),'مصاريف ومرتبات')}${kpi(money(inc-exp-pr-com),'الصافي','wide')}${kpi(money(owed),'لسه على العملاء','bad')}</div>
- <div class="mu" style="margin:-4px 0 12px">المرتبات (${money(pr)}) وعمولات السيلز المعتمدة (${money(com)}) داخلة في المصاريف تلقائي${m===ym()?'، وهي لحد دلوقتي':''}.</div>
- ${arr.length?`<section><h3>متأخرات من شهور فاتت (${money(arr.reduce((s,x)=>s+x.left,0))})</h3>${arr.map(x=>`<div class="li"><span>${esc(x.c.name)} عن شهر ${x.m}</span><span class="chip bad">باقي ${money(x.left)}</span></div>${payRow(x.c,x.m,x.left)}`).join('')}</section>`:''}
- <section><h3>كشف العملاء لشهر ${m}</h3>
- <div class="kpis">${kpi(money(due),'المطلوب منهم')}${kpi(money(coll),'اتحصّل')}${kpi(money(Math.max(0,due-coll)),'لسه عليهم','bad')}${kpi(due?Math.round(coll/due*100)+'%':'-','نسبة التحصيل')}</div>
- <div class="mu" style="margin-bottom:8px">اللي دخل فعلاً من العملاء في الشهر ده ${money(cashSub)}${cashOld?`، منها ${money(cashOld)} عن شهور فاتت`:''}.</div>
- ${act.map(c=>{const paid=acPaid(c,m),left=Math.max(0,c.fee-paid),old=arr.filter(x=>x.c.id===c.id).reduce((s,x)=>s+x.left,0),st=left===0?['ok','دفع كامل']:paid>0?['','دفع جزء']:['bad','لسه ما دفعش'];
-  return `<div class="li"><span><b>${esc(c.name)}</b></span><span class="chip ${st[0]}">${st[1]}</span></div>
-  <div class="bar" style="grid-template-columns:1fr"><i><u style="width:${c.fee?Math.min(100,paid/c.fee*100):0}%"></u></i></div>
-  <div class="mu">الاشتراك ${money(c.fee)}، ودفع ${money(paid)}، وباقي ${money(left)}${old?`، وعليه ${money(old)} من شهور فاتت (الإجمالي ${money(left+old)})`:''}</div>
-  <div class="row">الاشتراك الشهري <input class="num" type="number" data-cfee="${c.id}" value="${c.fee}"><button data-delc="${c.id}">حذف العميل</button></div>
-  ${acct.filter(a=>a.clientId===c.id&&a.kind==='sub'&&a.forMonth===m).map(a=>`<div class="mu">دفعة ${money(a.amount)} بتاريخ ${a.date}</div>`).join('')}${payRow(c,m,left)}`}).join('')||'<p class="mu">لسه مفيش عملاء.</p>'}
- <h4>عميل جديد</h4><div class="row"><input class="grow" id="cn" placeholder="اسم العميل"><input class="num" id="cf" type="number" placeholder="الاشتراك"><input type="month" id="cs" value="${ym()}"><button class="pri" id="addC">إضافة</button></div></section>
- <section><h3>تسجيل إيراد أو مصروف</h3><div class="row"><select id="et"><option value="deal">ربح صفقة أو مصلحة</option><option value="other">إيراد تاني</option><option value="out">مصروف</option></select><input class="num" id="ea" type="number" placeholder="المبلغ"><input class="grow" id="en" placeholder="الوصف (مثلاً إيجار، إعلانات)"><input type="date" id="ed" value="${today}"><button class="pri" id="addEn">سجل</button></div></section>
- <section><h3>دفتر الشهر</h3>${ent.map(a=>{const c=a.clientId&&clients.find(x=>x.id===a.clientId);return `<div class="li"><span>${a.date} ${kind[a.kind]||''}${c?': '+esc(c.name)+' عن '+a.forMonth:a.note?': '+esc(a.note):''}</span><span><span class="chip ${a.type==='in'?'ok':'bad'}">${a.type==='in'?'+':'-'}${money(a.amount)}</span> <button data-dela="${a.id}">حذف</button></span></div>`}).join('')||'<p class="mu">مفيش قيود الشهر ده.</p>'}</section>`;
-}
-function bindAc(){
- const day=key(new Date()),nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),add=o=>F.setDoc(F.doc(db,'acct',nid()),o).catch(fail);
- $$('#am').forEach(x=>x.onchange=()=>{amonth=x.value||amonth;x.blur();render()});
- $$('#addC').forEach(b=>b.onclick=()=>{const n=$('#cn').value.trim(),f=+$('#cf').value;if(!n||!(f>0))return alert('اكتب اسم العميل والاشتراك الشهري');F.setDoc(F.doc(db,'clients',nid()),{name:n,fee:f,since:$('#cs').value||ym()}).catch(fail)});
- $$('[data-pay]').forEach(b=>b.onclick=()=>{const a=+b.parentElement.querySelector('.payamt').value;if(!(a>0))return alert('اكتب مبلغ الدفعة');add({type:'in',kind:'sub',clientId:b.dataset.pay,forMonth:b.dataset.m,amount:a,date:day,month:day.slice(0,7)})});
- $$('[data-payall]').forEach(b=>b.onclick=()=>add({type:'in',kind:'sub',clientId:b.dataset.payall,forMonth:b.dataset.m,amount:+b.dataset.amt,date:day,month:day.slice(0,7)}));
- $$('[data-cfee]').forEach(x=>x.onchange=()=>F.updateDoc(F.doc(db,'clients',x.dataset.cfee),{fee:Math.max(0,+x.value||0)}).catch(fail));
- $$('[data-delc]').forEach(b=>b.onclick=()=>{if(confirm('حذف العميل؟ دفعاته القديمة هتفضل في الدفتر.'))F.deleteDoc(F.doc(db,'clients',b.dataset.delc)).catch(fail)});
- $$('#addEn').forEach(b=>b.onclick=()=>{const t=$('#et').value,a=+$('#ea').value,d=$('#ed').value||day;if(!(a>0))return alert('اكتب المبلغ');add({type:t==='out'?'out':'in',kind:t,amount:a,note:$('#en').value.trim(),date:d,month:d.slice(0,7)})});
- $$('[data-dela]').forEach(b=>b.onclick=()=>{if(confirm('حذف القيد ده؟'))F.deleteDoc(F.doc(db,'acct',b.dataset.dela)).catch(fail)});
-}
-// ===== السيلز =====
-const ST={new:'جديد',follow:'متابعة',think:'بيفكر',closed:'دخل صفقة',rej:'رفض'};
-const stCls=x=>x==='closed'?'ok':x==='rej'?'bad':'';
-const commOf=l=>l.status==='closed'?(+l.value||0)*(+l.rate||0)/100:0;
-const fixUrl=u=>!u?'':/^https?:/i.test(u)?u:'https://'+u;
-const mapOf=l=>fixUrl(l.map)||(l.loc?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.loc):'');
-const lnk=(u,t)=>u?`<a href="${esc(fixUrl(u))}" target="_blank" rel="noopener">${t}</a>`:'';
-const stOpts=cur=>Object.entries(ST).map(([k,v])=>`<option value="${k}" ${cur===k?'selected':''}>${v}</option>`).join('');
-function lstats(L,m){
- const cl=L.filter(l=>l.status==='closed'&&l.cm===m);
- return {n:L.length,c:L.filter(l=>l.status==='closed').length,t:L.filter(l=>l.status==='think').length,r:L.filter(l=>l.status==='rej').length,f:L.filter(l=>l.status==='new'||l.status==='follow').length,val:cl.reduce((s,l)=>s+(+l.value||0),0),ok:cl.filter(l=>l.approved).reduce((s,l)=>s+commOf(l),0),pend:cl.filter(l=>!l.approved).reduce((s,l)=>s+commOf(l),0)};
-}
-function saveLead(x,mode){
- const id=x.dataset.lid,k=x.dataset.lf,l=leads.find(y=>y.id===id);if(!l)return;
- const v=k==='value'?Math.max(0,+x.value||0):x.value.trim();
- const up={[k]:v,upd:ym()};
- if(k==='status'){
-  if(v==='closed'){
-   const el=document.querySelector(`[data-lid="${id}"][data-lf="value"]`),val=el?+el.value:+l.value;
-   if(!(val>0)){alert('اكتب قيمة الصفقة الأول');render();return}
-   up.value=val;up.closedAt=key(new Date());up.cm=ym();
-   if(mode==='owner')up.rate=(slist.find(z=>z.id===l.uid)||{}).rate||0;
-  }else{up.closedAt=null;up.cm=null}
- }
- if(mode!=='owner')up.rate=msales?.rate||0;
- F.updateDoc(F.doc(db,'leads',id),up).catch(fail);
-}
-function bindLeads(mode){
- $$('[data-lid]').forEach(x=>x.onchange=()=>saveLead(x,mode));
- $$('[data-dell]').forEach(b=>b.onclick=()=>{if(confirm('حذف العميل ده؟'))F.deleteDoc(F.doc(db,'leads',b.dataset.dell)).catch(fail)});
- $$('[data-appr]').forEach(b=>b.onclick=()=>{const l=leads.find(y=>y.id===b.dataset.appr);if(l)F.updateDoc(F.doc(db,'leads',l.id),{approved:!l.approved}).catch(fail)});
- $$('[data-lfilt]').forEach(b=>b.onclick=()=>{lfil=b.dataset.lfilt;render()});
- $$('[data-cmt]').forEach(b=>b.onclick=()=>{
-  const l=leads.find(y=>y.id===b.dataset.cmt),t=b.parentElement.querySelector('.cmin').value.trim();
-  if(!l||!t)return;
-  F.updateDoc(F.doc(db,'leads',l.id),{cmts:[...(l.cmts||[]),{by:me.uid,n:role==='owner'?'الأونر':(msm?.n||'مدير السيلز'),t,at:Date.now()}]}).catch(fail);
- });
-}
-function leadCard(l){
- const ro=l.status==='closed',f=(k,ph,type='text',cls='grow')=>`<input class="${cls}" type="${type}" data-lid="${l.id}" data-lf="${k}" placeholder="${ph}" value="${esc(l[k]??'')}" ${ro?'disabled':''}>`;
- return `<section><div class="li"><b>${esc(l.name)}</b><span class="chip ${stCls(l.status)}">${ST[l.status]||''}${ro?(l.approved?' (معتمد)':' (قيد المراجعة)'):''}</span></div>
- <div class="row">${f('biz','النشاط')}${f('contact','اسم المسؤول')}</div>
- <div class="row">${f('phone','التليفون','tel')}${f('page','لينك الصفحة','url')}</div>
- <div class="row">${f('loc','العنوان أو اللوكيشن')}${f('map','لينك الخرائط (اختياري)','url')}</div>
- <div class="row">زيارة ${f('visit','','date','')} متابعة ${f('follow','','date','')}</div>
- <div class="row"><select data-lid="${l.id}" data-lf="status" ${ro?'disabled':''}>${stOpts(l.status)}</select>قيمة الصفقة ${f('value','0','number','num')}</div>
- <textarea rows="2" data-lid="${l.id}" data-lf="notes" placeholder="ملاحظات" ${ro?'disabled':''}>${esc(l.notes||'')}</textarea>${cmtList(l)}
- <div class="row">${l.phone?`<a href="tel:${esc(l.phone)}">اتصال</a>`:''}${lnk(l.page,'الصفحة')}${lnk(mapOf(l),'الخريطة')}${ro?`<span class="mu">عمولتك ${money(commOf(l))} (${l.rate}%)</span>`:`<button data-dell="${l.id}">حذف</button>`}</div></section>`;
-}
-function salesView(r='sales'){
- const m=smonth||(smonth=ym()),L=leads.filter(l=>l.uid===me.uid).sort((a,b)=>(b.created||'')>(a.created||'')?1:-1),st=lstats(L,m);
- const P={
- ld:()=>`<section><details><summary>+ عميل جديد</summary>
-  <div class="row"><input class="grow" id="ln" placeholder="اسم العميل أو الشركة"><input class="grow" id="lb" placeholder="النشاط"></div>
-  <div class="row"><input class="grow" id="lc" placeholder="اسم المسؤول"><input class="grow" id="lp" type="tel" placeholder="التليفون"></div>
-  <div class="row"><input class="grow" id="lg" placeholder="لينك الصفحة"><input class="grow" id="ll" placeholder="العنوان أو اللوكيشن"></div>
-  <div class="row"><input class="grow" id="lm" placeholder="لينك الخرائط (اختياري)">زيارة <input id="lv" type="date" value="${key(new Date())}"></div>
-  <div class="row"><select id="ls">${stOpts('new')}</select><button class="pri" id="addL">حفظ العميل</button></div></details></section>
-  <div class="fl">${['all',...Object.keys(ST)].map(k=>`<button data-lfilt="${k}" class="${lfil===k?'on':''}">${k==='all'?'الكل ('+L.length+')':ST[k]+' ('+L.filter(l=>l.status===k).length+')'}</button>`).join('')}</div>
-  <div class="cards">${L.filter(l=>lfil==='all'||l.status===lfil).map(leadCard).join('')||'<p class="mu">مفيش عملاء هنا. ضيف أول عميل زرته.</p>'}</div>`,
- cm:()=>`<section><div class="row"><b>إحصائيات شهر</b><input type="month" id="sm" value="${m}" max="${ym()}"></div><div class="mu">نسبة عمولتك ${msales?.rate||0}% من قيمة كل صفقة بتقفلها.</div></section>
-  <div class="kpis">${kpi(st.n,'عملاء زرتهم')}${kpi(st.c,'دخلوا صفقة')}${kpi(st.t,'بيفكروا')}${kpi(st.r,'رفضوا')}${kpi(money(st.val),'قيمة صفقات الشهر')}${kpi(money(st.ok),'عمولة معتمدة','wide')}${kpi(money(st.pend),'عمولة قيد المراجعة')}</div>
-  <section><h3>صفقات الشهر</h3>${L.filter(l=>l.status==='closed'&&l.cm===m).map(l=>`<div class="li"><span>${esc(l.name)}، ${money(l.value)}</span><span class="chip ${l.approved?'ok':''}">${money(commOf(l))} ${l.approved?'معتمدة':'قيد المراجعة'}</span></div>`).join('')||'<p class="mu">مفيش صفقات الشهر ده.</p>'}</section>`};
- root.innerHTML=shell(r,label(r),P[curPage(r)]());
- bindLeads('sales');
- $$('#sm').forEach(x=>x.onchange=()=>{smonth=x.value||smonth;x.blur();render()});
- $$('#addL').forEach(b=>b.onclick=()=>{
-  const n=$('#ln').value.trim();if(!n)return alert('اكتب اسم العميل');
-  const v=id=>$(id).value.trim(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  F.setDoc(F.doc(db,'leads',id),{uid:me.uid,name:n,biz:v('#lb'),contact:v('#lc'),phone:v('#lp'),page:v('#lg'),loc:v('#ll'),map:v('#lm'),visit:$('#lv').value,follow:'',status:$('#ls').value,value:0,notes:'',approved:false,rate:msales?.rate||0,cm:null,closedAt:null,upd:ym(),created:key(new Date())}).catch(fail);
- });
-}
-// ===== صفحة السيلز عند الأونر =====
-const cmtList=l=>(l.cmts||[]).length?`<div class="cmt">${l.cmts.map(c=>`<div><b>${esc(c.n||'')}:</b> ${esc(c.t)} <span class="mu">${new Date(c.at).toLocaleDateString('ar-EG')}</span></div>`).join('')}</div>`:'';
-const cmtBox=l=>`<div class="row"><input class="grow cmin" placeholder="اكتب تعليق للسيلز"><button data-cmt="${l.id}">علّق</button></div>`;
-function leadsTable(L,mode){
- const own=mode==='owner';
- return `<section style="overflow-x:auto"><table class="sh"><thead><tr><th>العميل</th><th>النشاط</th><th>المسؤول</th><th>التليفون</th><th>الصفحة</th><th>اللوكيشن</th><th>الزيارة</th><th>المتابعة</th><th>الحالة</th><th>القيمة</th>${own?'<th>العمولة</th>':''}<th>ملاحظات السيلز</th><th>تعليقات</th>${own?'<th></th>':''}</tr></thead><tbody>
- ${L.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.biz||'')}</td><td>${esc(l.contact||'')}</td><td>${l.phone?`<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a>`:''}</td><td>${lnk(l.page,'فتح')}</td><td>${esc(l.loc||'')} ${lnk(mapOf(l),'خريطة')}</td><td>${l.visit||''}</td><td>${l.follow||''}</td>
- <td>${own?`<select data-lid="${l.id}" data-lf="status">${stOpts(l.status)}</select>`:`<span class="chip ${stCls(l.status)}">${ST[l.status]||''}</span>`}</td>
- <td>${own?`<input class="num" type="number" data-lid="${l.id}" data-lf="value" value="${l.value||0}">`:money(l.value||0)}</td>
- ${own?`<td>${l.status==='closed'?`${money(commOf(l))} <button data-appr="${l.id}" class="${l.approved?'':'pri'}">${l.approved?'معتمدة ✓':'اعتماد'}</button>`:''}</td>`:''}
- <td class="wr">${esc(l.notes||'')}</td><td class="wr">${cmtList(l)}${cmtBox(l)}</td>${own?`<td><button data-dell="${l.id}">حذف</button></td>`:''}</tr>`).join('')||'<tr><td colspan="14" class="mu">لسه مفيش عملاء.</td></tr>'}</tbody></table></section>`;
-}
-function salesPage(mode){
- const own=mode==='owner',m=ym(),cur=selSales&&slist.find(x=>x.id===selSales);
- if(cur){
-  const L=leads.filter(l=>l.uid===cur.id).sort((a,b)=>(b.visit||'')>(a.visit||'')?1:-1),st=lstats(L,m);
-  return `<section><div class="row"><button data-opensl="">رجوع للسيلز</button><h3 style="margin:0">شيت ${esc(cur.n)}</h3>${own?`<span class="chip">عمولة ${cur.rate}%</span>`:''}</div></section>
-  <div class="kpis">${kpi(st.n,'عملاء')}${kpi(st.c,'دخلوا صفقة')}${kpi(st.t,'بيفكروا')}${kpi(st.r,'رفضوا')}${kpi(st.f,'جداد ومتابعة')}${own?kpi(money(st.val),'قيمة صفقات الشهر')+kpi(money(st.ok),'عمولة معتمدة','wide')+kpi(money(st.pend),'قيد المراجعة','bad'):''}</div>${leadsTable(L,mode)}`;
- }
- return `${own?`<section><h3>سيلز جديد</h3><div class="row"><input class="grow" id="sn" placeholder="الاسم"><input class="grow" id="su" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"><input class="grow" id="sp" placeholder="باسورد 6 حروف على الأقل"><input class="num" id="sr" type="number" placeholder="نسبة العمولة %"><button class="pri" id="addSL">إضافة</button></div></section>`:''}
- <div class="cards">${slist.filter(x=>own||x.id!==me?.uid).map(x=>{const L=leads.filter(l=>l.uid===x.id),st=lstats(L,m);return `<section><div class="row"><h3 style="margin:0">${esc(x.n)}</h3>${own?`<button data-delsl="${x.id}">حذف</button>`:''}</div>
- ${own?`<div class="row">نسبة العمولة <input class="num" type="number" data-srate="${x.id}" value="${x.rate||0}">%</div>`:''}
- <div class="mu">${st.n} عميل، دخل منهم ${st.c}، وبيفكر ${st.t}، ورفض ${st.r}، ومتابعة ${st.f}</div>
- ${own?`<div class="mu">صفقات الشهر ${money(st.val)}، وعمولة معتمدة ${money(st.ok)}، وقيد المراجعة ${money(st.pend)}</div>`:''}
- <div class="row"><button class="pri" data-opensl="${x.id}">افتح الشيت</button></div></section>`}).join('')||'<p class="mu">لسه مفيش سيلز.</p>'}</div>
- ${own?`<section><h3>مدير السيلز</h3>${sgs.map(x=>`<div class="li"><span>${esc(x.n)}</span><span>يشتغل سيلز بنسبة <input class="num" type="number" data-sgrate="${x.id}" value="${(slist.find(z=>z.id===x.id)||{}).rate||0}">% <button data-delsg="${x.id}">إلغاء الصلاحية</button></span></div>`).join('')||'<p class="mu">لسه مفيش مدير سيلز.</p>'}<h4>مدير سيلز جديد</h4><div class="row"><input class="grow" id="gn" placeholder="الاسم"><input class="grow" id="gu" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"><input class="grow" id="gp" placeholder="باسورد 6 حروف على الأقل"><input class="num" id="gr" type="number" placeholder="عمولة %"><button class="pri" id="addSG">إضافة</button></div><div class="mu">بيشوف كل عملاء السيلز ويتابعهم ويكتب لهم تعليقات، ومش بيشوف عمولات غيره ولا المرتبات. ولو كتبت له نسبة عمولة بيشتغل سيلز كمان وتتحسبله عمولة على صفقاته (0 يلغيها).</div></section>`:''}`;
-}
-function followPage(){
- const today=key(new Date()),sel=fsel||'all',nm=id=>slist.find(x=>x.id===id)?.n||'';
- const L=leads.filter(l=>l.uid!==me.uid&&['new','follow','think'].includes(l.status)&&(sel==='all'||l.uid===sel)).sort((a,b)=>(a.follow||'9999')>(b.follow||'9999')?1:-1);
- return `<section><div class="row"><b>العملاء اللي لسه ما اتحسموش</b><select id="fsel"><option value="all">كل السيلز</option>${slist.filter(x=>x.id!==me.uid).map(x=>`<option value="${x.id}" ${sel===x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div><div class="mu">جديد أو متابعة أو بيفكر، مرتبين بميعاد المتابعة.</div></section>
- <div class="cards">${L.map(l=>`<section><div class="li"><b>${esc(l.name)}</b><span class="chip ${stCls(l.status)}">${ST[l.status]}</span></div>
- <div class="mu">السيلز ${esc(nm(l.uid))}${l.biz?'، '+esc(l.biz):''}${l.contact?'، '+esc(l.contact):''}</div>
- <div>${l.follow?(l.follow<today?`<span class="chip bad">متابعة متأخرة ${l.follow}</span>`:`<span class="chip">متابعة ${l.follow}</span>`):'<span class="mu">من غير ميعاد متابعة</span>'}</div>
- ${l.notes?`<div class="mu">ملاحظات السيلز: ${esc(l.notes)}</div>`:''}
- <div class="row">${l.phone?`<a href="tel:${esc(l.phone)}">اتصال</a>`:''}${lnk(l.page,'الصفحة')}${lnk(mapOf(l),'الخريطة')}</div>${cmtList(l)}${cmtBox(l)}</section>`).join('')||'<p class="mu">مفيش عملاء مفتوحين.</p>'}</div>`;
-}
-function smgrView(){
- if(msales&&['ld','cm'].includes(curPage('smgr')))return salesView('smgr');
- const P={sv:()=>salesPage('smgr'),fu:followPage};
- root.innerHTML=shell('smgr',label('smgr'),P[curPage('smgr')]());
- bindSales();bindLeads('smgr');
- $$('#fsel').forEach(x=>x.onchange=()=>{fsel=x.value;x.blur();render()});
-}
-function bindSales(){
- $$('[data-opensl]').forEach(b=>b.onclick=()=>{selSales=b.dataset.opensl||null;window.scrollTo(0,0);render()});
- $$('[data-srate]').forEach(x=>x.onchange=()=>F.updateDoc(F.doc(db,'sales',x.dataset.srate),{rate:Math.min(100,Math.max(0,+x.value||0))}).catch(fail));
- $$('[data-delsl]').forEach(b=>b.onclick=()=>{if(confirm('حذف السيلز ده؟ عملاءه هيفضلوا محفوظين.'))F.deleteDoc(F.doc(db,'sales',b.dataset.delsl)).catch(fail)});
- $$('[data-sgrate]').forEach(x=>x.onchange=()=>{const id=x.dataset.sgrate,r=Math.min(100,Math.max(0,+x.value||0)),g=sgs.find(z=>z.id===id);(r>0?F.setDoc(F.doc(db,'sales',id),{n:g?.n||'',rate:r}):F.deleteDoc(F.doc(db,'sales',id))).catch(fail)});
- $$('[data-delsg]').forEach(b=>b.onclick=()=>{if(confirm('إلغاء صلاحية مدير السيلز؟'))F.deleteDoc(F.doc(db,'smgrs',b.dataset.delsg)).catch(fail)});
- $$('#addSG').forEach(b=>b.onclick=async()=>{
-  const n=$('#gn').value.trim(),u=$('#gu').value,pw=$('#gp').value;
-  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
-  const rt=Math.min(100,Math.max(0,+$('#gr').value||0));
-  try{const id=await newUser(u,pw);await F.setDoc(F.doc(db,'smgrs',id),{n});if(rt>0)await F.setDoc(F.doc(db,'sales',id),{n,rate:rt});alert('اتضاف')}catch(e){fail(e)}
- });
- $$('#addSL').forEach(b=>b.onclick=async()=>{
-  const n=$('#sn').value.trim(),u=$('#su').value,pw=$('#sp').value,r=Math.min(100,Math.max(0,+$('#sr').value||0));
-  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
-  try{await F.setDoc(F.doc(db,'sales',await newUser(u,pw)),{n,rate:r});alert('اتضاف')}catch(e){fail(e)}
- });
-}
-function overview(){
- const today=key(new Date()),E=emps.map(full);
- const inToday=logs.filter(l=>l.in&&key(l.in)===today&&E.some(e=>e.id===l.uid));
- const present=new Set(inToday.map(l=>l.uid)).size;
- const T=E.flatMap(e=>dtVisible(e.id)),done=T.filter(t=>dtState(t)==='ok').length,bad=T.filter(t=>['late','missed'].includes(dtState(t)));
- const total=E.reduce((s,e)=>s+calc(e).net,0);
- return `<div class="kpis">${kpi(present+' من '+E.length,'حضروا النهارده')}${kpi(done+' من '+T.length,'تاسكات خلصت النهارده')}${kpi(bad.length,'تاسكات فاتت','bad')}${kpi(money(total),'مرتبات الشهر لحد دلوقتي','wide')}</div>
- <section><h3>الحضور النهارده</h3>${E.map(e=>{const l=inToday.find(x=>x.uid===e.id);return `<div class="li"><span>${esc(e.n)}</span><span class="chip ${l?(l.out?'':'ok'):''}">${l?(l.out?'انصرف '+hm(l.out):'حاضر '+hm(l.in)):'لسه'}</span></div>`}).join('')||'<p class="mu">لسه مفيش موظفين. ضيفهم من صفحة الموظفين.</p>'}</section>
- ${bad.length?`<section><h3>محتاجة متابعة</h3>${bad.map(t=>`<div class="li"><span>${esc(empName(t.uid))}: ${esc(t.title)}</span><span class="chip bad">${dtState(t)==='late'?'خلص متأخر':'فات الوقت'}</span></div>`).join('')}</section>`:''}`;
-}
-function admin(){
- archive();
- const f=field,total=cfg.items.reduce((a,i)=>a+i.w,0);
- const P={mt:msgPage,ov:overview,ac:accounting,sl:()=>salesPage('owner'),br:()=>brief('owner'),dt:()=>dtBox('owner'),
- emp:()=>`<section><h3>موظف جديد</h3><div class="row"><input class="grow" id="nn" placeholder="الاسم"><input class="grow" id="nu" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"><input class="grow" id="np" placeholder="باسورد 6 حروف على الأقل"><button class="pri" id="addE">إضافة</button></div></section>
- <div class="cards">${emps.map(full).map(e=>`<section><div class="row">${f(e.id,'n',e.n,'text','grow')}<button data-delemp="${e.id}">حذف الموظف</button></div><div class="row">مرتب ${f(e.id,'s',e.s)} خصم كل تاسك ${f(e.id,'pen',e.pen||0)}</div><div class="row">من ${f(e.id,'from',e.from,'time','')} إلى ${f(e.id,'to',e.to,'time','')}</div><div class="row">أقل تاسكات في اليوم ${f(e.id,'min',e.min)}</div>${reqBox(e)}<h4>مرتب الشهر</h4>${summary(e)}${history(e,'owner')}</section>`).join('')}</div>`,
- mg:()=>`<section><h3>مدير جديد</h3><div class="row"><input class="grow" id="mn" placeholder="الاسم"><input class="grow" id="mu" placeholder="اسم المستخدم" autocapitalize="off"><input class="grow" id="mp" placeholder="باسورد 6 حروف على الأقل"><button class="pri" id="addM">إضافة مدير</button></div></section>
- <div class="cards">${mgrs.map(m=>`<section><div class="row"><h3 style="margin:0">${esc(m.n)}</h3><button data-mgr="${m.id}">إلغاء الصلاحية</button></div><div class="mu">تاسكاته كل يوم (كل تاسك في سطر)</div><textarea rows="3" data-mid="${m.id}">${esc((m.req||[]).join('\n'))}</textarea>${mlogs.filter(x=>x.uid===m.id).sort((a,b)=>b.day>a.day?1:-1).slice(0,7).map(x=>`<div class="li"><span>${x.day}</span><span class="chip ${(m.req||[]).every(t=>x.did?.includes(t))?'ok':'bad'}">${(x.did||[]).filter(t=>(m.req||[]).includes(t)).length} من ${(m.req||[]).length}</span></div>`).join('')}</section>`).join('')||'<p class="mu">لسه مفيش مديرين.</p>'}</div>`,
- pay:()=>`${payrollBox()}<section><h3>توزيع المرتب على البنود</h3><div class="row">أيام الشغل في الشهر <input class="num" type="number" id="days" value="${cfg.days}"></div>${cfg.items.map((it,i)=>`<div class="row"><input class="grow" data-i="${i}" data-f="n" value="${esc(it.n)}"><input class="num" type="number" data-i="${i}" data-f="w" value="${it.w}">%${it.k?'':`<button data-del="${i}">حذف</button>`}</div>`).join('')}<div class="${total===100?'mu':'chip bad'}">المجموع ${total}%${total!==100?' ولازم يبقى 100%':''}</div><div class="row"><button id="addI">أضف بند</button></div></section>`};
- root.innerHTML=shell('owner',label('owner'),P[curPage('owner')]());
- const saveCfg=()=>F.setDoc(F.doc(db,'config','main'),cfg).catch(fail);
- $$('#days').forEach(x=>x.onchange=ev=>{cfg.days=+ev.target.value>0?+ev.target.value:26;saveCfg()});
- $$('[data-i]').forEach(x=>x.onchange=()=>{cfg.items[x.dataset.i][x.dataset.f]=x.dataset.f==='w'?Math.max(0,+x.value||0):x.value;saveCfg()});
- $$('[data-del]').forEach(b=>b.onclick=()=>{cfg.items.splice(b.dataset.del,1);saveCfg()});
- $$('#addI').forEach(b=>b.onclick=()=>{cfg.items.push({n:'بند جديد',w:0,k:''});saveCfg()});
- bind();bindDT();bindAc();bindSales();bindLeads('owner');bindMsg();
- $$('#addM').forEach(b=>b.onclick=async()=>{
-  const n=$('#mn').value.trim(),u=$('#mu').value,p=$('#mp').value;
-  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
-  try{await F.setDoc(F.doc(db,'mgrs',await newUser(u,p)),{n,req:[]});alert('اتضاف')}catch(e){fail(e)}
- });
- $$('[data-mid]').forEach(x=>x.onchange=()=>F.updateDoc(F.doc(db,'mgrs',x.dataset.mid),{req:x.value.split('\n').map(t=>t.trim()).filter(Boolean)}).catch(fail));
- $$('[data-mgr]').forEach(b=>b.onclick=()=>F.deleteDoc(F.doc(db,'mgrs',b.dataset.mgr)).catch(fail));
- $$('[data-delemp]').forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.delemp,e=emps.find(x=>x.id===id);
-  if(!confirm('حذف '+(e?.n||'الموظف')+'؟ هيتشال من الموقع، وسجل مرتباته القديم هيفضل محفوظ.'))return;
-  try{await F.deleteDoc(F.doc(db,'emps',id));await F.deleteDoc(F.doc(db,'pay',id))}catch(err){fail(err)}
- });
- $$('#addE').forEach(b=>b.onclick=async()=>{
-  const n=$('#nn').value.trim(),u=$('#nu').value,p=$('#np').value;
-  if(!n||!u)return alert('اكتب الاسم واسم المستخدم');
-  try{
-   const id=await newUser(u,p);
-   await F.setDoc(F.doc(db,'pay',id),{s:0,pen:100});
-   await F.setDoc(F.doc(db,'emps',id),{n,from:'09:00',to:'17:00',min:4,req:[]});
-   alert('اتضاف');
-  }catch(e){fail(e)}
- });
-}
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header class="sticky top-0 z-30 h-16 px-4 lg:px-6 bg-white/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle" class="text-base lg:text-lg font-bold">تركيز النهارده</h2>
+                    <p id="currentDateText" class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block"></p>
+                </div>
+            </div>
 
-const read=d=>{const x=d.data({serverTimestamps:'estimate'});return{...x,id:d.id,in:x.in?.toDate?.(),out:x.out?.toDate?.(),addedAt:x.addedAt?.toDate?.(),doneAt:x.doneAt?.toDate?.()}};
-A.onAuthStateChanged(auth,user=>{
- subs.forEach(x=>x());subs=[];me=user;cfg=structuredClone(DEF);emps=[];logs=[];pays={};mgrs=[];mlogs=[];mine=null;role=null;payroll={};got=new Set();dtasks=[];acct=[];clients=[];leads=[];slist=[];msales=null;sgs=[];msm=null;selSales=null;page='';
- render();
- if(!user)return;
- const on=(ref,fn)=>subs.push(F.onSnapshot(ref,x=>{fn(x);later()},fail));
- const all=()=>{
-  // الأونر محتاج الشهر اللي فات كمان عشان يقفله
-  on(F.collection(db,'emps'),x=>{emps=x.docs.map(read);got.add('emps')});
-  // الشهر الحالي بس، عشان القراءة تفضل قليلة
-  const t=new Date(),start=new Date(t.getFullYear(),t.getMonth()-(isAdmin()?1:0),1);
-  on(F.query(F.collection(db,'logs'),F.where('in','>=',start)),x=>{logs=x.docs.map(read);got.add('logs')});
-  on(F.query(F.collection(db,'dtasks'),F.where('day','>=',key(start))),x=>{dtasks=x.docs.map(read);got.add('dt')});
- };
- on(F.doc(db,'notes','daily'),x=>{dm=x.exists()?x.data():null;dmReady=true});
- const config=()=>on(F.doc(db,'config','main'),x=>{if(x.exists())cfg=x.data();got.add('cfg')});
- if(isAdmin()){
-  role='owner';config();all();
-  on(F.collection(db,'pay'),x=>{pays=Object.fromEntries(x.docs.map(d=>[d.id,d.data()]));got.add('pay')});
-  on(F.collection(db,'payroll'),x=>{payroll=Object.fromEntries(x.docs.map(d=>[d.id,d.data()]));got.add('payroll')});
-  on(F.query(F.collection(db,'acct'),F.where('month','>=',ym(11))),x=>{acct=x.docs.map(read);got.add('ac')});
-  on(F.collection(db,'clients'),x=>{clients=x.docs.map(read);got.add('cl')});
-  on(F.collection(db,'sales'),x=>{slist=x.docs.map(read);got.add('sl')});
-  on(F.query(F.collection(db,'leads'),F.where('upd','>=',ym(11))),x=>{leads=x.docs.map(read);got.add('ld')});
-  on(F.collection(db,'smgrs'),x=>{sgs=x.docs.map(read);got.add('sg')});
-  on(F.collection(db,'mgrs'),x=>mgrs=x.docs.map(read));
-  on(F.query(F.collection(db,'mlogs'),F.where('day','>=',key(new Date(Date.now()-7*864e5)))),x=>mlogs=x.docs.map(read));
-  return;
- }
- const fl={};
- const decide=()=>{
-  if(fl.m===undefined||fl.s===undefined||fl.g===undefined)return;
-  const next=fl.g?'smgr':fl.s?'sales':fl.m?'mgr':'emp';
-  if(role===next)return;
-  // لو الصلاحية اتغيرت يعمل دخول من جديد
-  if(role){A.signOut(auth);return}
-  role=next;
-  if(role==='smgr'){
-   on(F.collection(db,'sales'),x=>{slist=x.docs.map(read)});
-   on(F.query(F.collection(db,'leads'),F.where('upd','>=',ym(11))),x=>{leads=x.docs.map(read)});
-   return;
-  }
-  if(role==='sales'){
-   on(F.query(F.collection(db,'leads'),F.where('uid','==',user.uid)),d=>leads=d.docs.map(read));
-   return;
-  }
-  if(role==='mgr'){
-   all();
-   on(F.query(F.collection(db,'mlogs'),F.where('uid','==',user.uid)),d=>mlogs=d.docs.map(read));
-   return;
-  }
-  config();
-  on(F.doc(db,'emps',user.uid),d=>emps=d.exists()?[read(d)]:[]);
-  on(F.doc(db,'pay',user.uid),d=>pays=d.exists()?{[user.uid]:d.data()}:{});
-  on(F.query(F.collection(db,'logs'),F.where('uid','==',user.uid)),d=>logs=d.docs.map(read));
-  on(F.query(F.collection(db,'dtasks'),F.where('uid','==',user.uid),F.where('month','in',[ym(),ym(1)])),d=>dtasks=d.docs.map(read));
- };
- on(F.doc(db,'mgrs',user.uid),x=>{mine=x.exists()?read(x):null;fl.m=x.exists();decide()});
- on(F.doc(db,'sales',user.uid),x=>{msales=x.exists()?read(x):null;fl.s=x.exists();decide()});
- on(F.doc(db,'smgrs',user.uid),x=>{msm=x.exists()?read(x):null;fl.g=x.exists();decide()});
-});
-// العدّاد بيتحدث كل ثانية، والحالات (فات الوقت) كل نص دقيقة
-setInterval(()=>document.querySelectorAll('.cd').forEach(el=>{const r=+el.dataset.dl-Date.now();el.textContent=r>0?'باقي '+fmt(r):'الوقت خلص'}),1000);
-setInterval(()=>me&&later(),30000);
-</script>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Quick Add (Header) -->
+                <button onclick="openTaskModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:border-indigo-500 text-xs font-medium transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-indigo-500"></i>
+                    <span>إضافة سريعة</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" title="تبديل المظهر" class="p-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-600"></i>
+                </button>
+
+                <!-- Notifications -->
+                <div class="relative">
+                    <button onclick="toggleNotifications()" class="relative p-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                        <span id="notifDot" class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-surface-dark"></span>
+                    </button>
+                    <!-- Dropdown -->
+                    <div id="notifDropdown" class="hidden absolute left-0 mt-2 w-80 max-w-[90vw] bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl shadow-xl overflow-hidden z-50">
+                        <div class="px-4 py-3 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+                            <span class="font-bold text-sm">الإشعارات</span>
+                            <button onclick="clearNotifs()" class="text-[11px] text-indigo-500 hover:underline">تحديد الكل كمقروء</button>
+                        </div>
+                        <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800"></div>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center gap-2.5 pr-2 border-r border-zinc-200 dark:border-surface-borderDark">
+                    <div class="hidden md:block text-left">
+                        <p class="text-xs font-bold leading-none">أحمد مالك</p>
+                        <p class="text-[10px] text-zinc-500 mt-1">مدير إبداعي</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center justify-center border border-indigo-500/20">
+                        أم
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- View Container -->
+        <main class="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto">
+            <!-- VIEW 1: DASHBOARD -->
+            <section id="view-dashboard" class="view-section fade-in space-y-6">
+                <!-- KPIs -->
+                <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <!-- Today's Focus -->
+                    <div class="xl:col-span-2 bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+                                    تركيز النهارده (العاجل والمتأخر)
+                                </h3>
+                                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">المهام التي تحتاج متابعة أو تسليم فوري</p>
+                            </div>
+                            <button onclick="switchView('tasks')" class="text-xs text-indigo-500 hover:underline font-medium">عرض الكل</button>
+                        </div>
+                        <div id="focusTasksList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Mini Status Breakdown & Team Pulse -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5">
+                            <h3 class="font-bold text-base mb-4">توزيع المهام حسب المرحلة</h3>
+                            <div id="pipelineSummaryBars" class="space-y-3"></div>
+                        </div>
+
+                        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-base">أقرب مواعيد التصوير</h3>
+                                <button onclick="switchView('calendar')" class="text-xs text-indigo-500 hover:underline">الجدول</button>
+                            </div>
+                            <div id="upcomingShootsMini" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: TASKS PIPELINE -->
+            <section id="view-tasks" class="view-section hidden fade-in space-y-5">
+                <!-- Filters Bar -->
+                <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                        <div class="relative min-w-[180px] flex-1 sm:flex-initial">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="filterSearch" oninput="renderTasks()" placeholder="بحث في المهام..." class="w-full pr-9 pl-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <select id="filterClient" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="all">كل العملاء</option>
+                        </select>
+                        <select id="filterType" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="all">كل الأنواع</option>
+                            <option value="تصوير">تصوير</option>
+                            <option value="مونتاج">مونتاج</option>
+                            <option value="تصميم">تصميم</option>
+                            <option value="إعلانات">إعلانات</option>
+                            <option value="موديريشن">موديريشن</option>
+                        </select>
+                        <select id="filterPriority" onchange="renderTasks()" class="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="all">كل الأولويات</option>
+                            <option value="عاجل">عاجل</option>
+                            <option value="مرتفع">مرتفع</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="منخفض">منخفض</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+                            <button onclick="setTaskViewMode('kanban')" id="btnKanban" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
+                                <span>Kanban</span>
+                            </button>
+                            <button onclick="setTaskViewMode('list')" id="btnList" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                                <span>قائمة</span>
+                            </button>
+                        </div>
+                        <button onclick="openTaskModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>مهمة جديدة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanban Container -->
+                <div id="kanbanBoard" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-start"></div>
+
+                <!-- List Container -->
+                <div id="listViewContainer" class="hidden bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-zinc-50 dark:bg-zinc-900/70 text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-surface-borderDark">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold">المهمة</th>
+                                    <th class="px-4 py-3 font-semibold">العميل</th>
+                                    <th class="px-4 py-3 font-semibold">المسؤول</th>
+                                    <th class="px-4 py-3 font-semibold">النوع</th>
+                                    <th class="px-4 py-3 font-semibold">الأولوية</th>
+                                    <th class="px-4 py-3 font-semibold">الحالة</th>
+                                    <th class="px-4 py-3 font-semibold">الديدلاين</th>
+                                    <th class="px-4 py-3 font-semibold">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tasksTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800/70"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: CLIENTS HUB -->
+            <section id="view-clients" class="view-section hidden fade-in space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-lg">مكتبة بيانات العملاء والهوية البصرية</h3>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">اضغط على أي كود لون لنسخه مباشرة، وتابع عدد المهام المفتوحة والمكتملة لكل عميل.</p>
+                    </div>
+                </div>
+                <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- VIEW 4: CONTENT CALENDAR -->
+            <section id="view-calendar" class="view-section hidden fade-in space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-lg">جدول التصوير والمحتوى — <span id="calMonthLabel">ديسمبر 2026</span></h3>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">مواعيد النزول والتصوير وتسليم الريلز لجميع العملاء</p>
+                    </div>
+                    <button onclick="openEventModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>إضافة موعد تصوير / تسليم</span>
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-4 overflow-x-auto">
+                    <div class="min-w-[700px]">
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-3">
+                            <div>السبت</div><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div>
+                        </div>
+                        <div id="calendarGrid" class="grid grid-cols-7 gap-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: TEAM PERFORMANCE -->
+            <section id="view-performance" class="view-section hidden fade-in space-y-6">
+                <div>
+                    <h3 class="font-bold text-lg">أداء الفريق ولوحة الشرف (XP)</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400">تُحسب نقاط الإنجاز تلقائياً بناءً على المهام المكتملة والالتزام بالديدلاين.</p>
+                </div>
+                <div id="performanceGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: TASK CREATE / EDIT -->
+    <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+                <h3 id="taskModalTitle" class="font-bold text-base">مهمة جديدة</h3>
+                <button onclick="closeTaskModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="taskIdInput">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">عنوان المهمة *</label>
+                    <input type="text" id="taskTitleInput" placeholder="مثال: مونتاج ريلز إطلاق الكولكشن الجديد..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">العميل</label>
+                        <select id="taskClientInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">الموظف المسؤول</label>
+                        <select id="taskAssigneeInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">نوع المهمة</label>
+                        <select id="taskTypeInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="تصوير">تصوير</option>
+                            <option value="مونتاج">مونتاج</option>
+                            <option value="تصميم">تصميم</option>
+                            <option value="إعلانات">إعلانات</option>
+                            <option value="موديريشن">موديريشن</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">الأولوية</label>
+                        <select id="taskPriorityInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="عاجل">عاجل</option>
+                            <option value="مرتفع">مرتفع</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="منخفض">منخفض</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">المرحلة (الحالة)</label>
+                        <select id="taskStatusInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                            <option value="جديد">جديد</option>
+                            <option value="شغال عليه">شغال عليه</option>
+                            <option value="بانتظار مراجعة">بانتظار مراجعة</option>
+                            <option value="تعديل">تعديل</option>
+                            <option value="معتمد / اتسلم">معتمد / اتسلم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">الديدلاين</label>
+                        <input type="date" id="taskDueDateInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500 font-num">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                        <i data-lucide="link-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        رابط التسليم (Google Drive / Frame.io / Video Link)
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="url" id="taskLinkInput" placeholder="https://drive.google.com/..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500 font-num text-left" dir="ltr">
+                        <a id="taskLinkOpenBtn" href="#" target="_blank" class="hidden px-3.5 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-indigo-500 hover:text-white transition-colors items-center justify-center">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Comments / Revisions Thread -->
+                <div id="commentsSection" class="hidden pt-3 border-t border-zinc-200 dark:border-surface-borderDark space-y-3">
+                    <h4 class="text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        سجل الملاحظات والتعديلات (Revisions)
+                    </h4>
+                    <div id="taskCommentsList" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="newCommentInput" placeholder="اكتب ملاحظة تعديل أو اعتماد..." class="flex-1 px-3.5 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                        <button type="button" onclick="addCommentToTask()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">إرسال</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3.5 border-t border-zinc-200 dark:border-surface-borderDark flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
+                <button id="deleteTaskBtn" onclick="deleteCurrentTask()" class="hidden px-3.5 py-2 rounded-xl text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span>حذف المهمة</span>
+                </button>
+                <div class="flex items-center gap-2 mr-auto">
+                    <button onclick="closeTaskModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800">إلغاء</button>
+                    <button onclick="saveTask()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">حفظ المهمة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD CALENDAR EVENT -->
+    <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+            <div class="px-5 py-4 border-b border-zinc-200 dark:border-surface-borderDark flex items-center justify-between">
+                <h3 class="font-bold text-base">إضافة موعد تصوير / تسليم</h3>
+                <button onclick="closeEventModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">عنوان الموعد *</label>
+                    <input type="text" id="eventTitleInput" placeholder="مثال: يوم تصوير ريلز الجراج" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark focus:outline-none focus:border-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">العميل</label>
+                        <select id="eventClientInput" class="w-full px-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">النوع</label>
+                        <select id="eventTypeInput" class="w-full px-3 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+                            <option value="تصوير">يوم تصوير</option>
+                            <option value="تسليم">تسليم ريلز</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">اليوم (ديسمبر 2026)</label>
+                    <input type="number" id="eventDayInput" min="1" max="31" value="22" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark font-num">
+                </div>
+            </div>
+            <div class="px-5 py-3.5 border-t border-zinc-200 dark:border-surface-borderDark flex justify-end gap-2">
+                <button onclick="closeEventModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-surface-borderDark text-xs font-semibold">إلغاء</button>
+                <button onclick="saveEvent()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">إضافة للجدول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 left-5 z-[60] hidden items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold shadow-xl">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMsg">تم الحفظ بنجاح</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'media_hub_os_v1';
+        const TODAY_STR = '2026-12-21';
+
+        const STATUSES = ['جديد', 'شغال عليه', 'بانتظار مراجعة', 'تعديل', 'معتمد / اتسلم'];
+
+        const STATUS_STYLES = {
+            'جديد': 'bg-zinc-500/10 text-zinc-600 dark:text-zinc-300 border-zinc-500/20',
+            'شغال عليه': 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+            'بانتظار مراجعة': 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+            'تعديل': 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
+            'معتمد / اتسلم': 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+        };
+
+        const PRIORITY_STYLES = {
+            'عاجل': 'bg-rose-500/15 text-rose-600 dark:text-rose-400',
+            'مرتفع': 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+            'متوسط': 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400',
+            'منخفض': 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-400'
+        };
+
+        const DEFAULT_DATA = {
+            team: [
+                { id: 'u1', name: 'كريم أشرف', role: 'Video Editor', avatar: 'كأ', xp: 1420, onTimeRate: 94 },
+                { id: 'u2', name: 'سلمى طارق', role: 'Art Director', avatar: 'سط', xp: 1280, onTimeRate: 91 },
+                { id: 'u3', name: 'يوسف نبيل', role: 'DOP / Videographer', avatar: 'ين', xp: 1150, onTimeRate: 88 },
+                { id: 'u4', name: 'منة الله علي', role: 'Media Buyer', avatar: 'مع', xp: 1090, onTimeRate: 96 },
+                { id: 'u5', name: 'عمر خالد', role: 'Moderator', avatar: 'عخ', xp: 940, onTimeRate: 89 }
+            ],
+            clients: [
+                {
+                    id: 'PEAK',
+                    name: 'PEAK',
+                    package: 'باقة النمو الشاملة (Full Management)',
+                    colors: ['#0F172A', '#3B82F6', '#F8FAFC'],
+                    tone: 'حماسي، احترافي، وموجه للأداء العالي والنتائج السريعة.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#3B82F6'
+                },
+                {
+                    id: 'Play Kingdom',
+                    name: 'Play Kingdom',
+                    package: 'باقة الريلز والإنتاج المرئي',
+                    colors: ['#7C3AED', '#FACC15', '#18181B'],
+                    tone: 'مرح، شبابي، طاقة عالية مع استخدام لغة عصرية بسيطة.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#7C3AED'
+                },
+                {
+                    id: 'الجراج',
+                    name: 'الجراج',
+                    package: 'إدارة حسابات + تصوير ميداني',
+                    colors: ['#DC2626', '#111827', '#E5E7EB'],
+                    tone: 'قوي، مباشر، خبرة في عالم السيارات والتعديل.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#DC2626'
+                },
+                {
+                    id: 'Road Devils',
+                    name: 'Road Devils',
+                    package: 'باقة الإعلانات الممولة والمحتوى',
+                    colors: ['#EA580C', '#09090B', '#F4F4F5'],
+                    tone: 'جريء، مغامر، يخاطب عشاق الطرق والسرعة.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#EA580C'
+                },
+                {
+                    id: 'حسن شاهين',
+                    name: 'حسن شاهين',
+                    package: 'إدارة براند شخصي (Personal Brand)',
+                    colors: ['#059669', '#064E3B', '#ECFDF5'],
+                    tone: 'موثوق، تعليمي، قريب من الجمهور بأسلوب قصصي.',
+                    brandLink: 'https://drive.google.com',
+                    accent: '#059669'
+                }
+            ],
+            tasks: [
+                {
+                    id: 't1',
+                    title: 'مونتاج ريل إطلاق عرض الشتاء',
+                    client: 'PEAK',
+                    assignee: 'كريم أشرف',
+                    type: 'مونتاج',
+                    priority: 'عاجل',
+                    status: 'بانتظار مراجعة',
+                    dueDate: '2026-12-21',
+                    link: 'https://drive.google.com/file/d/demo1',
+                    comments: [
+                        { author: 'كريم أشرف', text: 'تم رفع النسخة الأولى مع التلوين والمؤثرات الصوتية.', time: 'منذ ساعتين' }
+                    ]
+                },
+                {
+                    id: 't2',
+                    title: 'تصميم كاروسيل نصائح العناية بالسيارات',
+                    client: 'الجراج',
+                    assignee: 'سلمى طارق',
+                    type: 'تصميم',
+                    priority: 'مرتفع',
+                    status: 'تعديل',
+                    dueDate: '2026-12-20',
+                    link: 'https://drive.google.com/file/d/demo2',
+                    comments: [
+                        { author: 'أحمد مالك', text: 'اللوجو في السلايد التالت محتاج يكبر شوية وتغيير لون الخط للأبيض.', time: 'منذ 4 ساعات' }
+                    ]
+                },
+                {
+                    id: 't3',
+                    title: 'يوم تصوير إيفنت البطولة',
+                    client: 'Play Kingdom',
+                    assignee: 'يوسف نبيل',
+                    type: 'تصوير',
+                    priority: 'عاجل',
+                    status: 'شغال عليه',
+                    dueDate: '2026-12-21',
+                    link: '',
+                    comments: []
+                },
+                {
+                    id: 't4',
+                    title: 'إطلاق حملة رسائل جديدة على ميتا',
+                    client: 'Road Devils',
+                    assignee: 'منة الله علي',
+                    type: 'إعلانات',
+                    priority: 'مرتفع',
+                    status: 'معتمد / اتسلم',
+                    dueDate: '2026-12-19',
+                    link: 'https://adsmanager.facebook.com',
+                    comments: [
+                        { author: 'أحمد مالك', text: 'ممتاز جداً، تم الاعتماد وتشغيل الحملة.', time: 'أمس' }
+                    ]
+                },
+                {
+                    id: 't5',
+                    title: 'كتابة ردود الأسئلة الشائعة للرسائل',
+                    client: 'حسن شاهين',
+                    assignee: 'عمر خالد',
+                    type: 'موديريشن',
+                    priority: 'متوسط',
+                    status: 'جديد',
+                    dueDate: '2026-12-24',
+                    link: '',
+                    comments: []
+                },
+                {
+                    id: 't6',
+                    title: 'مونتاج بودكاست حلقة 12 (شورتس)',
+                    client: 'حسن شاهين',
+                    assignee: 'كريم أشرف',
+                    type: 'مونتاج',
+                    priority: 'مرتفع',
+                    status: 'شغال عليه',
+                    dueDate: '2026-12-22',
+                    link: '',
+                    comments: []
+                }
+            ],
+            events: [
+                { id: 'e1', day: 21, title: 'تصوير إيفنت Play Kingdom', client: 'Play Kingdom', type: 'تصوير' },
+                { id: 'e2', day: 23, title: 'تسليم 4 ريلز PEAK', client: 'PEAK', type: 'تسليم' },
+                { id: 'e3', day: 25, title: 'يوم تصوير الجراج', client: 'الجراج', type: 'تصوير' },
+                { id: 'e4', day: 28, title: 'تسليم خطة محتوى Road Devils', client: 'Road Devils', type: 'تسليم' }
+            ],
+            notifications: [
+                { id: 'n1', text: 'كريم أشرف رفع نسخة المراجعة لمهمة PEAK', time: 'منذ ساعتين', read: false },
+                { id: 'n2', text: 'تذكير: مهمة الجراج متأخرة عن الديدلاين', time: 'منذ 5 ساعات', read: false },
+                { id: 'n3', text: 'تم اعتماد حملة Road Devils بنجاح', time: 'أمس', read: true }
+            ]
+        };
+
+        let state = loadState();
+        let currentView = 'dashboard';
+        let taskViewMode = 'kanban';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+            } catch {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function resetDemoData() {
+            state = structuredClone(DEFAULT_DATA);
+            saveState();
+            renderAll();
+            showToast('تمت إعادة ضبط البيانات التجريبية بنجاح');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('media_hub_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('media_hub_theme');
+            if (saved === 'light') document.documentElement.classList.remove('dark');
+            else document.documentElement.classList.add('dark');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('hidden');
+        }
+
+        function switchView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'تركيز النهارده',
+                tasks: 'لوحة المهام (Pipeline)',
+                clients: 'العملاء وملفات الهوية',
+                calendar: 'جدول التصوير والمحتوى',
+                performance: 'الأداء ولوحة الشرف'
+            };
+            document.getElementById('pageTitle').textContent = titles[view];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === view) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 transition-all';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-all';
+                }
+            });
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('translate-x-full');
+                document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+
+            renderAll();
+        }
+
+        function setTaskViewMode(mode) {
+            taskViewMode = mode;
+            renderTasks();
+        }
+
+        function populateSelects() {
+            const clientFilter = document.getElementById('filterClient');
+            const taskClient = document.getElementById('taskClientInput');
+            const eventClient = document.getElementById('eventClientInput');
+            const taskAssignee = document.getElementById('taskAssigneeInput');
+
+            const curClient = clientFilter.value;
+            clientFilter.innerHTML = '<option value="all">كل العملاء</option>' +
+                state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            clientFilter.value = curClient || 'all';
+
+            taskClient.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            eventClient.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            taskAssignee.innerHTML = state.team.map(u => `<option value="${u.name}">${u.name} (${u.role})</option>`).join('');
+        }
+
+        function renderAll() {
+            populateSelects();
+            renderNotifications();
+            document.getElementById('navTasksCount').textContent = state.tasks.filter(t => t.status !== 'معتمد / اتسلم').length;
+
+            if (currentView === 'dashboard') renderDashboard();
+            if (currentView === 'tasks') renderTasks();
+            if (currentView === 'clients') renderClients();
+            if (currentView === 'calendar') renderCalendar();
+            if (currentView === 'performance') renderPerformance();
+
+            lucide.createIcons();
+        }
+
+        function renderDashboard() {
+            const total = state.tasks.length;
+            const todayTasks = state.tasks.filter(t => t.dueDate === TODAY_STR && t.status !== 'معتمد / اتسلم').length;
+            const reviewTasks = state.tasks.filter(t => t.status === 'بانتظار مراجعة').length;
+            const overdueTasks = state.tasks.filter(t => t.dueDate < TODAY_STR && t.status !== 'معتمد / اتسلم').length;
+            const doneTasks = state.tasks.filter(t => t.status === 'معتمد / اتسلم').length;
+            const rate = total ? Math.round((doneTasks / total) * 100) : 0;
+
+            const kpis = [
+                { label: 'مهام النهارده', value: todayTasks, icon: 'calendar-check', color: 'text-indigo-500 bg-indigo-500/10' },
+                { label: 'بانتظار المراجعة', value: reviewTasks, icon: 'eye', color: 'text-amber-500 bg-amber-500/10' },
+                { label: 'مهام متأخرة', value: overdueTasks, icon: 'alert-circle', color: 'text-rose-500 bg-rose-500/10' },
+                { label: 'نسبة الإنجاز', value: `${rate}%`, icon: 'trending-up', color: 'text-emerald-500 bg-emerald-500/10' }
+            ];
+
+            document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">${k.label}</p>
+                        <p class="text-2xl lg:text-3xl font-bold font-num mt-1">${k.value}</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl flex items-center justify-center ${k.color}">
+                        <i data-lucide="${k.icon}" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            `).join('');
+
+            const focusList = state.tasks
+                .filter(t => t.status !== 'معتمد / اتسلم' && (t.dueDate <= TODAY_STR || t.priority === 'عاجل' || t.status === 'تعديل' || t.status === 'بانتظار مراجعة'))
+                .slice(0, 6);
+
+            document.getElementById('focusTasksList').innerHTML = focusList.length ? focusList.map(t => {
+                const isOverdue = t.dueDate < TODAY_STR;
+                return `
+                    <div class="p-3.5 rounded-xl border border-zinc-200 dark:border-surface-borderDark bg-zinc-50/50 dark:bg-zinc-900/40 hover:border-indigo-500/50 transition-all flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1 cursor-pointer" onclick="openTaskModal('${t.id}')">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-bold">${t.title}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${PRIORITY_STYLES[t.priority]}">${t.priority}</span>
+                                ${isOverdue ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500 text-white font-semibold">متأخرة</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-3 text-[11px] text-zinc-500 dark:text-zinc-400 mt-1.5">
+                                <span class="font-semibold text-indigo-500">${t.client}</span>
+                                <span>•</span>
+                                <span>${t.assignee}</span>
+                                <span>•</span>
+                                <span class="font-num">${t.dueDate}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select onchange="quickUpdateStatus('${t.id}', this.value)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${STATUS_STYLES[t.status]} bg-transparent focus:outline-none">
+                                ${STATUSES.map(s => `<option class="text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900" value="${s}" ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}
+                            </select>
+                            <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-lg border border-zinc-200 dark:border-surface-borderDark hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<p class="text-xs text-zinc-500 py-8 text-center">مفيش مهام عاجلة النهارده! شغل ممتاز 👏</p>';
+
+            document.getElementById('pipelineSummaryBars').innerHTML = STATUSES.map(s => {
+                const count = state.tasks.filter(t => t.status === s).length;
+                const pct = total ? Math.round((count / total) * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-medium">${s}</span>
+                            <span class="font-num text-zinc-500">${count} (${pct}%)</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-indigo-500" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('upcomingShootsMini').innerHTML = state.events
+                .sort((a, b) => a.day - b.day)
+                .slice(0, 4)
+                .map(e => `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/70 dark:border-surface-borderDark">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex flex-col items-center justify-center shrink-0">
+                            <span class="text-sm font-bold font-num leading-none">${e.day}</span>
+                            <span class="text-[9px]">ديسمبر</span>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold truncate">${e.title}</p>
+                            <p class="text-[11px] text-zinc-500">${e.client} • ${e.type}</p>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function getFilteredTasks() {
+            const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+            const c = document.getElementById('filterClient').value;
+            const ty = document.getElementById('filterType').value;
+            const p = document.getElementById('filterPriority').value;
+
+            return state.tasks.filter(t => {
+                const matchQ = !q || t.title.toLowerCase().includes(q) || t.assignee.toLowerCase().includes(q) || t.client.toLowerCase().includes(q);
+                const matchC = c === 'all' || t.client === c;
+                const matchT = ty === 'all' || t.type === ty;
+                const matchP = p === 'all' || t.priority === p;
+                return matchQ && matchC && matchT && matchP;
+            });
+        }
+
+        function renderTasks() {
+            const tasks = getFilteredTasks();
+            const btnK = document.getElementById('btnKanban');
+            const btnL = document.getElementById('btnList');
+
+            if (taskViewMode === 'kanban') {
+                btnK.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 shadow-sm flex items-center gap-1.5';
+                btnL.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 flex items-center gap-1.5';
+                document.getElementById('kanbanBoard').classList.remove('hidden');
+                document.getElementById('listViewContainer').classList.add('hidden');
+
+                document.getElementById('kanbanBoard').innerHTML = STATUSES.map(status => {
+                    const colTasks = tasks.filter(t => t.status === status);
+                    return `
+                        <div class="bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-surface-borderDark rounded-2xl p-3 space-y-3 min-h-[260px]">
+                            <div class="flex items-center justify-between px-1">
+                                <span class="text-xs font-bold">${status}</span>
+                                <span class="font-num text-[11px] px-2 py-0.5 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-semibold">${colTasks.length}</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${colTasks.map(t => `
+                                    <div onclick="openTaskModal('${t.id}')" class="cursor-pointer bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark hover:border-indigo-500 rounded-xl p-3.5 shadow-sm transition-all space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md">${t.client}</span>
+                                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${PRIORITY_STYLES[t.priority]}">${t.priority}</span>
+                                        </div>
+                                        <p class="text-xs font-bold leading-relaxed">${t.title}</p>
+                                        <div class="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800/80 text-[10px] text-zinc-500">
+                                            <span>${t.assignee}</span>
+                                            <div class="flex items-center gap-2">
+                                                ${t.link ? '<i data-lucide="link-2" class="w-3 h-3 text-indigo-500"></i>' : ''}
+                                                ${t.comments.length ? `<span class="flex items-center gap-0.5 font-num"><i data-lucide="message-square" class="w-3 h-3"></i>${t.comments.length}</span>` : ''}
+                                                <span class="font-num ${t.dueDate < TODAY_STR && t.status !== 'معتمد / اتسلم' ? 'text-rose-500 font-bold' : ''}">${t.dueDate.slice(5)}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                btnL.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-800 shadow-sm flex items-center gap-1.5';
+                btnK.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 flex items-center gap-1.5';
+                document.getElementById('kanbanBoard').classList.add('hidden');
+                document.getElementById('listViewContainer').classList.remove('hidden');
+
+                document.getElementById('tasksTableBody').innerHTML = tasks.map(t => `
+                    <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+                        <td class="px-4 py-3 font-bold">${t.title}</td>
+                        <td class="px-4 py-3 text-indigo-500 font-semibold">${t.client}</td>
+                        <td class="px-4 py-3">${t.assignee}</td>
+                        <td class="px-4 py-3">${t.type}</td>
+                        <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${PRIORITY_STYLES[t.priority]}">${t.priority}</span></td>
+                        <td class="px-4 py-3">
+                            <select onchange="quickUpdateStatus('${t.id}', this.value)" class="px-2 py-1 rounded-lg text-[10px] font-semibold border ${STATUS_STYLES[t.status]} bg-transparent">
+                                ${STATUSES.map(s => `<option class="text-zinc-900 bg-white dark:bg-zinc-900 dark:text-white" value="${s}" ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td class="px-4 py-3 font-num">${t.dueDate}</td>
+                        <td class="px-4 py-3">
+                            <button onclick="openTaskModal('${t.id}')" class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-indigo-500 text-[11px] font-medium">تفاصيل</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function renderClients() {
+            document.getElementById('clientsGrid').innerHTML = state.clients.map(c => {
+                const openCount = state.tasks.filter(t => t.client === c.id && t.status !== 'معتمد / اتسلم').length;
+                const doneCount = state.tasks.filter(t => t.client === c.id && t.status === 'معتمد / اتسلم').length;
+                return `
+                    <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-1.5" style="background:${c.accent}"></div>
+                        <div class="flex items-start justify-between gap-2 pt-1">
+                            <div>
+                                <h4 class="font-bold text-lg font-num">${c.name}</h4>
+                                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">${c.package}</p>
+                            </div>
+                            <a href="${c.brandLink}" target="_blank" class="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-indigo-600 hover:text-white text-[11px] font-semibold flex items-center gap-1 transition-colors">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                                ملفات الهوية
+                            </a>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-100 dark:border-zinc-800">
+                            <p class="text-[10px] font-bold text-zinc-400 mb-1">نبرة الصوت (Tone of Voice)</p>
+                            <p class="text-xs leading-relaxed">${c.tone}</p>
+                        </div>
+
+                        <div>
+                            <p class="text-[10px] font-bold text-zinc-400 mb-2">ألوان البراند (اضغط للنسخ)</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${c.colors.map(hex => `
+                                    <button onclick="copyHex('${hex}')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-indigo-500 transition-colors">
+                                        <span class="w-4 h-4 rounded-md border border-black/10" style="background:${hex}"></span>
+                                        <span class="font-num text-[11px] font-semibold">${hex}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 mt-auto">
+                            <div class="text-center p-2 rounded-xl bg-amber-500/5 border border-amber-500/15">
+                                <p class="font-num text-lg font-bold text-amber-500">${openCount}</p>
+                                <p class="text-[10px] text-zinc-500">مهام مفتوحة</p>
+                            </div>
+                            <div class="text-center p-2 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
+                                <p class="font-num text-lg font-bold text-emerald-500">${doneCount}</p>
+                                <p class="text-[10px] text-zinc-500">مهام مكتملة</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const daysInMonth = 31;
+            let html = '';
+            // Padding for starting weekday
+            for (let i = 0; i < 3; i++) {
+                html += `<div class="h-24 rounded-xl bg-zinc-50/40 dark:bg-zinc-900/20"></div>`;
+            }
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === 21;
+                const dayEvents = state.events.filter(e => e.day === day);
+                html += `
+                    <div class="h-24 p-2 rounded-xl border ${isToday ? 'border-indigo-500 bg-indigo-500/5' : 'border-zinc-200/70 dark:border-surface-borderDark bg-zinc-50/50 dark:bg-zinc-900/40'} flex flex-col gap-1 overflow-hidden">
+                        <span class="font-num text-xs font-bold ${isToday ? 'text-indigo-500' : 'text-zinc-500'}">${day}</span>
+                        <div class="space-y-1 overflow-y-auto">
+                            ${dayEvents.map(e => `
+                                <div class="text-[10px] px-1.5 py-0.5 rounded-md font-semibold truncate ${e.type === 'تصوير' ? 'bg-violet-500/15 text-violet-600 dark:text-violet-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}" title="${e.title}">
+                                    ${e.type === 'تصوير' ? '🎥' : '📦'} ${e.client}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderPerformance() {
+            const sorted = [...state.team].sort((a, b) => b.xp - a.xp);
+            document.getElementById('performanceGrid').innerHTML = sorted.map((u, idx) => {
+                const doneCount = state.tasks.filter(t => t.assignee === u.name && t.status === 'معتمد / اتسلم').length;
+                const activeCount = state.tasks.filter(t => t.assignee === u.name && t.status !== 'معتمد / اتسلم').length;
+                const xpPct = Math.min(100, Math.round((u.xp / 1600) * 100));
+                return `
+                    <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-sm flex items-center justify-center border border-indigo-500/20">
+                                    ${u.avatar}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm">${u.name}</h4>
+                                    <p class="text-[11px] text-zinc-500">${u.role}</p>
+                                </div>
+                            </div>
+                            <span class="font-num text-xs font-bold px-2.5 py-1 rounded-full ${idx === 0 ? 'bg-amber-500/15 text-amber-500' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}">#${idx + 1}</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900">
+                                <p class="font-num font-bold text-sm">${doneCount}</p>
+                                <p class="text-[10px] text-zinc-500">مكتملة</p>
+                            </div>
+                            <div class="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900">
+                                <p class="font-num font-bold text-sm">${activeCount}</p>
+                                <p class="text-[10px] text-zinc-500">جارية</p>
+                            </div>
+                            <div class="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900">
+                                <p class="font-num font-bold text-sm text-emerald-500">${u.onTimeRate}%</p>
+                                <p class="text-[10px] text-zinc-500">التزام</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-indigo-500 flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> نقاط الإنجاز (XP)</span>
+                                <span class="font-num font-bold">${u.xp} XP</span>
+                            </div>
+                            <div class="h-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-l from-indigo-500 to-violet-500" style="width:${xpPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function quickUpdateStatus(taskId, newStatus) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.status = newStatus;
+            if (newStatus === 'معتمد / اتسلم') {
+                const member = state.team.find(u => u.name === task.assignee);
+                if (member) member.xp += 50;
+                state.notifications.unshift({ id: 'n' + Date.now(), text: `تم اعتماد مهمة "${task.title}" (+50 XP لـ ${task.assignee})`, time: 'الآن', read: false });
+            }
+            saveState();
+            renderAll();
+            showToast(`تم تحديث الحالة إلى: ${newStatus}`);
+        }
+
+        // TASK MODAL
+        function openTaskModal(taskId = null) {
+            const modal = document.getElementById('taskModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (taskId) {
+                const t = state.tasks.find(x => x.id === taskId);
+                if (!t) return;
+                document.getElementById('taskModalTitle').textContent = 'تفاصيل المهمة والتعديلات';
+                document.getElementById('taskIdInput').value = t.id;
+                document.getElementById('taskTitleInput').value = t.title;
+                document.getElementById('taskClientInput').value = t.client;
+                document.getElementById('taskAssigneeInput').value = t.assignee;
+                document.getElementById('taskTypeInput').value = t.type;
+                document.getElementById('taskPriorityInput').value = t.priority;
+                document.getElementById('taskStatusInput').value = t.status;
+                document.getElementById('taskDueDateInput').value = t.dueDate;
+                document.getElementById('taskLinkInput').value = t.link || '';
+
+                const openBtn = document.getElementById('taskLinkOpenBtn');
+                if (t.link) {
+                    openBtn.href = t.link;
+                    openBtn.classList.remove('hidden');
+                    openBtn.classList.add('flex');
+                } else {
+                    openBtn.classList.add('hidden');
+                    openBtn.classList.remove('flex');
+                }
+
+                document.getElementById('deleteTaskBtn').classList.remove('hidden');
+                document.getElementById('commentsSection').classList.remove('hidden');
+                renderTaskComments(t);
+            } else {
+                document.getElementById('taskModalTitle').textContent = 'إضافة مهمة جديدة';
+                document.getElementById('taskIdInput').value = '';
+                document.getElementById('taskTitleInput').value = '';
+                document.getElementById('taskDueDateInput').value = TODAY_STR;
+                document.getElementById('taskLinkInput').value = '';
+                document.getElementById('taskStatusInput').value = 'جديد';
+                document.getElementById('taskLinkOpenBtn').classList.add('hidden');
+                document.getElementById('deleteTaskBtn').classList.add('hidden');
+                document.getElementById('commentsSection').classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function closeTaskModal() {
+            const modal = document.getElementById('taskModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderTaskComments(task) {
+            const list = document.getElementById('taskCommentsList');
+            list.innerHTML = task.comments.length ? task.comments.map(c => `
+                <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800">
+                    <div class="flex justify-between text-[10px] mb-1">
+                        <span class="font-bold text-indigo-500">${c.author}</span>
+                        <span class="text-zinc-400">${c.time}</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">${c.text}</p>
+                </div>
+            `).join('') : '<p class="text-[11px] text-zinc-400">لا توجد ملاحظات بعد.</p>';
+        }
+
+        function addCommentToTask() {
+            const id = document.getElementById('taskIdInput').value;
+            const input = document.getElementById('newCommentInput');
+            const text = input.value.trim();
+            if (!id || !text) return;
+            const task = state.tasks.find(t => t.id === id);
+            task.comments.push({ author: 'أحمد مالك', text, time: 'الآن' });
+            input.value = '';
+            saveState();
+            renderTaskComments(task);
+            renderAll();
+            showToast('تمت إضافة الملاحظة بنجاح');
+        }
+
+        function saveTask() {
+            const id = document.getElementById('taskIdInput').value;
+            const title = document.getElementById('taskTitleInput').value.trim();
+            if (!title) {
+                showToast('من فضلك أدخل عنوان المهمة');
+                return;
+            }
+            const payload = {
+                title,
+                client: document.getElementById('taskClientInput').value,
+                assignee: document.getElementById('taskAssigneeInput').value,
+                type: document.getElementById('taskTypeInput').value,
+                priority: document.getElementById('taskPriorityInput').value,
+                status: document.getElementById('taskStatusInput').value,
+                dueDate: document.getElementById('taskDueDateInput').value || TODAY_STR,
+                link: document.getElementById('taskLinkInput').value.trim()
+            };
+
+            if (id) {
+                const idx = state.tasks.findIndex(t => t.id === id);
+                state.tasks[idx] = { ...state.tasks[idx], ...payload };
+                showToast('تم تحديث المهمة بنجاح');
+            } else {
+                state.tasks.unshift({ id: 't' + Date.now(), ...payload, comments: [] });
+                state.notifications.unshift({ id: 'n' + Date.now(), text: `تمت إضافة مهمة جديدة: ${title}`, time: 'الآن', read: false });
+                showToast('تمت إضافة المهمة بنجاح');
+            }
+            saveState();
+            closeTaskModal();
+            renderAll();
+        }
+
+        function deleteCurrentTask() {
+            const id = document.getElementById('taskIdInput').value;
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            closeTaskModal();
+            renderAll();
+            showToast('تم حذف المهمة');
+        }
+
+        // EVENT MODAL
+        function openEventModal() {
+            const m = document.getElementById('eventModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeEventModal() {
+            const m = document.getElementById('eventModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function saveEvent() {
+            const title = document.getElementById('eventTitleInput').value.trim();
+            if (!title) return;
+            state.events.push({
+                id: 'e' + Date.now(),
+                title,
+                client: document.getElementById('eventClientInput').value,
+                type: document.getElementById('eventTypeInput').value,
+                day: Math.min(31, Math.max(1, parseInt(document.getElementById('eventDayInput').value) || 21))
+            });
+            document.getElementById('eventTitleInput').value = '';
+            saveState();
+            closeEventModal();
+            renderAll();
+            showToast('تمت إضافة الموعد لجدول المحتوى');
+        }
+
+        // NOTIFICATIONS
+        function toggleNotifications() {
+            document.getElementById('notifDropdown').classList.toggle('hidden');
+        }
+        function renderNotifications() {
+            const unread = state.notifications.some(n => !n.read);
+            document.getElementById('notifDot').classList.toggle('hidden', !unread);
+            document.getElementById('notifList').innerHTML = state.notifications.map(n => `
+                <div class="px-4 py-3 ${n.read ? 'opacity-60' : 'bg-indigo-500/5'}">
+                    <p class="text-xs leading-relaxed">${n.text}</p>
+                    <span class="text-[10px] text-zinc-400">${n.time}</span>
+                </div>
+            `).join('');
+        }
+        function clearNotifs() {
+            state.notifications.forEach(n => n.read = true);
+            saveState();
+            renderNotifications();
+        }
+
+        // UTILS
+        function copyHex(hex) {
+            const el = document.createElement('textarea');
+            el.value = hex;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`تم نسخ كود اللون: ${hex}`);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // INIT
+        window.onload = () => {
+            initTheme();
+            document.getElementById('currentDateText').textContent = 'الإثنين، 21 ديسمبر 2026';
+            switchView('dashboard');
+        };
+    </script>
+
+    <!-- FIREBASE AUTH / SYNC OVERLAY (OPTIONAL DEMO FALLBACK IF NOT CONFIGURED) -->
+    <div id="authGate" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-zinc-950/85 backdrop-blur-md">
+      <div class="bg-white dark:bg-surface-cardDark border border-zinc-200 dark:border-surface-borderDark rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg">تسجيل الدخول — Media Hub OS</h3>
+            <p class="text-xs text-zinc-500">Firebase Auth + Firestore</p>
+          </div>
+          <button onclick="enableOfflineDemo()" class="text-xs px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800">وضع تجريبي</button>
+        </div>
+        <div class="space-y-3">
+          <input id="fbEmail" type="email" placeholder="البريد الإلكتروني" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+          <input id="fbPass" type="password" placeholder="كلمة المرور" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-surface-borderDark">
+          <button onclick="fbLogin()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">دخول</button>
+          <p id="fbAuthErr" class="text-xs text-rose-500 hidden"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+      import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+      import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDcdw0c8WmDAberfKa8j7kxRb4OSJGKo1o",
+        authDomain: "media-hub-920c3.firebaseapp.com",
+        projectId: "media-hub-920c3",
+        storageBucket: "media-hub-920c3.firebasestorage.app",
+        messagingSenderId: "386702590149",
+        appId: "1:386702590149:web:afaa39ea9952949bfdb0ac"
+      };
+      const ADMIN_EMAIL = "admin@company.app";
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      let useCloud = false;
+      let unsubs = [];
+
+      window.fbLogin = async () => {
+        const errEl = document.getElementById('fbAuthErr');
+        errEl.classList.add('hidden');
+        try {
+          const email = document.getElementById('fbEmail').value.trim();
+          const pass = document.getElementById('fbPass').value;
+          await signInWithEmailAndPassword(auth, email, pass);
+          document.getElementById('authGate').classList.add('hidden');
+          document.getElementById('authGate').classList.remove('flex');
+        } catch (e) {
+          errEl.textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعل.';
+          errEl.classList.remove('hidden');
+        }
+      };
+
+      window.enableOfflineDemo = () => {
+        useCloud = false;
+        document.getElementById('authGate').classList.add('hidden');
+        document.getElementById('authGate').classList.remove('flex');
+        showToast('تم تفعيل الوضع التجريبي المحلي');
+      };
+
+      window.fbLogout = () => signOut(auth);
+
+      async function detectRole(user) {
+        if (user.email === ADMIN_EMAIL) return 'owner';
+        const checks = [
+          ['smgrs', 'smgr'],
+          ['mgrs', 'mgr'],
+          ['sales', 'sales'],
+          ['emps', 'emp']
+        ];
+        for (const [col, r] of checks) {
+          const snap = await getDoc(doc(db, col, user.uid));
+          if (snap.exists()) return r;
+        }
+        return 'emp';
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        unsubs.forEach(u => u());
+        unsubs = [];
+        if (!user) {
+          // Keep demo accessible unless user clicks login; do not block preview
+          return;
+        }
+        useCloud = true;
+        const role = await detectRole(user);
+        window.currentUserRole = role;
+
+        unsubs.push(onSnapshot(collection(db, 'clients'), snap => {
+          if (!snap.empty) {
+            state.clients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAll();
+          }
+        }));
+
+        unsubs.push(onSnapshot(query(collection(db, 'tasks'), orderBy('dueDate', 'asc')), snap => {
+          state.tasks = snap.docs.map(d => ({ id: d.id, comments: [], ...d.data() }));
+          renderAll();
+        }));
+
+        unsubs.push(onSnapshot(collection(db, 'events'), snap => {
+          if (!snap.empty) {
+            state.events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAll();
+          }
+        }));
+      });
+    </script>
+
 </body>
 </html>
